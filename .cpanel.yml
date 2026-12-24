@@ -1,0 +1,15 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -f index.html $DEPLOYPATH
+    - /bin/cp -Rf about $DEPLOYPATH
+    - /bin/cp -Rf assets $DEPLOYPATH
+    - /bin/cp -Rf contact $DEPLOYPATH
+    - /bin/cp -Rf destinations $DEPLOYPATH
+    - /bin/cp -Rf events $DEPLOYPATH
+    - /bin/cp -Rf institutional-services $DEPLOYPATH
+    - /bin/cp -Rf resources $DEPLOYPATH
+    - /bin/cp -Rf student-services $DEPLOYPATH
+    - /bin/cp -Rf testimonials $DEPLOYPATH
