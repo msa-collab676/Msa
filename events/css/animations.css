@@ -1,0 +1,85 @@
+/* ==========================================================================
+   My Story Abroad (MSA) — Keyframes, Scroll Reveals & Reduced Motion
+   ========================================================================== */
+
+@layer msa-animations {
+  /* Ken-Burns Fallback Slideshow */
+  @keyframes msa-ken-burns {
+    0% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    100% {
+      transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+    }
+  }
+
+  /* Filtered card stagger entrance */
+  @keyframes msa-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .msa-card-slot.is-entering {
+    animation: msa-card-in 420ms var(--msa-ease-out) both;
+    animation-delay: calc(var(--stagger, 0) * 55ms);
+  }
+
+  /* Scroll Reveal (applied progressively by scroll-reveal.js) */
+  .msa-js-ready .msa-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 620ms var(--msa-ease-out), transform 620ms var(--msa-ease-out);
+  }
+
+  .msa-js-ready .msa-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Reduced Motion: respect user preferences across all animations */
+  @media (prefers-reduced-motion: reduce) {
+    .msa-events *,
+    .msa-events *::before,
+    .msa-events *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .msa-hero__eyebrow,
+    .msa-hero__word,
+    .msa-hero__title-accent,
+    .msa-hero__desc,
+    .msa-hero__actions .msa-btn {
+      opacity: 1 !important;
+      transform: none !important;
+      pointer-events: auto !important;
+    }
+
+    .msa-btn:hover,
+    .msa-btn:active {
+      transform: none !important;
+    }
+
+    .msa-card {
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .msa-card__img {
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .msa-card::before {
+      transition: none !important;
+    }
+  }
+}

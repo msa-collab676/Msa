@@ -1,0 +1,423 @@
+/* ==========================================================================
+   My Story Abroad (MSA) — UI Components (Buttons, Filter Bar, Search, Empty)
+   ========================================================================== */
+
+@layer msa-components {
+  /* ------------------------------------------------------------------------
+     Buttons
+     ------------------------------------------------------------------------ */
+  .msa-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 46px;
+    padding: 0.78rem 1.45rem;
+    border-radius: var(--msa-radius-md);
+    border: 1.5px solid transparent;
+    font-family: var(--msa-font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 220ms var(--msa-ease-out),
+      box-shadow 220ms var(--msa-ease-out),
+      background-color 220ms var(--msa-ease-out),
+      border-color 220ms var(--msa-ease-out),
+      color 220ms var(--msa-ease-out);
+  }
+
+  .msa-btn:active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .msa-btn__arrow {
+    display: inline-flex;
+    align-items: center;
+    transition: transform var(--msa-dur-fast) var(--msa-ease-spring);
+  }
+
+  .msa-btn:hover .msa-btn__arrow--ne {
+    transform: translate(3px, -3px);
+  }
+
+  .msa-btn:hover .msa-btn__arrow--e {
+    transform: translateX(4px);
+  }
+
+  .msa-btn:hover .msa-btn__arrow--s {
+    transform: translateY(3px);
+  }
+
+  /* Primary Red Gradient + Gentle Shine Sweep */
+  .msa-btn--primary {
+    background: var(--msa-grad-red);
+    color: var(--msa-white);
+    box-shadow: var(--msa-shadow-red);
+  }
+
+  .msa-btn--primary::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -120%;
+    width: 65%;
+    height: 140%;
+    background: linear-gradient(
+      115deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 100%
+    );
+    transform: skewX(-18deg);
+    transition: left 560ms var(--msa-ease-out);
+    pointer-events: none;
+  }
+
+  .msa-btn--primary:hover {
+    background: var(--msa-grad-red-hover);
+    transform: translateY(-2.5px);
+    box-shadow: 0 10px 24px rgba(208, 2, 27, 0.34);
+  }
+
+  .msa-btn--primary:hover::after {
+    left: 145%;
+  }
+
+  /* Outlined White (Hero secondary CTA) */
+  .msa-btn--outline-white {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.72);
+    color: var(--msa-white);
+    backdrop-filter: blur(6px);
+  }
+
+  .msa-btn--outline-white:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: var(--msa-gold-500);
+    color: var(--msa-gold-400);
+  }
+
+  /* Solid White (Red CTA Band) */
+  .msa-btn--white {
+    background: var(--msa-white);
+    color: var(--msa-red-600);
+    box-shadow: 0 10px 26px rgba(6, 26, 68, 0.18);
+  }
+
+  .msa-btn--white:hover {
+    background: var(--msa-cream-50);
+    color: var(--msa-red-700);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(6, 26, 68, 0.24);
+  }
+
+  /* Ghost Navy */
+  .msa-btn--ghost-navy {
+    background: var(--msa-surface-muted);
+    border-color: var(--msa-border-strong);
+    color: var(--msa-navy-900);
+  }
+
+  .msa-btn--ghost-navy:hover {
+    background: var(--msa-navy-900);
+    border-color: var(--msa-navy-900);
+    color: var(--msa-white);
+  }
+
+  .msa-btn--block {
+    width: 100%;
+  }
+
+  .msa-btn--sm {
+    min-height: 40px;
+    padding: 0.55rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     Filter & Search Toolbar
+     ------------------------------------------------------------------------ */
+  .msa-filter-bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--msa-space-4);
+    padding: 0.75rem;
+    margin-bottom: var(--msa-space-5);
+    background: var(--msa-white);
+    border: 1px solid var(--msa-border);
+    border-radius: var(--msa-radius-lg);
+    box-shadow: 0 8px 30px rgba(10, 31, 77, 0.06);
+  }
+
+  .msa-filter-pills-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .msa-filter-pills {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    padding: 0.15rem;
+  }
+
+  .msa-filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Sliding active pill background */
+  .msa-filter-indicator {
+    position: absolute;
+    top: 0.15rem;
+    left: 0;
+    height: calc(100% - 0.3rem);
+    border-radius: var(--msa-radius-pill);
+    background: var(--msa-grad-red);
+    box-shadow: 0 6px 16px rgba(208, 2, 27, 0.28);
+    transition: transform 280ms var(--msa-ease-out), width 280ms var(--msa-ease-out);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .msa-filter-pill {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 42px;
+    padding: 0.55rem 1.05rem;
+    border: none;
+    border-radius: var(--msa-radius-pill);
+    background: transparent;
+    color: var(--msa-navy-900);
+    font-family: var(--msa-font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    scroll-snap-align: start;
+    transition: color var(--msa-dur-fast) var(--msa-ease-out),
+      background-color var(--msa-dur-fast) var(--msa-ease-out);
+  }
+
+  .msa-filter-pill:hover:not(.is-active) {
+    background: rgba(10, 31, 77, 0.05);
+    color: var(--msa-red-600);
+  }
+
+  .msa-filter-pill.is-active {
+    color: var(--msa-white);
+  }
+
+  .msa-filter-pill__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding-inline: 6px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(10, 31, 77, 0.08);
+    color: var(--msa-navy-900);
+    transition: background-color var(--msa-dur-fast), color var(--msa-dur-fast);
+  }
+
+  .msa-filter-pill.is-active .msa-filter-pill__count {
+    background: rgba(255, 255, 255, 0.24);
+    color: var(--msa-white);
+  }
+
+  /* Search Input */
+  .msa-search {
+    position: relative;
+    flex: 0 0 290px;
+    display: flex;
+    align-items: center;
+  }
+
+  .msa-search__icon {
+    position: absolute;
+    left: 0.9rem;
+    width: 17px;
+    height: 17px;
+    color: var(--msa-ink-400);
+    pointer-events: none;
+  }
+
+  .msa-search__input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 2.4rem 0.55rem 2.5rem;
+    border-radius: var(--msa-radius-pill);
+    border: 1.5px solid var(--msa-border-strong);
+    background: var(--msa-surface-muted);
+    color: var(--msa-navy-900);
+    font-size: 0.9rem;
+    transition: border-color var(--msa-dur-fast), background-color var(--msa-dur-fast),
+      box-shadow var(--msa-dur-fast);
+  }
+
+  .msa-search__input::placeholder {
+    color: var(--msa-ink-500);
+  }
+
+  .msa-search__input:focus {
+    outline: none;
+    border-color: var(--msa-navy-900);
+    background: var(--msa-white);
+    box-shadow: 0 0 0 3px rgba(10, 31, 77, 0.12);
+  }
+
+  .msa-search__clear {
+    position: absolute;
+    right: 0.45rem;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--msa-ink-500);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color var(--msa-dur-fast), color var(--msa-dur-fast);
+  }
+
+  .msa-search__clear:hover {
+    background: rgba(208, 2, 27, 0.1);
+    color: var(--msa-red-600);
+  }
+
+  .msa-search__clear[hidden] {
+    display: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     Empty States
+     ------------------------------------------------------------------------ */
+  .msa-empty-state {
+    grid-column: 1 / -1;
+    background: linear-gradient(180deg, var(--msa-cream-50) 0%, var(--msa-white) 100%);
+    border: 1.5px dashed rgba(10, 31, 77, 0.18);
+    border-radius: var(--msa-radius-xl);
+    padding: clamp(2.5rem, 5vw, 4rem) var(--msa-space-6);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--msa-space-4);
+  }
+
+  .msa-empty-state__icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--msa-white);
+    border: 1px solid var(--msa-border);
+    box-shadow: var(--msa-shadow-sm);
+    color: var(--msa-red-600);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .msa-empty-state__title {
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 800;
+    color: var(--msa-navy-900);
+  }
+
+  .msa-empty-state__desc {
+    max-width: 540px;
+    color: var(--msa-ink-500);
+    font-size: 1rem;
+  }
+
+  .msa-empty-state__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--msa-space-3);
+    margin-top: var(--msa-space-2);
+  }
+
+  .msa-notify-demo {
+    margin-top: var(--msa-space-3);
+    padding: var(--msa-space-4);
+    border-radius: var(--msa-radius-md);
+    background: var(--msa-white);
+    border: 1px solid var(--msa-border);
+    max-width: 460px;
+    width: 100%;
+  }
+
+  .msa-notify-demo__label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--msa-navy-900);
+    margin-bottom: var(--msa-space-2);
+    text-align: left;
+  }
+
+  .msa-notify-demo__row {
+    display: flex;
+    gap: var(--msa-space-2);
+  }
+
+  .msa-notify-demo__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    border: 1.5px solid var(--msa-border-strong);
+    border-radius: var(--msa-radius-sm);
+  }
+
+  .msa-notify-demo__note {
+    margin-top: var(--msa-space-2);
+    font-size: 0.78rem;
+    color: var(--msa-ink-500);
+    text-align: left;
+  }
+
+  /* Responsive filter bar */
+  @media (max-width: 1024px) {
+    .msa-filter-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .msa-filter-pills-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 28px;
+      background: linear-gradient(90deg, transparent, var(--msa-white));
+      pointer-events: none;
+    }
+
+    .msa-search {
+      flex: 1 1 auto;
+      width: 100%;
+    }
+  }
+}

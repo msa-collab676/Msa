@@ -1,0 +1,123 @@
+{
+  "poster": "assets/img/hero-poster.jpg",
+  "intro": {
+    "enabled": true,
+    "playsOncePerLoad": true,
+    "poster": "assets/video/airplane-intro-poster.jpg",
+    "readyTimeoutMs": 2500,
+    "dipOutMs": 360,
+    "countryFadeInMs": 600,
+    "video": {
+      "desktopMp4": "assets/video/airplane-intro.mp4",
+      "mobileMp4": "assets/video/airplane-intro-mobile.mp4",
+      "webm": null
+    },
+    "credit": "Mixkit #22205 — Looking up as a plane goes over (Mixkit Stock Video Free License)"
+  },
+  "destinations": [
+    {
+      "id": "london",
+      "label": "London, United Kingdom",
+      "shortLabel": "London, UK",
+      "video": {
+        "localMp4": "assets/video/london.mp4",
+        "desktopMp4": "https://assets.mixkit.co/videos/4457/4457-720.mp4",
+        "mobileMp4": "assets/video/london.mp4"
+      },
+      "fallbackImage": "assets/img/destinations/london.jpg",
+      "alt": "Tower Bridge in London at sunset",
+      "credit": "Mixkit #4457 — Tower Bridge in London during sunset (Mixkit Stock Video Free License)"
+    },
+    {
+      "id": "new-york",
+      "label": "New York, United States",
+      "shortLabel": "New York, USA",
+      "video": {
+        "localMp4": "assets/video/new-york.mp4",
+        "desktopMp4": "https://assets.mixkit.co/videos/11757/11757-720.mp4",
+        "mobileMp4": "assets/video/new-york.mp4"
+      },
+      "fallbackImage": "assets/img/destinations/new-york.jpg",
+      "alt": "New York City skyline",
+      "credit": "Mixkit #11757 — New York City skyline (Mixkit Stock Video Free License)"
+    },
+    {
+      "id": "canada",
+      "label": "Toronto, Canada",
+      "shortLabel": "Toronto, Canada",
+      "video": {
+        "localMp4": "assets/video/canada.mp4",
+        "desktopMp4": "https://assets.mixkit.co/videos/11010/11010-720.mp4",
+        "mobileMp4": "assets/video/canada.mp4"
+      },
+      "fallbackImage": "assets/img/destinations/canada.jpg",
+      "alt": "Toronto city skyline time-lapse",
+      "credit": "Mixkit #11010 — Time-lapse of the Toronto skyline (Mixkit Stock Video Free License)"
+    },
+    {
+      "id": "australia",
+      "label": "Brisbane, Australia",
+      "shortLabel": "Australia",
+      "video": {
+        "localMp4": null,
+        "desktopMp4": "https://assets.mixkit.co/videos/10984/10984-360.mp4",
+        "mobileMp4": "https://assets.mixkit.co/videos/10984/10984-360.mp4"
+      },
+      "fallbackImage": "assets/img/destinations/australia.jpg",
+      "alt": "Australian riverfront city skyline",
+      "credit": "Mixkit #10984 — Time-lapse of the Brisbane skyline (Mixkit Stock Video Free License)"
+    },
+    {
+      "id": "france",
+      "label": "Paris, France",
+      "shortLabel": "Paris, France",
+      "video": {
+        "localMp4": "assets/video/france.mp4",
+        "desktopMp4": "https://assets.mixkit.co/videos/25220/25220-720.mp4",
+        "mobileMp4": "assets/video/france.mp4"
+      },
+      "fallbackImage": "assets/img/destinations/france.jpg",
+      "alt": "Eiffel Tower landscape in Paris",
+      "credit": "Mixkit #25220 — Time-lapse of the Eiffel Tower landscape (Mixkit Stock Video Free License)"
+    },
+    {
+      "id": "switzerland",
+      "label": "Alpine Region, Switzerland",
+      "shortLabel": "Switzerland",
+      "video": {
+        "localMp4": "assets/video/switzerland.mp4",
+        "desktopMp4": "https://assets.mixkit.co/videos/31397/31397-720.mp4",
+        "mobileMp4": "assets/video/switzerland.mp4"
+      },
+      "fallbackImage": "assets/img/destinations/switzerland.jpg",
+      "alt": "Aerial view over a Swiss Alpine village",
+      "credit": "Mixkit #31397 — Flying over a mountain village in the Alps (Mixkit Stock Video Free License)"
+    },
+    {
+      "id": "germany",
+      "label": "Berlin, Germany",
+      "shortLabel": "Berlin, Germany",
+      "video": {
+        "localMp4": "assets/video/germany.mp4",
+        "desktopMp4": "https://assets.mixkit.co/videos/30427/30427-720.mp4",
+        "mobileMp4": "assets/video/germany.mp4"
+      },
+      "fallbackImage": "assets/img/destinations/germany.jpg",
+      "alt": "River through the city of Berlin",
+      "credit": "Mixkit #30427 — River through the city of Berlin (Mixkit Stock Video Free License)"
+    },
+    {
+      "id": "japan",
+      "label": "Tokyo, Japan",
+      "shortLabel": "Tokyo, Japan",
+      "video": {
+        "localMp4": "assets/video/japan.mp4",
+        "desktopMp4": "https://assets.mixkit.co/videos/28687/28687-720.mp4",
+        "mobileMp4": "assets/video/japan.mp4"
+      },
+      "fallbackImage": "assets/img/destinations/japan.jpg",
+      "alt": "Tokyo cityscape at night",
+      "credit": "Mixkit #28687 — Tokyo cityscape at night (Mixkit Stock Video Free License)"
+    }
+  ]
+}

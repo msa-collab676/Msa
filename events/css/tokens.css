@@ -1,0 +1,116 @@
+/* ==========================================================================
+   My Story Abroad (MSA) — Design Tokens
+   Scoped to .msa-events (and :root fallback for shared modals/overlays)
+   ========================================================================== */
+
+@layer msa-tokens {
+  .msa-events {
+    /* Brand Palette */
+    --msa-navy-950: #061a44;
+    --msa-navy-900: #0a1f4d;
+    --msa-navy-800: #122d6b;
+    --msa-navy-700: #1b3b82;
+
+    --msa-gold-500: #ffc21a;
+    --msa-gold-400: #ffd24d;
+    --msa-gold-600: #e6ab00;
+
+    --msa-red-600: #d0021b;
+    --msa-red-700: #b80016;
+    --msa-red-800: #960012;
+    --msa-red-tint: rgba(208, 2, 27, 0.08);
+
+    --msa-cream-50: #fff9f2;
+    --msa-cream-100: #fff3e4;
+
+    /* Neutrals */
+    --msa-white: #ffffff;
+    --msa-surface: #ffffff;
+    --msa-surface-muted: #f8fafc;
+    --msa-ink-900: #0f172a;
+    --msa-ink-700: #334155;
+    --msa-ink-500: #526075;
+    --msa-ink-400: #64748b;
+    --msa-border: rgba(10, 31, 77, 0.1);
+    --msa-border-strong: rgba(10, 31, 77, 0.18);
+
+    /* Accent / Utility */
+    --msa-whatsapp: #25d366;
+    --msa-whatsapp-dark: #1da851;
+    --msa-focus-ring: #ffc21a;
+    --msa-focus-ring-dark: #0a1f4d;
+
+    /* Gradients */
+    --msa-grad-red: linear-gradient(135deg, var(--msa-red-600) 0%, var(--msa-red-700) 100%);
+    --msa-grad-red-hover: linear-gradient(135deg, #e00520 0%, var(--msa-red-800) 100%);
+    --msa-grad-navy: linear-gradient(180deg, var(--msa-navy-900) 0%, var(--msa-navy-950) 100%);
+    --msa-grad-hero-overlay: linear-gradient(
+      105deg,
+      rgba(6, 26, 68, 0.94) 0%,
+      rgba(6, 26, 68, 0.82) 48%,
+      rgba(10, 31, 77, 0.66) 100%
+    );
+
+    /* Typography */
+    --msa-font-display: 'Plus Jakarta Sans', 'Sora', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --msa-font-body: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+    /* Spacing (8px grid) */
+    --msa-space-1: 0.25rem;  /* 4px */
+    --msa-space-2: 0.5rem;   /* 8px */
+    --msa-space-3: 0.75rem;  /* 12px */
+    --msa-space-4: 1rem;     /* 16px */
+    --msa-space-5: 1.25rem;  /* 20px */
+    --msa-space-6: 1.5rem;   /* 24px */
+    --msa-space-8: 2rem;     /* 32px */
+    --msa-space-10: 2.5rem;  /* 40px */
+    --msa-space-12: 3rem;    /* 48px */
+    --msa-space-16: 4rem;    /* 64px */
+    --msa-space-20: 5rem;    /* 80px */
+
+    /* Layout */
+    --msa-container-max: 1280px;
+    --msa-container-pad: clamp(1rem, 3.5vw, 2rem);
+
+    /* Radii */
+    --msa-radius-sm: 8px;
+    --msa-radius-md: 12px;
+    --msa-radius-lg: 18px;
+    --msa-radius-xl: 24px;
+    --msa-radius-pill: 9999px;
+
+    /* Elevation */
+    --msa-shadow-sm: 0 2px 8px rgba(10, 31, 77, 0.05);
+    --msa-shadow-md: 0 8px 24px rgba(10, 31, 77, 0.08);
+    --msa-shadow-card: 0 6px 20px rgba(10, 31, 77, 0.06), 0 1px 3px rgba(10, 31, 77, 0.04);
+    --msa-shadow-card-hover: 0 24px 48px rgba(6, 26, 68, 0.16), 0 4px 12px rgba(6, 26, 68, 0.08);
+    --msa-shadow-red: 0 8px 20px rgba(208, 2, 27, 0.28);
+    --msa-shadow-header: 0 6px 24px rgba(6, 26, 68, 0.09);
+
+    /* Event Card Hover Tokens */
+    --msa-card-lift-y: -6px;
+    --msa-card-lift-dur: 300ms;
+    --msa-card-lift-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --msa-card-zoom-scale: 1.05;
+    --msa-card-zoom-dur: 400ms;
+    --msa-card-zoom-ease: ease;
+    --msa-card-shadow-rest: 0 2px 8px rgba(6, 26, 68, 0.05), 0 1px 2px rgba(6, 26, 68, 0.04);
+    --msa-card-shadow-hover: 0 6px 14px rgba(6, 26, 68, 0.06), 0 14px 28px rgba(6, 26, 68, 0.08), 0 22px 44px rgba(6, 26, 68, 0.06);
+    --msa-card-border-grad: linear-gradient(135deg, rgba(10, 31, 77, 0.65) 0%, rgba(255, 194, 26, 0.72) 50%, rgba(208, 2, 27, 0.65) 100%);
+    --msa-card-border-dur: 300ms;
+
+    /* Transitions */
+    --msa-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --msa-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --msa-dur-fast: 180ms;
+    --msa-dur-med: 320ms;
+    --msa-dur-slow: 500ms;
+
+    /* Z-Index Scale */
+    --msa-z-base: 1;
+    --msa-z-card-float: 10;
+    --msa-z-header: 100;
+    --msa-z-floating: 300;
+    --msa-z-drawer: 400;
+  }
+}

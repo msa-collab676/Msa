@@ -1,0 +1,324 @@
+/* ==========================================================================
+   My Story Abroad (MSA) — Event Cards (Lift + Shadow, Image Zoom, Gradient Border)
+   ========================================================================== */
+
+@layer msa-cards {
+  /* Stationary outer wrapper: receives pointer hover so lifted card never flickers */
+  .msa-card-slot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+  }
+
+  .msa-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: var(--msa-white);
+    border: 1px solid var(--msa-border);
+    border-radius: var(--msa-radius-lg);
+    box-shadow: var(--msa-card-shadow-rest);
+    transform: translate3d(0, 0, 0);
+    transition: transform var(--msa-card-lift-dur) var(--msa-card-lift-ease),
+      box-shadow var(--msa-card-lift-dur) var(--msa-card-lift-ease);
+    overflow: hidden;
+  }
+
+  /* Effect 3: 1px Masked Brand Gradient Border Overlay (zero layout shift) */
+  @supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+    .msa-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: var(--msa-card-border-grad);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity var(--msa-card-border-dur) ease;
+    }
+  }
+
+  /* Media Header (sits beneath ::before ring; overlay badges remain fixed) */
+  .msa-card__media {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-top-left-radius: calc(var(--msa-radius-lg) - 1px);
+    border-top-right-radius: calc(var(--msa-radius-lg) - 1px);
+    background: linear-gradient(135deg, var(--msa-navy-900) 0%, var(--msa-navy-700) 100%);
+    flex-shrink: 0;
+  }
+
+  .msa-card__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform var(--msa-card-zoom-dur) var(--msa-card-zoom-ease);
+  }
+
+  .msa-card__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 26, 68, 0.25) 0%,
+      transparent 45%,
+      rgba(6, 26, 68, 0.22) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Floating Date Badge (Top Left — fixed, does not scale with image) */
+  .msa-card__date {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 3;
+    min-width: 56px;
+    padding: 0.45rem 0.6rem;
+    border-radius: 12px;
+    background: var(--msa-white);
+    box-shadow: 0 8px 20px rgba(6, 26, 68, 0.22);
+    text-align: center;
+    line-height: 1.05;
+  }
+
+  .msa-card__day {
+    display: block;
+    font-family: var(--msa-font-display);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--msa-red-600);
+  }
+
+  .msa-card__month {
+    display: block;
+    font-family: var(--msa-font-display);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--msa-navy-900);
+    margin-top: 2px;
+  }
+
+  /* Type Badge (Top Right — fixed, does not scale with image) */
+  .msa-card__badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    padding: 0.38rem 0.78rem;
+    border-radius: var(--msa-radius-pill);
+    background: rgba(6, 26, 68, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(6px);
+    color: var(--msa-white);
+    font-family: var(--msa-font-display);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(6, 26, 68, 0.24);
+  }
+
+  .msa-card__badge--live {
+    background: rgba(208, 2, 27, 0.94);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .msa-card__badge--past {
+    background: rgba(6, 26, 68, 0.92);
+    border-color: rgba(255, 194, 26, 0.55);
+    color: var(--msa-gold-400);
+  }
+
+  .msa-card__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 1.5rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--msa-navy-950) 0%, var(--msa-navy-800) 100%);
+    color: rgba(255, 255, 255, 0.85);
+    font-family: var(--msa-font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .msa-card__placeholder[hidden] {
+    display: none;
+  }
+
+  /* Demo / Sample indicator */
+  .msa-card__demo-tag {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    z-index: 3;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    background: rgba(6, 26, 68, 0.78);
+    color: var(--msa-gold-400);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(4px);
+  }
+
+  .msa-card__sample-banner {
+    position: relative;
+    z-index: 3;
+    background: var(--msa-gold-500);
+    color: var(--msa-navy-950);
+    font-family: var(--msa-font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-align: center;
+    padding: 0.32rem 0.75rem;
+    text-transform: uppercase;
+  }
+
+  /* Body (above ::before border ring so clickable content is never obscured) */
+  .msa-card__body {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: var(--msa-space-6);
+  }
+
+  .msa-card__title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--msa-navy-900);
+    margin-bottom: var(--msa-space-2);
+    line-height: 1.28;
+  }
+
+  .msa-card__desc {
+    font-size: 0.9375rem;
+    color: var(--msa-ink-500);
+    line-height: 1.58;
+    margin-bottom: var(--msa-space-5);
+  }
+
+  .msa-card__divider {
+    height: 1px;
+    background: var(--msa-border);
+    margin-block: var(--msa-space-4);
+  }
+
+  .msa-card__meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.875rem;
+    color: var(--msa-ink-700);
+  }
+
+  .msa-card__meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .msa-card__meta-item svg {
+    width: 17px;
+    height: 17px;
+    color: var(--msa-red-600);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .msa-card__footer {
+    margin-top: auto;
+  }
+
+  /* Desktop hover + keyboard focus parity (only on devices supporting true hover) */
+  @media (hover: hover) and (pointer: fine) {
+    .msa-card-slot:hover .msa-card,
+    .msa-card-slot:focus-within .msa-card {
+      transform: translate3d(0, var(--msa-card-lift-y), 0);
+      box-shadow: var(--msa-card-shadow-hover);
+    }
+
+    .msa-card-slot:hover .msa-card__img,
+    .msa-card-slot:focus-within .msa-card__img {
+      transform: scale(var(--msa-card-zoom-scale));
+    }
+
+    .msa-card-slot:hover .msa-card::before,
+    .msa-card-slot:focus-within .msa-card::before {
+      opacity: 1;
+    }
+  }
+
+  /* Touch / coarse-pointer devices: no sticky hover, no lift, no zoom; light :active feedback */
+  @media (hover: none), (pointer: coarse) {
+    .msa-card-slot:hover .msa-card,
+    .msa-card-slot:focus-within .msa-card {
+      transform: none;
+    }
+
+    .msa-card-slot:hover .msa-card__img,
+    .msa-card-slot:focus-within .msa-card__img {
+      transform: scale(1);
+    }
+
+    .msa-card-slot:hover .msa-card::before {
+      opacity: 0;
+    }
+
+    .msa-card-slot:active .msa-card,
+    .msa-card-slot:focus-within .msa-card {
+      box-shadow: var(--msa-card-shadow-hover);
+    }
+
+    .msa-card-slot:active .msa-card::before,
+    .msa-card-slot:focus-within .msa-card::before {
+      opacity: 1;
+    }
+  }
+
+  /* Reduced motion: instant shadow + border feedback, zero movement or transitions */
+  @media (prefers-reduced-motion: reduce) {
+    .msa-card,
+    .msa-card__img,
+    .msa-card::before {
+      transition: none !important;
+    }
+
+    .msa-card-slot:hover .msa-card,
+    .msa-card-slot:focus-within .msa-card {
+      transform: none !important;
+      box-shadow: var(--msa-card-shadow-hover);
+    }
+
+    .msa-card-slot:hover .msa-card__img,
+    .msa-card-slot:focus-within .msa-card__img {
+      transform: none !important;
+    }
+
+    .msa-card-slot:hover .msa-card::before,
+    .msa-card-slot:focus-within .msa-card::before {
+      opacity: 1;
+    }
+  }
+}

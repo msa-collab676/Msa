@@ -1,0 +1,806 @@
+/* ==========================================================================
+   My Story Abroad (MSA) — Layout, Utility Bar, Sticky Header, Breadcrumb,
+   Host Section, CTA Band, Footer & Floating WhatsApp
+   ========================================================================== */
+
+@layer msa-layout {
+  /* ------------------------------------------------------------------------
+     1. Top Utility Bar (Navy)
+     ------------------------------------------------------------------------ */
+  .msa-topbar {
+    background-color: var(--msa-navy-950);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.8125rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .msa-topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--msa-space-4);
+    min-height: 38px;
+    padding-block: var(--msa-space-1);
+  }
+
+  .msa-topbar__links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
+  }
+
+  .msa-topbar__link {
+    transition: color var(--msa-dur-fast) var(--msa-ease-out);
+    white-space: nowrap;
+  }
+
+  .msa-topbar__link:hover {
+    color: var(--msa-gold-500);
+  }
+
+  .msa-topbar__sep {
+    color: rgba(255, 255, 255, 0.32);
+    user-select: none;
+  }
+
+  .msa-topbar__tagline {
+    color: var(--msa-gold-500);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Main Sticky Header (White)
+     ------------------------------------------------------------------------ */
+  .msa-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--msa-z-header);
+    background-color: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--msa-border);
+    transition: box-shadow var(--msa-dur-med) var(--msa-ease-out),
+      background-color var(--msa-dur-med) var(--msa-ease-out);
+  }
+
+  .msa-header.is-scrolled {
+    box-shadow: var(--msa-shadow-header);
+    background-color: rgba(255, 255, 255, 0.99);
+  }
+
+  .msa-header__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--msa-space-6);
+    padding-block: 0.85rem;
+    transition: padding-block var(--msa-dur-med) var(--msa-ease-out);
+  }
+
+  .msa-header.is-scrolled .msa-header__top {
+    padding-block: 0.55rem;
+  }
+
+  /* Logo placeholder — preserves exact MSA branding */
+  .msa-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--msa-space-3);
+    flex-shrink: 0;
+  }
+
+  .msa-logo__img {
+    height: 54px;
+    width: auto;
+    object-fit: contain;
+    transition: transform var(--msa-dur-fast) var(--msa-ease-out);
+  }
+
+  .msa-logo:hover .msa-logo__img {
+    transform: scale(1.02);
+  }
+
+  .msa-header__contacts {
+    display: flex;
+    align-items: center;
+    gap: var(--msa-space-6);
+  }
+
+  .msa-contact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--msa-space-2);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--msa-navy-900);
+    transition: color var(--msa-dur-fast) var(--msa-ease-out);
+  }
+
+  .msa-contact-chip svg {
+    width: 17px;
+    height: 17px;
+    color: var(--msa-red-600);
+    flex-shrink: 0;
+  }
+
+  .msa-contact-chip:hover {
+    color: var(--msa-red-600);
+  }
+
+  /* Primary Navigation Row */
+  .msa-nav-bar {
+    border-top: 1px solid rgba(10, 31, 77, 0.06);
+  }
+
+  .msa-nav__list {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--msa-space-4);
+    min-height: 46px;
+  }
+
+  .msa-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.65rem;
+    font-family: var(--msa-font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--msa-navy-900);
+    transition: color var(--msa-dur-fast) var(--msa-ease-out);
+    white-space: nowrap;
+  }
+
+  .msa-nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2.5px;
+    background-color: var(--msa-red-600);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--msa-dur-med) var(--msa-ease-out);
+  }
+
+  .msa-nav__link:hover {
+    color: var(--msa-red-600);
+  }
+
+  .msa-nav__link:hover::after,
+  .msa-nav__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .msa-nav__link.is-active {
+    color: var(--msa-red-600);
+    font-weight: 700;
+  }
+
+  /* Mobile Hamburger Button */
+  .msa-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--msa-radius-md);
+    border: 1px solid var(--msa-border-strong);
+    background: var(--msa-white);
+    color: var(--msa-navy-900);
+    cursor: pointer;
+    transition: background-color var(--msa-dur-fast), color var(--msa-dur-fast);
+  }
+
+  .msa-menu-toggle:hover {
+    background: var(--msa-cream-50);
+    color: var(--msa-red-600);
+  }
+
+  /* Mobile Drawer */
+  .msa-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 26, 68, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: calc(var(--msa-z-drawer) - 1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--msa-dur-med) var(--msa-ease-out);
+  }
+
+  .msa-drawer-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .msa-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(88vw, 360px);
+    background: var(--msa-white);
+    z-index: var(--msa-z-drawer);
+    padding: var(--msa-space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--msa-space-6);
+    overflow-y: auto;
+    box-shadow: -12px 0 40px rgba(6, 26, 68, 0.22);
+    transform: translateX(100%);
+    transition: transform var(--msa-dur-med) var(--msa-ease-out);
+  }
+
+  .msa-drawer.is-open {
+    transform: translateX(0);
+  }
+
+  .msa-drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--msa-space-4);
+    border-bottom: 1px solid var(--msa-border);
+  }
+
+  .msa-drawer__head img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .msa-drawer__close {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--msa-radius-md);
+    border: 1px solid var(--msa-border);
+    background: var(--msa-surface-muted);
+    color: var(--msa-navy-900);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .msa-drawer__nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--msa-space-1);
+  }
+
+  .msa-drawer__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem var(--msa-space-3);
+    border-radius: var(--msa-radius-sm);
+    font-family: var(--msa-font-display);
+    font-weight: 600;
+    color: var(--msa-navy-900);
+    min-height: 44px;
+  }
+
+  .msa-drawer__link.is-active,
+  .msa-drawer__link:hover {
+    background: var(--msa-red-tint);
+    color: var(--msa-red-600);
+  }
+
+  .msa-drawer__footer {
+    margin-top: auto;
+    padding-top: var(--msa-space-4);
+    border-top: 1px solid var(--msa-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--msa-space-3);
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Breadcrumb Bar (Cream)
+     ------------------------------------------------------------------------ */
+  .msa-breadcrumb {
+    background-color: var(--msa-cream-50);
+    border-bottom: 1px solid rgba(208, 2, 27, 0.08);
+    padding-block: 0.75rem;
+  }
+
+  .msa-breadcrumb__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--msa-space-2);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--msa-ink-500);
+  }
+
+  .msa-breadcrumb__link {
+    color: var(--msa-navy-900);
+    font-weight: 600;
+    transition: color var(--msa-dur-fast);
+  }
+
+  .msa-breadcrumb__link:hover {
+    color: var(--msa-red-600);
+  }
+
+  .msa-breadcrumb__current {
+    color: var(--msa-red-600);
+    font-weight: 700;
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Events Section (#events)
+     ------------------------------------------------------------------------ */
+  .msa-events-section {
+    padding-block: clamp(3.5rem, 6vw, 5.5rem);
+    background-color: var(--msa-white);
+  }
+
+  .msa-section-head {
+    max-width: 720px;
+    margin-bottom: var(--msa-space-8);
+  }
+
+  .msa-section-head__title {
+    font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+    font-weight: 800;
+    margin-bottom: var(--msa-space-3);
+  }
+
+  .msa-section-head__desc {
+    font-size: 1.0625rem;
+    color: var(--msa-ink-500);
+  }
+
+  .msa-events-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--msa-space-3);
+    margin-bottom: var(--msa-space-6);
+    font-size: 0.9rem;
+    color: var(--msa-ink-500);
+  }
+
+  .msa-events-meta__count strong {
+    color: var(--msa-navy-900);
+  }
+
+  .msa-events-meta__clear {
+    background: none;
+    border: none;
+    padding: 0.25rem 0.5rem;
+    color: var(--msa-red-600);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .msa-events-meta__clear:hover {
+    color: var(--msa-red-800);
+  }
+
+  .msa-events-grid-wrap {
+    min-height: 440px;
+    padding-bottom: 12px;
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+  }
+
+  .msa-events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--msa-space-8);
+    align-items: stretch;
+  }
+
+  .msa-demo-footnote {
+    margin-top: var(--msa-space-8);
+    padding-top: var(--msa-space-4);
+    border-top: 1px dashed var(--msa-border-strong);
+    font-size: 0.8125rem;
+    color: var(--msa-ink-500);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--msa-space-3);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Host an Event Section (#host) — Cream Background
+     ------------------------------------------------------------------------ */
+  .msa-host-section {
+    background-color: var(--msa-cream-50);
+    padding-block: clamp(3.5rem, 6vw, 5.5rem);
+    border-top: 1px solid rgba(10, 31, 77, 0.06);
+  }
+
+  .msa-host-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .msa-host-content {
+    grid-column: span 6;
+  }
+
+  .msa-host-content__title {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 800;
+    margin-bottom: var(--msa-space-5);
+  }
+
+  .msa-host-content__text {
+    font-size: 1.02rem;
+    color: var(--msa-ink-700);
+    margin-bottom: var(--msa-space-4);
+  }
+
+  .msa-host-content__cta {
+    margin-top: var(--msa-space-4);
+  }
+
+  .msa-host-media {
+    grid-column: span 6;
+  }
+
+  .msa-host-frame {
+    position: relative;
+    border-radius: var(--msa-radius-xl);
+    overflow: hidden;
+    box-shadow: var(--msa-shadow-card-hover);
+    border: 4px solid var(--msa-white);
+    background: var(--msa-navy-900);
+  }
+
+  .msa-host-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform var(--msa-dur-slow) var(--msa-ease-out);
+  }
+
+  .msa-host-frame:hover img {
+    transform: scale(1.03);
+  }
+
+  .msa-host-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 44px;
+    pointer-events: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Red Gradient CTA Band (#cta)
+     ------------------------------------------------------------------------ */
+  .msa-cta-band {
+    background: var(--msa-grad-red);
+    color: var(--msa-white);
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .msa-cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 85% 20%, rgba(255, 194, 26, 0.22), transparent 55%);
+    pointer-events: none;
+  }
+
+  .msa-cta-band__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--msa-space-8);
+    flex-wrap: wrap;
+  }
+
+  .msa-cta-band__title {
+    color: var(--msa-white);
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 800;
+    margin-bottom: var(--msa-space-2);
+  }
+
+  .msa-cta-band__desc {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.0625rem;
+    max-width: 640px;
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Navy Footer
+     ------------------------------------------------------------------------ */
+  .msa-footer {
+    background: var(--msa-grad-navy);
+    color: rgba(255, 255, 255, 0.84);
+    padding-top: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  .msa-footer__grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: var(--msa-space-8);
+    padding-bottom: var(--msa-space-10);
+  }
+
+  .msa-footer__logo-wrap {
+    display: inline-flex;
+    background: var(--msa-white);
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--msa-radius-md);
+    margin-bottom: var(--msa-space-4);
+  }
+
+  .msa-footer__logo {
+    height: 46px;
+    width: auto;
+  }
+
+  .msa-footer__tagline {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: var(--msa-space-5);
+    max-width: 360px;
+  }
+
+  .msa-footer__contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--msa-space-3);
+    font-size: 0.88rem;
+  }
+
+  .msa-footer__contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--msa-space-2);
+  }
+
+  .msa-footer__contact-item svg {
+    width: 17px;
+    height: 17px;
+    color: var(--msa-gold-500);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .msa-footer__contact-item a:hover {
+    color: var(--msa-gold-500);
+  }
+
+  .msa-footer__col-title {
+    color: var(--msa-white);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: var(--msa-space-4);
+    padding-bottom: var(--msa-space-2);
+    position: relative;
+  }
+
+  .msa-footer__col-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 36px;
+    height: 2.5px;
+    background: var(--msa-gold-500);
+    border-radius: 2px;
+  }
+
+  .msa-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .msa-footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: color var(--msa-dur-fast), transform var(--msa-dur-fast);
+  }
+
+  .msa-footer__link:hover {
+    color: var(--msa-gold-500);
+    transform: translateX(4px);
+  }
+
+  /* Trust Strip */
+  .msa-trust-strip {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 194, 26, 0.08);
+    padding-block: var(--msa-space-4);
+  }
+
+  .msa-trust-strip__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--msa-space-4);
+  }
+
+  .msa-trust-strip__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--msa-space-2);
+    color: var(--msa-gold-500);
+    font-family: var(--msa-font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .msa-trust-strip__item svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Bottom Bar */
+  .msa-footer__bottom {
+    padding-block: var(--msa-space-5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--msa-space-4);
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .msa-footer__legal {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--msa-space-5);
+  }
+
+  .msa-footer__legal a:hover {
+    color: var(--msa-gold-500);
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Floating WhatsApp Button
+     ------------------------------------------------------------------------ */
+  .msa-whatsapp {
+    position: fixed;
+    right: clamp(16px, 2.5vw, 28px);
+    bottom: clamp(16px, 2.5vw, 28px);
+    z-index: var(--msa-z-floating);
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background-color: var(--msa-whatsapp);
+    color: var(--msa-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.34);
+    transition: transform 200ms ease,
+      box-shadow 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .msa-whatsapp:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 28px rgba(37, 211, 102, 0.44);
+    background-color: var(--msa-whatsapp-dark);
+  }
+
+  .msa-whatsapp__badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 20px;
+    height: 20px;
+    padding-inline: 5px;
+    border-radius: 999px;
+    background: var(--msa-red-600);
+    color: var(--msa-white);
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--msa-white);
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Responsive Breakpoints (1024 / 768 / 480)
+     ------------------------------------------------------------------------ */
+  @media (max-width: 1024px) {
+    .msa-events-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--msa-space-6);
+    }
+
+    .msa-host-content,
+    .msa-host-media {
+      grid-column: span 12;
+    }
+
+    .msa-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .msa-trust-strip__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .msa-topbar__links {
+      display: none;
+    }
+
+    .msa-topbar__inner {
+      justify-content: center;
+    }
+
+    .msa-header__contacts,
+    .msa-nav-bar {
+      display: none;
+    }
+
+    .msa-menu-toggle {
+      display: inline-flex;
+    }
+
+    .msa-logo__img {
+      height: 44px;
+    }
+
+    .msa-events-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .msa-trust-strip__list {
+      grid-template-columns: 1fr;
+      gap: var(--msa-space-3);
+    }
+
+    .msa-trust-strip__item {
+      justify-content: flex-start;
+    }
+
+    .msa-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .msa-whatsapp {
+      width: 50px;
+      height: 50px;
+      right: 12px;
+      bottom: 12px;
+    }
+  }
+}

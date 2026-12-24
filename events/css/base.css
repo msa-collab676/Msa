@@ -1,0 +1,143 @@
+/* ==========================================================================
+   My Story Abroad (MSA) — Scoped Base Styles & Typography
+   Scoped under .msa-events to prevent host CSS collisions in event.php
+   ========================================================================== */
+
+@layer msa-base {
+  .msa-events {
+    font-family: var(--msa-font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--msa-ink-700);
+    background-color: var(--msa-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    position: relative;
+  }
+
+  .msa-events *,
+  .msa-events *::before,
+  .msa-events *::after {
+    box-sizing: border-box;
+  }
+
+  .msa-events h1,
+  .msa-events h2,
+  .msa-events h3,
+  .msa-events h4 {
+    font-family: var(--msa-font-display);
+    color: var(--msa-navy-900);
+    margin: 0;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+  }
+
+  .msa-events p {
+    margin: 0;
+  }
+
+  .msa-events ul,
+  .msa-events ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .msa-events a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .msa-events img,
+  .msa-events video,
+  .msa-events svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  .msa-events button,
+  .msa-events input {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  .msa-events :focus-visible {
+    outline: 3px solid var(--msa-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .msa-events .msa-surface-light :focus-visible,
+  .msa-events .msa-main-header :focus-visible,
+  .msa-events .msa-events-section :focus-visible,
+  .msa-events .msa-host-section :focus-visible {
+    outline-color: var(--msa-focus-ring-dark);
+  }
+
+  /* Screen-reader only utility */
+  .msa-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Skip to content link */
+  .msa-skip-link {
+    position: fixed;
+    top: -100px;
+    left: var(--msa-space-4);
+    z-index: 9999;
+    padding: var(--msa-space-3) var(--msa-space-5);
+    background: var(--msa-navy-900);
+    color: var(--msa-gold-500);
+    font-weight: 700;
+    border-radius: var(--msa-radius-md);
+    box-shadow: var(--msa-shadow-md);
+    transition: top var(--msa-dur-fast) var(--msa-ease-out);
+  }
+
+  .msa-skip-link:focus {
+    top: var(--msa-space-4);
+  }
+
+  /* Container */
+  .msa-container {
+    width: 100%;
+    max-width: var(--msa-container-max);
+    margin-inline: auto;
+    padding-inline: var(--msa-container-pad);
+  }
+
+  /* Eyebrow label */
+  .msa-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--msa-space-2);
+    font-family: var(--msa-font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--msa-red-600);
+    margin-bottom: var(--msa-space-3);
+  }
+
+  .msa-eyebrow--gold {
+    color: var(--msa-gold-500);
+  }
+
+  /* Search highlight mark */
+  .msa-events mark.msa-highlight {
+    background-color: rgba(255, 194, 26, 0.35);
+    color: var(--msa-navy-900);
+    padding: 0 2px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+}

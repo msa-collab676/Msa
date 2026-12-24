@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>About Us | My Story Abroad – MSA</title><meta content="Discover My Story Abroad, connecting students with international education opportunities and helping universities explore growth in India." name="description"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#08285c;--deep:#061b43;--navy-light:#12396f;--red:#c90012;--red-hover:#a5000e;
+  --gold:#ffc12b;--gold-light:#fff3d6;--gold-hover:#e5ab1f;--cream:#fffaf4;--mint:#fff5e7;
+  --ink:#071b42;--text:#2c3e5a;--muted:#526079;--line:#e9e7e3;--line-light:#f0eee9;--white:#ffffff;
+  --font-heading:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --font-body:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --shadow-sm:0 2px 8px rgba(8,40,92,.06);--shadow-md:0 8px 24px rgba(8,40,92,.08);--shadow-lg:0 16px 36px rgba(8,40,92,.12);
+  --transition:all .25s ease;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:#fff}
+h1,h2,h3,h4{font-family:var(--font-heading);letter-spacing:-.035em;line-height:1.14;margin:0}
+p{line-height:1.75;color:var(--text);margin-top:0}
+a{text-decoration:none;color:inherit}
+.container{width:min(1280px,calc(100% - 48px));margin:0 auto}
+.lead{font-size:clamp(15px,1.25vw,18px);line-height:1.68;color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-heading);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.eyebrow.gold{color:var(--gold)}
+.section{padding:85px 0;position:relative}
+.section.soft{background-color:var(--cream)}
+.section-intro{max-width:720px;margin-bottom:48px}
+.section-intro.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-intro p{font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 26px;background:linear-gradient(145deg,#e30417,var(--red));color:var(--white);border:1px solid var(--red);border-radius:8px;font-family:var(--font-heading);font-size:13px;font-weight:700;letter-spacing:.02em;box-shadow:0 4px 14px rgba(201,0,18,.2);transition:var(--transition);white-space:nowrap;min-height:44px}
+.btn:hover{background:var(--red-hover);border-color:var(--red-hover);color:var(--white);transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,0,18,.3)}
+.btn.sm{padding:9px 16px;font-size:12px;min-height:38px}
+.btn.light{background:var(--white);color:var(--navy);border-color:var(--white);box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.btn.light:hover{background:var(--gold-light);color:var(--navy);border-color:var(--gold-light)}
+.btn.outline{background:rgba(6,27,67,.3);color:var(--white);border:2px solid rgba(255,255,255,.85);box-shadow:none}
+.btn.outline:hover{background:var(--white);color:var(--navy);border-color:var(--white)}
+.breadcrumbs{background:var(--cream);border-bottom:1px solid var(--line);padding:12px 0;font-size:12px;color:var(--muted)}
+.breadcrumbs .container{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.breadcrumbs a{color:var(--navy);font-weight:600}
+.breadcrumbs a:hover{color:var(--red)}
+.breadcrumbs span.current{color:var(--red);font-weight:700}
+.hero{position:relative;min-height:520px;display:flex;align-items:center;color:var(--white);background-position:center;background-size:cover;background-repeat:no-repeat}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,#061b43 0%,rgba(8,40,92,.95) 34%,rgba(8,40,92,.82) 55%,rgba(6,27,67,.3) 88%)}
+.hero .container{position:relative;z-index:2;padding:60px 0}
+.hero-content{max-width:740px}
+.hero h1{color:var(--white);font-size:clamp(38px,4.8vw,68px);margin-bottom:16px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#e4edf8;font-size:17px;line-height:1.65;border-left:4px solid var(--gold);padding-left:18px;margin-bottom:24px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);transition:var(--transition);display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:#d8d4cd}
+.card-body{padding:26px;display:flex;flex-direction:column;flex-grow:1}
+.card-icon{width:54px;height:54px;border-radius:14px;background:var(--gold-light);color:var(--red);display:grid;place-items:center;font-size:26px;margin-bottom:16px}
+.feature-photo{border-radius:14px;min-height:440px;background-size:cover;background-position:center;box-shadow:var(--shadow-md)}
+.cta-banner{padding:55px 0;background:linear-gradient(135deg,#df0014,#ad000e);color:var(--white)}
+.cta-banner .container{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.cta-banner h2{color:var(--white);margin-bottom:8px;font-size:clamp(26px,3vw,38px)}
+.cta-banner p{color:#ffe6e8;font-size:16px;margin:0}
+
+/* .msa-team styles */
+.msa-team{background:#fff;color:var(--muted);font-family:var(--font-body)}
+.msa-team .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2rem)}
+.msa-team section[id],.msa-team article[id]{scroll-margin-top:130px}
+.msa-team h2,.msa-team h3{font-family:var(--font-heading);color:var(--navy);margin:0;letter-spacing:-.02em;line-height:1.15}
+.msa-team a{color:var(--red);font-weight:600;text-underline-offset:3px}
+.msa-team .eyebrow{margin:0 0 .75rem;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.msa-team .band{padding:clamp(3.5rem,7.5vw,5.5rem) 0}
+.msa-team .cream{background:var(--cream)}
+.msa-team .head{text-align:center;max-width:46rem;margin:0 auto clamp(2.2rem,4.5vw,3.4rem)}
+.msa-team .head h2{font-size:clamp(1.9rem,4vw,2.85rem);font-weight:800}
+.msa-team .head h2::after{content:"";display:block;width:52px;height:4px;border-radius:4px;background:var(--gold);margin:14px auto 0}
+.msa-team .head p{margin:1rem 0 0;font-size:1.05rem;color:var(--muted)}
+.msa-strip{background:var(--gold-light);border-top:1px solid #f3dfa6;border-bottom:1px solid #f3dfa6}
+.msa-strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding-top:1.5rem;padding-bottom:1.5rem}
+.msa-strip strong{display:block;font:800 1.15rem var(--font-heading);color:var(--navy)}
+.msa-strip span{font-size:.92rem;color:var(--text)}
+.msa-team .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(8,40,92,.04);display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+.msa-team .card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(8,40,92,.08)}
+.msa-team .photo{position:relative;aspect-ratio:1/1;background:linear-gradient(180deg,#f3f6fb 0%,#e8eef7 100%);border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.msa-team .photo img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.msa-team .body{padding:1.35rem 1.45rem 1.55rem}
+.msa-team .role{margin:.28rem 0 0;font-size:.88rem;font-weight:700;color:#ffe09a}
+.msa-team .cred{margin:.28rem 0 0;font-size:.88rem;font-weight:500}
+.msa-team .ticks{list-style:none;margin:1rem 0 0;padding:1rem 0 0;border-top:1px solid var(--line)}
+.msa-team .ticks li{position:relative;padding-left:1.2rem;margin:.4rem 0;font-size:.95rem}
+.msa-team .ticks li::before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:.45rem;border-radius:50%;background:var(--gold)}
+.msa-team .portrait-gallery,.msa-team .diagonal-section{background:radial-gradient(ellipse at 20% 10%,#fff 0%,#f8f6f0 65%,#eeeae2 100%)}
+.msa-team .diagonal-section .grid4{display:grid;grid-template-columns:1fr;gap:52px 22px;max-width:1000px;margin:0 auto}
+.msa-team .diagonal-profile{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:260px;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none;padding:28px 42px;color:#fff;max-width:1000px;width:100%;margin:0 auto;gap:24px}
+.msa-team .diagonal-profile:hover{transform:none;box-shadow:none}
+.msa-team .diagonal-profile::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 12%,100% 0,100% 88%,0 100%);background:linear-gradient(110deg,#071b43,#184783);border-bottom:5px solid var(--gold)}
+.msa-team .diagonal-profile:nth-child(even)::before{background:linear-gradient(110deg,#830014,#c60020)}
+.msa-team .diagonal-profile:nth-child(3n)::before{background:linear-gradient(110deg,#614000,#966700)}
+.msa-team .diagonal-profile .photo,.msa-team .diagonal-profile:nth-child(even) .photo{grid-column:2;grid-row:1;width:min(100%,300px);height:auto;aspect-ratio:1/1;margin:-52px 0 -6px;justify-self:center;border-radius:50%;border:4px solid var(--gold);background:rgba(255,255,255,.12);box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.msa-team .diagonal-profile:nth-child(even) .photo{grid-column:1}
+.msa-team .diagonal-profile .body{grid-column:1;grid-row:1;padding:18px 0;color:#fff;min-width:0}
+.msa-team .diagonal-profile:nth-child(even) .body{grid-column:2}
+.msa-team .diagonal-profile h3{color:#fff;font-size:clamp(1.35rem,2.8vw,1.95rem);margin:.35rem 0}
+.msa-team .diagonal-profile .cred,.msa-team .diagonal-profile .bio,.msa-team .diagonal-profile a{color:#fff;overflow-wrap:anywhere}
+.msa-team .diagonal-profile .bio{margin-top:.85rem;padding-top:.85rem;border-top:1px solid rgba(255,255,255,.25);font-size:.94rem;line-height:1.58}
+
+/* Vision & Mission: Single card stacked layout */
+.msa-team .vm{display:grid;grid-template-columns:1fr;gap:1.75rem;max-width:960px;margin:0 auto}
+.msa-team .vm .card{padding:2.1rem 2.2rem;border-top:5px solid var(--gold);background:linear-gradient(180deg,#fffdf9 0%,#fff 100%)}
+.msa-team .vm .card.mission{border-top-color:var(--red);background:linear-gradient(180deg,#fffafa 0%,#fff 100%)}
+.msa-team .vm-label{display:inline-block;margin-bottom:.65rem;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#a87200}
+.msa-team .vm .card.mission .vm-label{color:var(--red)}
+.msa-team .vm h3{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.65rem,2.6vw,2.05rem);font-weight:700;color:var(--navy)}
+.msa-team .vm-quote{margin:1rem 0 0;padding-left:1rem;border-left:3px solid var(--gold);font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.12rem;line-height:1.65;color:var(--ink)}
+.msa-team .vm .card.mission .vm-quote{border-left-color:var(--red)}
+.msa-team .vm .card.mission .ticks li::before{background:var(--red)}
+
+.msa-team .about{max-width:46rem;margin:0 auto 2.5rem;text-align:center;font-size:1.08rem;color:var(--text)}
+.msa-team .domains{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.msa-team .domain{padding:1.6rem 1.5rem;border-top:4px solid var(--gold)}
+.msa-team .domain h3{font-size:1.15rem;font-weight:800;margin-bottom:.6rem}
+.msa-team .domain p{margin:0;font-size:.95rem}
+.msa-team .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.msa-team .office{padding:1.7rem 1.8rem}
+.msa-team .office h3{font-size:1.2rem;font-weight:800}
+.msa-team .office .where{margin:.2rem 0 .8rem;font-size:.85rem;font-weight:700;color:var(--red)}
+.msa-team .office address{font-style:normal;font-size:.95rem;line-height:1.65;color:var(--text)}
+.msa-team .office address a{display:block;margin-top:4px}
+
+@media(max-width:1280px){.container{width:min(1200px,calc(100% - 40px))}}
+@media(max-width:1080px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}.section{padding:70px 0}.msa-team .diagonal-profile{padding:26px 28px}.msa-team .diagonal-profile .photo,.msa-team .diagonal-profile:nth-child(even) .photo{width:min(100%,240px)}}
+@media(max-width:960px){.msa-team .domains,.msa-team .grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.container{width:min(100% - 36px,860px)}.grid-2{grid-template-columns:1fr;gap:32px!important}.feature-photo{min-height:340px}.hero{min-height:460px}.hero .container{padding:48px 0}.hero p{font-size:16px}.section-intro{margin-bottom:36px}}
+@media(max-width:767px){.container{width:calc(100% - 30px)}.section{padding:60px 0}.hero{min-height:auto}.hero .container{padding:42px 0 48px}.hero h1{font-size:clamp(28px,6.5vw,42px)}.hero p{font-size:15px;padding-left:14px;border-left-width:3px}.grid-3,.grid-4{grid-template-columns:1fr}.grid-2{gap:26px!important}.cta-banner .container{flex-direction:column;align-items:flex-start;gap:18px}}
+@media(max-width:760px){.msa-strip .wrap{grid-template-columns:1fr;gap:.9rem}.msa-team .diagonal-profile{grid-template-columns:1fr;gap:10px;padding:40px 22px;text-align:center}.msa-team .diagonal-profile::before{clip-path:polygon(0 4%,100% 0,100% 96%,0 100%)}.msa-team .diagonal-profile .photo,.msa-team .diagonal-profile:nth-child(even) .photo{grid-column:1;grid-row:1;width:200px;margin:-56px 0 6px}.msa-team .diagonal-profile .body,.msa-team .diagonal-profile:nth-child(even) .body{grid-column:1;grid-row:2;padding:8px 0 0}}
+@media(max-width:600px){.msa-team .domains,.msa-team .grid3{grid-template-columns:1fr}.msa-team .vm .card{padding:1.6rem 1.35rem}}
+@media(max-width:480px){.container{width:calc(100% - 24px)}.btn{white-space:normal;text-align:center}.hero-actions{flex-direction:column;gap:10px;width:100%}.hero-actions .btn{width:100%}.feature-photo{min-height:250px}.card-body{padding:20px 16px}.card-icon{width:46px;height:46px;font-size:22px}.cta-banner .btn{width:100%}.msa-team .diagonal-profile{padding:34px 16px}.msa-team .diagonal-profile .photo,.msa-team .diagonal-profile:nth-child(even) .photo{width:170px;margin:-48px 0 6px}}
+</style>
+<style id="msa-shared-header-css">
+.msa-topbar{background:#072b62;color:#fff;font-family:'DM Sans',Arial,sans-serif;font-size:12px;padding:9px 0;line-height:1.4}
+.msa-topbar-inner{width:min(1450px,calc(100% - 48px));margin:auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.msa-header{position:sticky;top:0;z-index:90;background:#fff;box-shadow:0 2px 20px rgba(12,49,48,.05);font-family:'DM Sans',Arial,sans-serif;border-bottom:0}
+.msa-header-inner{width:min(1450px,calc(100% - 48px));margin:auto;min-height:112px;display:flex;align-items:center;gap:16px}
+.msa-brand{display:flex;align-items:center;gap:14px;min-width:425px;text-decoration:none;color:inherit}
+.msa-brandlogo{height:100px;width:100px;object-fit:contain;flex:none;display:block}
+.msa-brand strong{display:block;font:800 19px Manrope,'Plus Jakarta Sans',sans-serif;letter-spacing:-.045em;line-height:1.1;white-space:nowrap;color:#081e48}
+.msa-brand strong em{font-style:normal;color:#c90012}
+.msa-brand small{display:block;font-size:12px;letter-spacing:0;text-transform:none;color:#071b42;margin-top:5px;font-weight:500}
+.msa-navright{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:17px}
+.msa-navcontact{display:flex;align-items:center;gap:18px;font-size:11px;color:#071b42;font-weight:700}
+.msa-navcontact a{text-decoration:none;color:inherit}
+.msa-btn-appt{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(145deg,#f2081d,#b9000b);border:1px solid #c90012;color:#fff!important;padding:11px 15px;border-radius:10px;font-weight:700;font-size:11px;line-height:1;box-shadow:0 4px 10px rgba(185,0,11,.1);text-decoration:none;transition:background-color .2s,transform .2s}
+.msa-btn-appt:hover{background:#a80010;transform:translateY(-1px)}
+.msa-links{display:flex;align-items:center;gap:19px;margin-left:0;white-space:nowrap;font-weight:700;border-top:0;padding:0}
+.msa-links a{font-size:11px;color:#071b42;text-decoration:none;transition:color .2s}
+.msa-links a:hover{color:#c90012}
+.msa-links a.active{color:#c90012;border-bottom:2px solid #c90012;padding-bottom:8px}
+.msa-mobilemenu{display:none;margin-left:auto;border:0;background:transparent;font-size:26px;color:#071b42;cursor:pointer}
+.msa-mobilelinks{display:none}
+@media(max-width:1300px){.msa-brand{min-width:340px}.msa-brandlogo{width:78px;height:78px}.msa-brand strong{font-size:16px}.msa-navcontact{gap:10px}.msa-links{gap:11px}.msa-links a{font-size:10px}}
+@media(max-width:1050px){.msa-navcontact{display:none}.msa-header-inner{min-height:90px}.msa-navright{display:none}.msa-mobilemenu{display:block}.msa-brand{min-width:0}.msa-mobilelinks.open{display:flex;flex-direction:column;padding:15px 24px;gap:14px;border-top:1px solid #e9e7e3;font-weight:700;background:#fff}.msa-mobilelinks a{font-size:13px;color:#071b42;text-decoration:none}.msa-mobilelinks a.active{color:#c90012}}
+@media(max-width:760px){.msa-topbar{display:none}.msa-header-inner{width:min(100% - 32px,1450px)}.msa-brandlogo{width:67px;height:67px}.msa-brand strong{font-size:14px}.msa-brand small{font-size:10px}}
+</style>
+<style id="msa-shared-footer-css">
+.site-footer{background:#061b43;color:#c7d8ed;padding:70px 0 28px;border-top:1px solid rgba(255,255,255,.08);font-family:'DM Sans',Arial,sans-serif}
+.site-footer .footer-container{width:min(1280px,calc(100% - 48px));margin:0 auto}
+.site-footer .footer-grid{display:grid;grid-template-columns:2fr 1.1fr 1.2fr 1.1fr;gap:40px;margin-bottom:45px}
+.site-footer .footer-col h4{color:#fff;font-family:Manrope,sans-serif;font-size:16px;font-weight:800;letter-spacing:-.02em;margin:0 0 20px;position:relative}
+.site-footer .footer-col h4::after{content:'';display:block;width:28px;height:2px;background-color:#ffc12b;margin-top:8px}
+.site-footer .footer-links{display:flex;flex-direction:column;gap:10px}
+.site-footer .footer-links a{display:block;margin:0;font-size:13px;color:#b5cbe6;text-decoration:none;transition:all .25s ease}
+.site-footer .footer-links a:hover{color:#ffc12b;transform:translateX(3px)}
+.site-footer .footer-brand{display:inline-flex;align-items:center;text-decoration:none;margin:0 0 16px}
+.site-footer .footer-logo{width:76px;height:76px;object-fit:contain;background:transparent;border:none;padding:0;display:block;margin-bottom:0;transition:transform .2s ease}
+.site-footer .footer-logo:hover{transform:scale(1.05)}
+.site-footer .footer-about-text{font-size:13px;line-height:1.7;color:#a4bedc;margin:0 0 18px;max-width:none}
+.site-footer .footer-contact-info{display:flex;flex-direction:column;gap:8px;font-size:13px;color:#d1e2f7}
+.site-footer .footer-contact-info span,.site-footer .footer-contact-info a{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;margin:0;font-size:13px;transition:color .2s ease}
+.site-footer .footer-contact-info a:hover{color:#ffc12b;text-decoration:underline}
+.site-footer .footer-badge-strip{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap;gap:14px;font-size:12px;font-weight:700;color:#ffc12b}
+.site-footer .msa-social{margin-top:26px;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.18);background:transparent}
+.site-footer .msa-social-links{display:flex;flex-wrap:wrap;gap:12px}
+.site-footer .msa-social-links a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;margin:0;border:1px solid rgba(255,255,255,.34);border-radius:9px;color:#fff;text-decoration:none;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.site-footer .msa-social-links a:hover,.site-footer .msa-social-links a:focus-visible{background:#ffc12b;border-color:#ffc12b;color:#08285c}
+.site-footer .msa-social-links a:focus-visible{outline:2px solid #ffc12b;outline-offset:3px}
+.site-footer .msa-social-links a svg{width:23px;height:23px;flex:none}
+.site-footer .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:12px;color:#8faecf;flex-wrap:wrap;gap:14px}
+.site-footer .footer-bottom-links{display:flex;gap:18px;flex-wrap:wrap}
+.site-footer .footer-bottom-links a{display:inline;margin:0;font-size:12px;color:#8faecf;text-decoration:none}
+.site-footer .footer-bottom-links a:hover{color:#ffc12b}
+@media (max-width:1280px){.site-footer .footer-container{width:min(1200px,calc(100% - 40px))}}
+@media (max-width:1080px){.site-footer .footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
+@media (max-width:900px){.site-footer .footer-container{width:min(100% - 36px,860px)}}
+@media (max-width:767px){
+  .site-footer .footer-container{width:calc(100% - 30px)}
+  .site-footer .footer-grid{grid-template-columns:1fr;gap:30px}
+  .site-footer .footer-badge-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .site-footer .footer-bottom{flex-direction:column;align-items:flex-start;gap:12px}
+}
+@media (max-width:480px){
+  .site-footer .footer-container{width:calc(100% - 24px)}
+  .site-footer .footer-badge-strip{grid-template-columns:1fr}
+}
+</style>
+<style id="msa-responsive-global-css">
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%}
+@media(max-width:1050px){
+  .brand,.msa-brand{min-width:0!important}
+  .navinner,.msa-header-inner{min-height:82px!important}
+}
+@media(max-width:760px){
+  .brand strong,.msa-brand strong{font-size:14px!important;white-space:normal!important;line-height:1.15}
+  .brandlogo,.msa-brandlogo{width:58px!important;height:58px!important}
+}
+@media(max-width:480px){
+  .checks,.journey,.destination-tiles,.service-teaser{grid-template-columns:1fr!important}
+  .section{padding:48px 0}
+}
+</style>
+<style id="msa-brand-font-css">
+.brand strong,.msa-brand strong{font-family:'Manrope',sans-serif!important;font-weight:800!important;font-size:19px!important;line-height:1.1!important;letter-spacing:-.02em!important;color:#081e48!important;white-space:nowrap}
+.brand strong em,.msa-brand strong em{font-style:normal!important;color:#c90012!important}
+.brand small,.msa-brand small{display:block!important;font-family:'DM Sans',Arial,sans-serif!important;font-weight:500!important;font-size:12px!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;color:#071b42!important;margin-top:5px!important}
+@media(max-width:1300px){.brand strong,.msa-brand strong{font-size:16px!important}}
+@media(max-width:760px){.brand strong,.msa-brand strong{font-size:14px!important;white-space:normal!important;line-height:1.15!important}.brand small,.msa-brand small{font-size:10px!important}}
+</style>
+<style id="msa-fixed-header-css">
+body{padding-top:112px!important}
+.nav,.msa-header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:1000!important;background:#fff!important}
+.topbar,.msa-topbar{display:none!important}
+@media(max-width:1050px){body{padding-top:82px!important}}
+</style>
+
+<style id="msa-about-dropdown-css">
+.msa-dropdown{position:relative;display:inline-flex;align-items:center}
+.msa-dropdown>a{display:inline-flex;align-items:center;gap:4px}
+.msa-dropdown-menu{position:absolute;top:100%;left:0;min-width:170px;background:#fff;border:1px solid #e9e7e3;border-radius:10px;box-shadow:0 12px 28px rgba(8,40,92,.14);padding:8px 0;display:none;flex-direction:column;z-index:1100}
+.msa-dropdown:hover .msa-dropdown-menu,.msa-dropdown:focus-within .msa-dropdown-menu,.msa-dropdown.open .msa-dropdown-menu{display:flex}
+.msa-dropdown-menu a{display:block;padding:9px 16px;font-size:12px!important;font-weight:700;color:#071b42;white-space:nowrap;border-bottom:0!important}
+.msa-dropdown-menu a:hover{background:#fff5e7;color:#c90012!important}
+.msa-sublink{padding-left:18px!important;font-size:12px!important;color:#526079!important}
+</style><style id="msa-header-social-css">
+.msa-header-social{display:inline-flex;align-items:center;gap:6px;margin-left:2px}
+.msa-header-social a{display:inline-flex!important;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;border:1px solid #dce3ee;background:#f8fafd;color:#08285c!important;text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.msa-header-social a:hover{background:#08285c;border-color:#08285c;color:#ffc12b!important;transform:translateY(-1px)}
+.msa-header-social svg{width:14px;height:14px;display:block;flex:none}
+.msa-mobile-social{display:flex;align-items:center;gap:10px;padding-top:8px;border-top:1px solid #e9e7e3;margin-top:4px}
+.msa-mobile-social a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid #dce3ee;background:#f8fafd;color:#08285c!important;font-size:12px;font-weight:700;text-decoration:none}
+.msa-mobile-social svg{width:15px;height:15px;flex:none}
+</style><style id="msa-brand-stack-css">
+.brand,.msa-brand{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;text-align:center!important}
+.brandlogo,.msa-brandlogo{width:64px!important;height:64px!important;object-fit:contain!important;display:block!important;flex:none!important}
+.brand small,.msa-brand small{display:block!important;font-family:'DM Sans',Arial,sans-serif!important;font-weight:700!important;font-size:11px!important;line-height:1.15!important;letter-spacing:.02em!important;color:#08285c!important;margin:0!important;white-space:nowrap!important}
+.navinner,.msa-header-inner{min-height:96px!important}
+body{padding-top:96px!important}
+@media(max-width:1050px){
+  .navinner,.msa-header-inner{min-height:82px!important}
+  body{padding-top:82px!important}
+  .brandlogo,.msa-brandlogo{width:54px!important;height:54px!important}
+}
+@media(max-width:760px){
+  .brandlogo,.msa-brandlogo{width:48px!important;height:48px!important}
+  .brand small,.msa-brand small{font-size:9.5px!important}
+}
+</style></head><body>
+<header class="msa-header"><div class="msa-header-inner"><a class="msa-brand" href="../index.html"><img alt="My Story Abroad MSA — Creating Success Stories" class="msa-brandlogo" src="../assets/msa-logo.png"/><small>Creating Success Stories</small></a><div class="msa-navright"><div class="msa-navcontact"><span>&#9742; &nbsp; +91 98765 43210</span><span>&#9993; &nbsp; connect@mystoryabroad.in</span><span>&#128205; Vadodara, Gujarat</span><span class="msa-header-social" aria-label="Social media"><a href="https://www.linkedin.com/in/my-story-abroad-88b215150" target="_blank" rel="noopener noreferrer" aria-label="MSA on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 9h4v12H3zm6 0h4v2c1-2 3-2 4-2 3 0 4 2 4 5v7h-4v-7c0-2-1-2-2-2s-2 1-2 2v7H9z"/></svg></a><a href="https://www.instagram.com/mystoryabroad_india/" target="_blank" rel="noopener noreferrer" aria-label="MSA on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></span><a class="msa-btn-appt" href="../contact/index.html">Book an Appointment &#8599;</a></div><nav aria-label="Main navigation" class="msa-links"><a href="../index.html">Home</a><div class="msa-dropdown"><a class="active" href="../about/index.html">About Us &#9662;</a><div class="msa-dropdown-menu" role="menu"><a href="../about/index.html#our-team" role="menuitem">Our Team</a><a href="../about/index.html#vision" role="menuitem">Vision</a><a href="../about/index.html#mission" role="menuitem">Mission</a></div></div><a href="../destinations/index.html">Destinations</a><a href="../events/index.html">Events</a><a href="../testimonials/index.html">Testimonials</a><a href="../student-services/index.html">Student Services</a><a href="../institutional-services/index.html">Institutional Services</a><a href="../resources/index.html">Resources</a><a href="../contact/index.html">Contact Us</a></nav></div><button aria-label="Toggle navigation" class="msa-mobilemenu" onclick="document.querySelector('.msa-mobilelinks').classList.toggle('open')">&#9776;</button></div><div class="msa-mobilelinks"><a href="../index.html">Home</a><a class="active" href="../about/index.html">About Us</a><a class="msa-sublink" href="../about/index.html#our-team">&#8627; Our Team</a><a class="msa-sublink" href="../about/index.html#vision">&#8627; Vision</a><a class="msa-sublink" href="../about/index.html#mission">&#8627; Mission</a><a href="../destinations/index.html">Destinations</a><a href="../events/index.html">Events</a><a href="../testimonials/index.html">Testimonials</a><a href="../student-services/index.html">Student Services</a><a href="../institutional-services/index.html">Institutional Services</a><a href="../resources/index.html">Resources</a><a href="../contact/index.html">Contact Us</a><div class="msa-mobile-social"><a href="https://www.linkedin.com/in/my-story-abroad-88b215150" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 9h4v12H3zm6 0h4v2c1-2 3-2 4-2 3 0 4 2 4 5v7h-4v-7c0-2-1-2-2-2s-2 1-2 2v7H9z"/></svg> LinkedIn</a><a href="https://www.instagram.com/mystoryabroad_india/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a></div></div></header>
+<div class="breadcrumbs">
+  <div class="container">
+    <a href="../index.html">Home</a>
+    <span>/</span>
+    <span class="current">About Us</span>
+  </div>
+</div>
+
+<main>
+  <section class="hero" style="background-image: url('assets/campus-hero.png');">
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="eyebrow gold">ABOUT MY STORY ABROAD</span>
+        <h1>Guiding Ambitions.Shaping Global <span>Futures.</span></h1>
+        <p>My Story Abroad (MSA) was founded with a singular conviction: international education should be personalized, honest, and accessible to every deserving student.</p>
+        <div class="hero-actions">
+          <a class="btn" href="../contact/index.html">Get Profile Assessment ↗</a>
+          <a class="btn outline" href="../institutional-services/index.html">Institutional Partnerships →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items: center; gap: 60px;">
+        <div>
+          <span class="eyebrow">OUR STORY &amp; VISION</span>
+          <h2>A Bridge Between Dreams and Global Reality</h2>
+          <p class="lead">International education is more than getting an admission letter—it is a life-transforming journey that redefines personal horizons and unlocks global careers.</p>
+          <p>Headquartered in Vadodara, Gujarat, My Story Abroad (MSA) serves as a trusted advisory bridge between ambitious students across India and leading academic institutions worldwide.</p>
+          <p>We strip away confusing industry jargon, misleading hype, and generic university recommendations, replacing them with authentic career counseling, meticulous documentation, and high-integrity support.</p>
+          <div style="margin-top: 24px;">
+            <a class="btn" href="../contact/index.html">Meet Our Advisory Team ↗</a>
+          </div>
+        </div>
+        <div class="feature-photo" style="background-image: url('../assets/hero-campus.png');"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-intro center">
+        <span class="eyebrow">OUR PILLARS</span>
+        <h2>What Drives Every Decision at MSA</h2>
+        <p class="lead">Built on transparency, academic rigor, and relentless student advocacy.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-body">
+            <span style="font-family: var(--font-heading); font-size: 32px; font-weight: 800; color: var(--gold);">01</span>
+            <h3 style="margin-top: 8px;">Transparent Guidance</h3>
+            <p>We provide accurate facts on total cost of attendance, real living expenses, post-study work regulations, and genuine employment landscapes.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <span style="font-family: var(--font-heading); font-size: 32px; font-weight: 800; color: var(--gold);">02</span>
+            <h3 style="margin-top: 8px;">Academic Suitability</h3>
+            <p>We match applicants to programmes that genuinely align with their academic strengths, intellectual passions, and 10-year professional goals.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <span style="font-family: var(--font-heading); font-size: 32px; font-weight: 800; color: var(--gold);">03</span>
+            <h3 style="margin-top: 8px;">Global Partnerships</h3>
+            <p>We work closely with world-class universities to represent their academic standards and facilitate impactful institutional collaborations in India.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">OUR CORE VALUES</span>
+        <h2>The Principles We Stand By</h2>
+        <p>Every consultation, SOP critique, and visa document follows our highest standards of professional ethics.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
+          <div class="card-body">
+            <div class="card-icon">⚖️</div>
+            <h3>Integrity &amp; Honesty</h3>
+            <p>Zero false promises, zero inflated visa guarantees. Just candid, factual, and deeply researched guidance.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="card-icon">🎯</div>
+            <h3>Student-First</h3>
+            <p>Every student is an individual with unique potential. We never force students into pre-set tie-up quotas.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="card-icon">💡</div>
+            <h3>Innovative Tools</h3>
+            <p>Digital application tracking, automated document checklists, and diagnostic test analytics for peace of mind.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="card-icon">🤝</div>
+            <h3>Enduring Bonds</h3>
+            <p>Our relationship continues well after you land—providing pre-departure advice, alumni networks, and career support.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-intro center">
+        <span class="eyebrow">THE MSA METHOD</span>
+        <h2>A Thoughtful, Structured Process</h2>
+        <p class="lead">How we take you from an initial aspiration to your first day on a world-class campus.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-body">
+            <div class="eyebrow">STAGE 01</div>
+            <h3>Discover &amp; Diagnose</h3>
+            <p>Deep-dive evaluation of your academic history, test scores, budgets, preferred climate, and long-term career trajectory.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="eyebrow">STAGE 02</div>
+            <h3>Strategize &amp; Shortlist</h3>
+            <p>Building a balanced portfolio of Dream, Target, and Safe universities across your chosen countries.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="eyebrow">STAGE 03</div>
+            <h3>Craft &amp; Fine-Tune</h3>
+            <p>Mentorship on authentic Statement of Purpose (SOP), Letters of Recommendation (LORs), and resume optimization.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="eyebrow">STAGE 04</div>
+            <h3>Apply &amp; Secure Funding</h3>
+            <p>Accurate deadline tracking, submission directly via university portals, and scholarship application follow-ups.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="eyebrow">STAGE 05</div>
+            <h3>Visa Mastery &amp; Departure</h3>
+            <p>Rigorous financial documentation review, mock visa interview drills, flight booking tips, and accommodation booking.</p>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--gold-light); border-color: var(--gold);">
+          <div class="card-body">
+            <div class="eyebrow" style="color: var(--navy);">READY TO BEGIN?</div>
+            <h3 style="color: var(--ink);">Start Your Journey Today</h3>
+            <p style="color: var(--text);">Connect with our certified education counselors in Vadodara or schedule a virtual session.</p>
+            <div style="margin-top: auto;">
+              <a class="btn sm" href="../contact/index.html">Book Free Session ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<div class="msa-team">
+  <div class="msa-strip">
+    <div class="wrap">
+      <div><strong>Founded in 2018</strong><span>Vadodara, Gujarat</span></div>
+      <div><strong>4,500+ students</strong><span>recruited since 2018</span></div>
+      <div><strong>Offices in India, the UK and Australia</strong><span>Creating Success Stories</span></div>
+    </div>
+  </div>
+
+  <section class="band portrait-gallery" id="our-team" style="padding-bottom: 0;">
+    <div class="wrap">
+      <div class="head" style="margin-bottom: 0;">
+        <p class="eyebrow">The people behind MSA</p>
+        <h2>Meet Our Team</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="band diagonal-section" id="msa-directors">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Leadership</p>
+        <h2>Our Directors</h2>
+        <p>Guiding My Story Abroad and its social impact work through the E-Plus Foundation.</p>
+      </div>
+      <div class="grid4">
+        <article class="card diagonal-profile">
+          <div class="photo"><img src="../assets/team/team-02.jpeg" alt="Mr. Sumeet Tembe" loading="lazy"></div>
+          <div class="body">
+            <h3>Mr. Sumeet Tembe</h3>
+            <p class="role">Executive Director</p>
+            <p class="cred">B.E. (Electrical &amp; Electronics)</p>
+            <p class="bio">Former Asia Region Head (Australian Universities), GoI Youth Ambassador, National Youth Awardee (2014), and Founder Member of <a href="http://eplusngo.org/" target="_blank" rel="noopener noreferrer">E-Plus Foundation</a>.</p>
+          </div>
+        </article>
+
+        <article class="card diagonal-profile">
+          <div class="photo"><img src="../assets/team/team-03.jpeg" alt="Ms. Kruttika Tembe" loading="lazy"></div>
+          <div class="body">
+            <h3>Ms. Kruttika Tembe</h3>
+            <p class="role">Director &amp; Head — Overseas Admissions</p>
+            <p class="cred">B.E. (Chemical)</p>
+            <p class="bio">Leads overseas admissions, compliance, and partner university workflows across Australia, the UK, Canada, the USA, and Europe.</p>
+          </div>
+        </article>
+
+        <article class="card diagonal-profile">
+          <div class="photo"><img src="../assets/team/team-04.jpeg" alt="Dr. Gopal Tembe" loading="lazy"></div>
+          <div class="body">
+            <h3>Dr. Gopal Tembe</h3>
+            <p class="role">Director &amp; Advisor</p>
+            <p class="cred">Ph.D., MBA</p>
+            <p class="bio">Chairman of E-Plus Foundation and former Asst. VP (R&amp;D), Reliance Industries Ltd., guiding academic standards and mentorship.</p>
+          </div>
+        </article>
+
+        <article class="card diagonal-profile">
+          <div class="photo"><img src="../assets/team/team-05.jpeg" alt="Smt. Yashaswini Tembe" loading="lazy"></div>
+          <div class="body">
+            <h3>Smt. Yashaswini Tembe</h3>
+            <p class="role">Director &amp; Advisor</p>
+            <p class="cred">MBA</p>
+            <p class="bio">Founder Managing Trustee of E-Plus Foundation, Vadodara; oversees student ethics, governance, and CSR training.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="msa-purpose">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What Guides Us</p>
+        <h2>Our Vision and Mission</h2>
+        <p>The principles that shape how we counsel students, support partner universities, and create lasting impact.</p>
+      </div>
+      <div class="vm">
+        <article class="card" id="vision">
+          <span class="vm-label">01 · Long-Term Aspiration</span>
+          <h3>Our Vision</h3>
+          <p class="vm-quote">“To be the most trusted global education consultancy, empowering students to expand their horizons through access to world-class educational opportunities, and to become well-rounded global citizens prepared to succeed in an interconnected world.”</p>
+          <ul class="ticks">
+            <li><strong>Global Access:</strong> Opening pathways to respected universities across the UK, Australia, and key international destinations.</li>
+            <li><strong>Ethical &amp; Transparent Guidance:</strong> Championing honest advice and student protection against study abroad fraud.</li>
+            <li><strong>Well-Rounded Readiness:</strong> Developing soft skills, communication, and cultural confidence for life abroad.</li>
+          </ul>
+        </article>
+
+        <article class="card mission" id="mission">
+          <span class="vm-label">02 · Everyday Commitment</span>
+          <h3>Our Mission</h3>
+          <p class="vm-quote">“To simplify the study abroad process for students, helping them make informed decisions about their education, while providing personalized counselling and support.”</p>
+          <ul class="ticks">
+            <li><strong>Personalized End-to-End Support:</strong> Guiding every step from university shortlisting and admissions to visa filing and settling in.</li>
+            <li><strong>Financial &amp; Academic Clarity:</strong> Supporting education loans, credit planning, and English test preparation with complete transparency.</li>
+            <li><strong>Community &amp; Partner Impact:</strong> Empowering partner institutions across South Asia and domestic youth through the E-Plus Foundation.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cream" id="msa-domains">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Who We Are</p>
+        <h2>One Group, Four Domains</h2>
+      </div>
+      <p class="about">My Story Abroad Education Consultancy Pvt. Ltd. (MSA) is an innovative, quality-driven and customer-centric group with a mission to have a positive and sustainable impact on the sector. We are young and fast growing, without compromising on core values.</p>
+      <div class="domains">
+        <article class="card domain">
+          <h3>Abroad Studies</h3>
+          <p>Expert guidance at every step, from selecting the right university to settling in a new country.</p>
+        </article>
+        <article class="card domain">
+          <h3>Institutional Partner Support</h3>
+          <p>Offshore office space, staffing, accounting and recruitment support for education providers in India and South Asia.</p>
+        </article>
+        <article class="card domain">
+          <h3>Financial Planning and Support</h3>
+          <p>Help with study abroad loans, raising credit and restructuring family finances.</p>
+        </article>
+        <article class="card domain">
+          <h3>Training and Development</h3>
+          <p>English proficiency test training, soft skills, image consultancy and personality development, plus skill training for domestic students through our CSR wing and the E-Plus Foundation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="msa-global-offices">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Get in Touch</p>
+        <h2>Reach Us to Reach Abroad</h2>
+      </div>
+      <div class="grid3">
+        <article class="card office">
+          <h3>Vadodara</h3>
+          <p class="where">Head office</p>
+          <address>Urban 2, 307-310, Vasna Bhayli Main Rd, opposite IIT Ashram, Bhayli, Vadodara, Gujarat 391410
+            <a href="tel:+917600330170">+91 7600 330 170</a>
+            <a href="mailto:connect@mystoryabroad.com">connect@mystoryabroad.com</a>
+          </address>
+        </article>
+
+        <article class="card office">
+          <h3>Royston</h3>
+          <p class="where">United Kingdom</p>
+          <address>Woolsgrove Court, Shaftesbury Way, Royston SG8 9DE, Hertfordshire
+            <a href="tel:+447403458942">+44 7403 458942</a>
+          </address>
+        </article>
+
+        <article class="card office">
+          <h3>Sydney</h3>
+          <p class="where">Australia</p>
+          <address>My Story Abroad Pty Ltd, 144 Marsden Road, Ermington, NSW 2115
+            <a href="tel:+61470379865">+61 470 379 865</a>
+          </address>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<section class="cta-banner">
+  <div class="container">
+    <div>
+      <h2>Your Story Is Just Beginning.</h2>
+      <p>Explore top global universities with clarity, personalized mentorship, and transparent support.</p>
+    </div>
+    <a class="btn light" href="../contact/index.html">Let's Get Started ↗</a>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="footer-brand" href="../index.html" title="My Story Abroad - MSA">
+          <img src="../assets/msa-logo.png" alt="My Story Abroad Logo" class="footer-logo"/>
+        </a>
+        <p class="footer-about-text">
+          Your Story. Your World. Your Future. Connecting ambitious students and forward-thinking institutions through ethical guidance, university admissions, and international academic expansion.
+        </p>
+        <div class="footer-contact-info">
+          <a href="tel:+917600330170">☎ &nbsp;+91 7600 330 170</a>
+          <a href="mailto:connect@mystoryabroad.com">✉ &nbsp;connect@mystoryabroad.com</a>
+          <span>📍 &nbsp;Urban 2, 307-310, Vasna Bhayli Main Rd, opposite IIT Ashram, Bhayli, Vadodara, Gujarat 391410</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>For Students</h4>
+        <div class="footer-links">
+          <a href="../destinations/index.html">Study Destinations</a>
+          <a href="../student-services/index.html">Profile Assessment</a>
+          <a href="../student-services/index.html">University Shortlisting</a>
+          <a href="../student-services/index.html">Test Prep (IELTS / PTE)</a>
+          <a href="../student-services/index.html">Visa &amp; Travel Guidance</a>
+          <a href="../student-services/index.html">Pre-Departure Briefings</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>For Institutions</h4>
+        <div class="footer-links">
+          <a href="../institutional-services/index.html">In-Country Representation</a>
+          <a href="../institutional-services/index.html">India Campus Establishment</a>
+          <a href="../institutional-services/index.html">Online &amp; Hybrid Degrees</a>
+          <a href="../institutional-services/index.html">Academic Twinning &amp; MOUs</a>
+          <a href="../institutional-services/index.html">Market Entry &amp; Recruitment</a>
+          <a href="../contact/index.html">Partner With MSA</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore MSA</h4>
+        <div class="footer-links">
+          <a href="../about/index.html">About Us</a>
+          <a href="../destinations/index.html">Top Global Hubs</a>
+          <a href="../events/index.html">Upcoming Events</a>
+          <a href="../resources/index.html">Student Resources</a>
+          <a href="../contact/index.html">Book Appointment</a>
+          <a href="../contact/index.html">Contact Office</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-badge-strip">
+      <span>100% Free Profile Assessment</span>
+      <span>Certified Education Counselors</span>
+      <span>Global University Network</span>
+      <span>Comprehensive Visa Guidance</span>
+    </div>
+
+    <section class="msa-social" aria-label="Social media">
+      <div class="msa-social-links">
+        <a href="https://www.linkedin.com/in/my-story-abroad-88b215150" target="_blank" rel="noopener noreferrer" aria-label="Follow MSA on LinkedIn (opens in a new tab)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 9h4v12H3zm6 0h4v2c1-2 3-2 4-2 3 0 4 2 4 5v7h-4v-7c0-2-1-2-2-2s-2 1-2 2v7H9z"></path></svg>
+        </a>
+        <a href="https://www.instagram.com/mystoryabroad_india/" target="_blank" rel="noopener noreferrer" aria-label="Follow MSA on Instagram (opens in a new tab)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+        </a>
+      </div>
+    </section>
+
+    <div class="footer-bottom">
+      <div>
+        © <span id="year">2026</span> My Story Abroad (MSA). All rights reserved. Vadodara, Gujarat.
+      </div>
+      <div class="footer-bottom-links">
+        <a href="../about/index.html">Privacy Policy</a>
+        <a href="../about/index.html">Terms &amp; Conditions</a>
+        <a href="../about/index.html">Disclaimer</a>
+        <a href="../contact/index.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>

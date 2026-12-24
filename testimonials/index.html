@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Watch real student visa success stories, university admit experiences, and study abroad testimonials from My Story Abroad (MSA).">
+<title>Student Video Stories &amp; Testimonials | My Story Abroad – MSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f4b;--red:#d6001c;--gold:#f7b500;--text:#566176;--line:#e6e9f0;--soft:#f4f6fb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--navy);background:#fff;line-height:1.5}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{max-width:100%;display:block}
+.hd{font-family:"Plus Jakarta Sans","DM Sans",sans-serif}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+
+/* top bar + header (matches event page) */
+.top{background:var(--navy);color:#dbe3f5;font-size:12px}
+.top .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:8px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:14px 0}
+.hrow img{height:46px;display:block}
+.contact{display:flex;align-items:center;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--text)}
+.contact a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border-radius:10px;background:linear-gradient(135deg,#e3001b,#c40014);color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 8px 18px rgba(214,0,28,.28);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(214,0,28,.36)}
+.btn.ghost{background:transparent;box-shadow:none;border:1.5px solid #fff;color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+nav{border-top:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;padding-top:12px;padding-bottom:12px}
+nav a{font-size:14px;font-weight:700;text-decoration:none;color:var(--navy)}
+nav a:hover,nav a.on{color:var(--red)}
+
+/* hero (matches event page) */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;min-height:460px;display:flex;align-items:center;padding:52px 0}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero-bg{position:absolute;inset:0;z-index:0;background:
+  radial-gradient(650px 420px at 85% 35%,rgba(214,0,28,.28),transparent 65%),
+  radial-gradient(500px 360px at 72% 80%,rgba(247,181,0,.14),transparent 60%),
+  linear-gradient(110deg,#0b1f4b 0%,#102a63 60%,#163270 100%)}
+.hero-visual{position:absolute;top:0;bottom:0;right:0;width:62%;background-size:cover;background-position:right center;opacity:.88;z-index:0}
+.hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1f4b 0%,rgba(11,31,75,.84) 30%,rgba(11,31,75,.38) 62%,rgba(11,31,75,0) 100%)}
+@media(max-width:800px){.hero-visual{width:100%;opacity:.28}.hero-visual::after{background:linear-gradient(90deg,rgba(11,31,75,.92) 0%,rgba(11,31,75,.75) 100%)}}
+.crumb{font-size:13px;color:#b9c6e4;margin-bottom:18px}
+.crumb a{text-decoration:none}
+.crumb a:hover{color:#fff}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 14px;max-width:640px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:17px;line-height:1.7;color:#dbe3f5;max-width:580px;padding-left:20px;border-left:4px solid var(--gold)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+/* stories section */
+.sess{padding:52px 0 24px}
+.sess .eyebrow{color:var(--red)}
+.sess h2{font-size:clamp(30px,4.5vw,42px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 14px}
+.sub{font-size:17px;line-height:1.7;color:var(--text);max-width:700px}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:28px 0;padding:16px 20px;border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 18px rgba(11,31,75,.05);background:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-weight:700;font-size:13px;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s}
+.filters button small{font-size:11px;opacity:.75;font-weight:700}
+.filters button:hover{border-color:var(--red)}
+.filters button.active{background:var(--red);border-color:var(--red);color:#fff}
+.search{font:inherit;font-size:14px;width:min(100%,280px);padding:10px 16px;border:1px solid var(--line);border-radius:999px;outline:none;color:var(--navy)}
+.search:focus{border-color:var(--navy)}
+
+/* Single-Section 3-Column On-Screen Video Grid + Pagination */
+.story-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;flex-wrap:wrap;font-size:13.5px;color:var(--text)}
+.story-summary strong{color:var(--navy)}
+.view-toggle{height:34px;padding:0 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--navy);font-size:12.5px;font-weight:700;transition:border-color .15s,background .15s}
+.view-toggle:hover{border-color:var(--navy);background:var(--soft)}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.empty{grid-column:1/-1;padding:44px 16px;text-align:center;color:var(--text);border:1px dashed #cbd5e1;border-radius:16px}
+
+.story-card{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(11,31,75,.07);transition:transform .2s,box-shadow .2s,border-color .2s}
+.story-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(11,31,75,.11);border-color:#c2cde2}
+.story-card.playing{border-color:var(--red);box-shadow:0 14px 34px rgba(214,0,28,.16)}
+
+.pager{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:26px;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(11,31,75,.05);flex-wrap:wrap}
+.pager.hidden{display:none}
+.pager-info{font-size:13.5px;color:var(--text)}
+.pager-info strong{color:var(--navy)}
+.pager-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pager-btn{min-width:38px;height:38px;padding:0 12px;border-radius:10px;background:#fff;border:1.5px solid var(--line);color:var(--navy);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s,background .15s,color .15s}
+.pager-btn:hover:not(:disabled){border-color:var(--navy);background:var(--soft)}
+.pager-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.pager-btn:disabled{opacity:.45;cursor:not-allowed}
+
+.story-media{position:relative;background:#081430;aspect-ratio:16/9;width:100%;flex:none;overflow:hidden}
+.story-media .stage-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.45);transform:scale(1.3);pointer-events:none}
+.story-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;cursor:pointer}
+
+.story-badge{position:absolute;top:14px;left:14px;z-index:3;padding:4px 10px;background:rgba(255,255,255,.95);color:var(--navy);font-size:11.5px;font-weight:700;border-radius:7px;line-height:14px;box-shadow:0 3px 10px rgba(0,0,0,.18);pointer-events:none;transition:opacity .2s}
+.story-dur{position:absolute;top:14px;right:14px;z-index:3;padding:4px 9px;background:rgba(11,31,75,.88);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:7px;line-height:14px;pointer-events:none;transition:opacity .2s}
+.story-card.playing .story-badge,.story-card.playing .story-dur{opacity:0}
+.story-card.portrait .story-dur{display:none}
+
+.big-play{position:absolute;z-index:3;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--red);display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .2s,background .2s,color .2s,opacity .2s}
+.big-play svg{width:26px;height:26px;margin-left:3px}
+.story-card:hover .big-play{background:var(--red);color:#fff;transform:scale(1.06)}
+.story-media:not(.paused) .big-play{opacity:0;pointer-events:none;transform:scale(.7)}
+
+.controls{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:6px;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(8,20,50,.9));color:#fff;opacity:0;transition:opacity .25s}
+.story-media:hover .controls,.story-media.paused .controls,.controls:focus-within{opacity:1}
+.controls button{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;flex:none;color:#fff}
+.controls button.spd{width:auto;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid rgba(255,255,255,.28)}
+.controls button:hover{background:rgba(255,255,255,.2)}
+.controls svg{width:17px;height:17px}
+.controls .time{font-size:11.5px;font-variant-numeric:tabular-nums;color:#dbe3f5;min-width:70px}
+.story-card.portrait .controls .time{display:none}
+.seek{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--gold) var(--p,0%),rgba(255,255,255,.3) var(--p,0%));cursor:pointer}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(247,181,0,.4)}
+.seek::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:#fff}
+.vfail{position:absolute;inset:0;z-index:5;display:none;place-items:center;text-align:center;padding:24px;background:rgba(11,31,75,.9);color:#dbe3f5;font-size:14px}
+.story-media.failed .vfail{display:grid}
+
+.story-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1;gap:11px;min-width:0}
+.story-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.story-person{display:flex;align-items:center;gap:10px;min-width:0}
+.story-avatar{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:800;transition:background .2s}
+.story-card.playing .story-avatar{background:var(--red)}
+.story-title{margin:0;font-size:17.5px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+
+.story-desc{margin:0;padding:10px 12px;border-left:4px solid var(--gold);background:var(--soft);border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.58;color:var(--navy);height:130px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+.story-desc::-webkit-scrollbar{width:5px}
+.story-desc::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
+.story-desc::-webkit-scrollbar-track{background:transparent}
+
+.story-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.story-fact{background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+.story-fact:last-child{grid-column:1/-1}
+.story-fact span{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text)}
+.story-fact strong{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-top:1px;line-height:1.3}
+
+.story-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:11px;border-top:1px solid var(--line)}
+.story-play-btn{height:36px;padding:0 13px;border-radius:10px;background:var(--soft);border:1.5px solid var(--line);color:var(--navy);font-family:"Plus Jakarta Sans",sans-serif;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.story-play-btn:hover{border-color:var(--navy);background:#eaeff8}
+.story-card.playing .story-play-btn{background:var(--navy);border-color:var(--navy);color:#fff}
+.story-actions .btn{flex:1;min-width:155px;height:36px;padding:0 12px;font-size:12.5px}
+
+/* student quotes section (matches .host light panel) */
+.quotes-box{margin:56px 0 0;padding:44px;border-radius:24px;background:var(--soft);border:1px solid var(--line)}
+.quotes-box .eyebrow{color:var(--red);margin-bottom:8px}
+.quotes-box h2{font-size:clamp(26px,3.5vw,34px);letter-spacing:-.02em;margin-bottom:8px}
+.quotes-box .sub{margin-bottom:24px}
+.marquee{overflow:hidden;padding:8px 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:20px;width:max-content;animation:scroll 45s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.mq{width:330px;padding:22px 24px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,31,75,.05);font-size:15px;color:var(--navy);display:flex;flex-direction:column;justify-content:space-between}
+.mq::before{content:"\201C";display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:38px;line-height:.8;color:var(--red);margin-bottom:8px}
+.mq b{display:block;margin-top:14px;font-size:13px;color:var(--text);font-weight:700}
+
+/* CTA + footer + WhatsApp (matches event page) */
+.cta{margin-top:56px;background:var(--red);color:#fff;text-align:center;padding:52px 20px}
+.cta h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;margin-bottom:10px}
+.cta p{max-width:560px;margin:0 auto 22px;color:#ffe3e7}
+.cta .btn{background:#fff;color:var(--navy);box-shadow:none}
+.cta .phones{margin-top:18px;font-size:14px;color:#ffe3e7;display:flex;gap:8px 24px;justify-content:center;flex-wrap:wrap}
+.cta .phones a{color:#fff;font-weight:700;text-decoration:underline}
+
+footer{background:var(--navy);color:#cfd8ee;font-size:14px;padding:44px 0 22px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-size:15px;margin-bottom:12px}
+footer a{display:block;text-decoration:none;margin-bottom:8px}
+footer a:hover{color:#fff}
+.fcopy{margin-top:30px;padding-top:18px;border-top:1px solid #243a6b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+.fcopy a{display:inline;margin-left:16px}
+.wa{position:fixed;right:20px;bottom:20px;z-index:20;background:#25d366;color:#fff;font-weight:700;font-size:14px;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+
+@media(max-width:1024px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr}.quotes-box{padding:28px}}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+@media(max-width:560px){.bar{padding:16px}.search{width:100%}.fgrid{grid-template-columns:1fr}.story-facts{grid-template-columns:1fr}.story-body{padding:18px}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}*,*::before,*::after{transition-duration:.001ms!important}}
+</style>
+<style id="msa-shared-header-css">
+.msa-topbar{background:#072b62;color:#fff;font-family:'DM Sans',Arial,sans-serif;font-size:12px;padding:9px 0;line-height:1.4}
+.msa-topbar-inner{width:min(1450px,calc(100% - 48px));margin:auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.msa-header{position:sticky;top:0;z-index:90;background:#fff;box-shadow:0 2px 20px rgba(12,49,48,.05);font-family:'DM Sans',Arial,sans-serif;border-bottom:0}
+.msa-header-inner{width:min(1450px,calc(100% - 48px));margin:auto;min-height:112px;display:flex;align-items:center;gap:16px}
+.msa-brand{display:flex;align-items:center;gap:14px;min-width:425px;text-decoration:none;color:inherit}
+.msa-brandlogo{height:100px;width:100px;object-fit:contain;flex:none;display:block}
+.msa-brand strong{display:block;font:800 19px Manrope,'Plus Jakarta Sans',sans-serif;letter-spacing:-.045em;line-height:1.1;white-space:nowrap;color:#081e48}
+.msa-brand strong em{font-style:normal;color:#c90012}
+.msa-brand small{display:block;font-size:12px;letter-spacing:0;text-transform:none;color:#071b42;margin-top:5px;font-weight:500}
+.msa-navright{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:17px}
+.msa-navcontact{display:flex;align-items:center;gap:18px;font-size:11px;color:#071b42;font-weight:700}
+.msa-navcontact a{text-decoration:none;color:inherit}
+.msa-btn-appt{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(145deg,#f2081d,#b9000b);border:1px solid #c90012;color:#fff!important;padding:11px 15px;border-radius:10px;font-weight:700;font-size:11px;line-height:1;box-shadow:0 4px 10px rgba(185,0,11,.1);text-decoration:none;transition:background-color .2s,transform .2s}
+.msa-btn-appt:hover{background:#a80010;transform:translateY(-1px)}
+.msa-links{display:flex;align-items:center;gap:19px;margin-left:0;white-space:nowrap;font-weight:700;border-top:0;padding:0}
+.msa-links a{font-size:11px;color:#071b42;text-decoration:none;transition:color .2s}
+.msa-links a:hover{color:#c90012}
+.msa-links a.active{color:#c90012;border-bottom:2px solid #c90012;padding-bottom:8px}
+.msa-mobilemenu{display:none;margin-left:auto;border:0;background:transparent;font-size:26px;color:#071b42;cursor:pointer}
+.msa-mobilelinks{display:none}
+@media(max-width:1300px){.msa-brand{min-width:340px}.msa-brandlogo{width:78px;height:78px}.msa-brand strong{font-size:16px}.msa-navcontact{gap:10px}.msa-links{gap:11px}.msa-links a{font-size:10px}}
+@media(max-width:1050px){.msa-navcontact{display:none}.msa-header-inner{min-height:90px}.msa-navright{display:none}.msa-mobilemenu{display:block}.msa-brand{min-width:0}.msa-mobilelinks.open{display:flex;flex-direction:column;padding:15px 24px;gap:14px;border-top:1px solid #e9e7e3;font-weight:700;background:#fff}.msa-mobilelinks a{font-size:13px;color:#071b42;text-decoration:none}.msa-mobilelinks a.active{color:#c90012}}
+@media(max-width:760px){.msa-topbar{display:none}.msa-header-inner{width:min(100% - 32px,1450px)}.msa-brandlogo{width:67px;height:67px}.msa-brand strong{font-size:14px}.msa-brand small{font-size:10px}}
+</style><style id="msa-shared-footer-css">
+.site-footer{background:#061b43;color:#c7d8ed;padding:70px 0 28px;border-top:1px solid rgba(255,255,255,.08);font-family:'DM Sans',Arial,sans-serif}
+.site-footer .footer-container{width:min(1280px,calc(100% - 48px));margin:0 auto}
+.site-footer .footer-grid{display:grid;grid-template-columns:2fr 1.1fr 1.2fr 1.1fr;gap:40px;margin-bottom:45px}
+.site-footer .footer-col h4{color:#fff;font-family:Manrope,sans-serif;font-size:16px;font-weight:800;letter-spacing:-.02em;margin:0 0 20px;position:relative}
+.site-footer .footer-col h4::after{content:'';display:block;width:28px;height:2px;background-color:#ffc12b;margin-top:8px}
+.site-footer .footer-links{display:flex;flex-direction:column;gap:10px}
+.site-footer .footer-links a{display:block;margin:0;font-size:13px;color:#b5cbe6;text-decoration:none;transition:all .25s ease}
+.site-footer .footer-links a:hover{color:#ffc12b;transform:translateX(3px)}
+.site-footer .footer-brand{display:inline-flex;align-items:center;text-decoration:none;margin:0 0 16px}
+.site-footer .footer-logo{width:76px;height:76px;object-fit:contain;background:transparent;border:none;padding:0;display:block;margin-bottom:0;transition:transform .2s ease}
+.site-footer .footer-logo:hover{transform:scale(1.05)}
+.site-footer .footer-about-text{font-size:13px;line-height:1.7;color:#a4bedc;margin:0 0 18px;max-width:none}
+.site-footer .footer-contact-info{display:flex;flex-direction:column;gap:8px;font-size:13px;color:#d1e2f7}
+.site-footer .footer-contact-info span,.site-footer .footer-contact-info a{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;margin:0;font-size:13px;transition:color .2s ease}
+.site-footer .footer-contact-info a:hover{color:#ffc12b;text-decoration:underline}
+.site-footer .footer-badge-strip{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap;gap:14px;font-size:12px;font-weight:700;color:#ffc12b}
+.site-footer .msa-social{margin-top:26px;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.18);background:transparent}
+.site-footer .msa-social-links{display:flex;flex-wrap:wrap;gap:12px}
+.site-footer .msa-social-links a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;margin:0;border:1px solid rgba(255,255,255,.34);border-radius:9px;color:#fff;text-decoration:none;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.site-footer .msa-social-links a:hover,.site-footer .msa-social-links a:focus-visible{background:#ffc12b;border-color:#ffc12b;color:#08285c}
+.site-footer .msa-social-links a:focus-visible{outline:2px solid #ffc12b;outline-offset:3px}
+.site-footer .msa-social-links a svg{width:23px;height:23px;flex:none}
+.site-footer .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:12px;color:#8faecf;flex-wrap:wrap;gap:14px}
+.site-footer .footer-bottom-links{display:flex;gap:18px;flex-wrap:wrap}
+.site-footer .footer-bottom-links a{display:inline;margin:0;font-size:12px;color:#8faecf;text-decoration:none}
+.site-footer .footer-bottom-links a:hover{color:#ffc12b}
+@media (max-width:1280px){.site-footer .footer-container{width:min(1200px,calc(100% - 40px))}}
+@media (max-width:1080px){.site-footer .footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
+@media (max-width:900px){.site-footer .footer-container{width:min(100% - 36px,860px)}}
+@media (max-width:767px){
+  .site-footer .footer-container{width:calc(100% - 30px)}
+  .site-footer .footer-grid{grid-template-columns:1fr;gap:30px}
+  .site-footer .footer-badge-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .site-footer .footer-bottom{flex-direction:column;align-items:flex-start;gap:12px}
+}
+@media (max-width:480px){
+  .site-footer .footer-container{width:calc(100% - 24px)}
+  .site-footer .footer-badge-strip{grid-template-columns:1fr}
+}
+</style><style id="msa-responsive-global-css">
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%}
+@media(max-width:1050px){
+  .brand,.msa-brand{min-width:0!important}
+  .navinner,.msa-header-inner{min-height:82px!important}
+}
+@media(max-width:760px){
+  .brand strong,.msa-brand strong{font-size:14px!important;white-space:normal!important;line-height:1.15}
+  .brandlogo,.msa-brandlogo{width:58px!important;height:58px!important}
+}
+@media(max-width:480px){
+  .checks,.journey,.destination-tiles,.service-teaser{grid-template-columns:1fr!important}
+  .section{padding:48px 0}
+}
+</style><link id="msa-brand-fonts" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet"/><style id="msa-brand-font-css">
+.brand strong,.msa-brand strong{font-family:'Manrope',sans-serif!important;font-weight:800!important;font-size:19px!important;line-height:1.1!important;letter-spacing:-.02em!important;color:#081e48!important;white-space:nowrap}
+.brand strong em,.msa-brand strong em{font-style:normal!important;color:#c90012!important}
+.brand small,.msa-brand small{display:block!important;font-family:'DM Sans',Arial,sans-serif!important;font-weight:500!important;font-size:12px!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;color:#071b42!important;margin-top:5px!important}
+@media(max-width:1300px){.brand strong,.msa-brand strong{font-size:16px!important}}
+@media(max-width:760px){.brand strong,.msa-brand strong{font-size:14px!important;white-space:normal!important;line-height:1.15!important}.brand small,.msa-brand small{font-size:10px!important}}
+</style><style id="msa-fixed-header-css">
+body{padding-top:112px!important}
+.nav,.msa-header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:1000!important;background:#fff!important}
+.topbar,.msa-topbar{display:none!important}
+@media(max-width:1050px){body{padding-top:82px!important}}
+</style><style id="msa-about-dropdown-css">
+.msa-dropdown{position:relative;display:inline-flex;align-items:center}
+.msa-dropdown>a{display:inline-flex;align-items:center;gap:4px}
+.msa-dropdown-menu{position:absolute;top:100%;left:0;min-width:170px;background:#fff;border:1px solid #e9e7e3;border-radius:10px;box-shadow:0 12px 28px rgba(8,40,92,.14);padding:8px 0;display:none;flex-direction:column;z-index:1100}
+.msa-dropdown:hover .msa-dropdown-menu,.msa-dropdown:focus-within .msa-dropdown-menu,.msa-dropdown.open .msa-dropdown-menu{display:flex}
+.msa-dropdown-menu a{display:block;padding:9px 16px;font-size:12px!important;font-weight:700;color:#071b42;white-space:nowrap;border-bottom:0!important}
+.msa-dropdown-menu a:hover{background:#fff5e7;color:#c90012!important}
+.msa-sublink{padding-left:18px!important;font-size:12px!important;color:#526079!important}
+</style><style id="msa-header-social-css">
+.msa-header-social{display:inline-flex;align-items:center;gap:6px;margin-left:2px}
+.msa-header-social a{display:inline-flex!important;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;border:1px solid #dce3ee;background:#f8fafd;color:#08285c!important;text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.msa-header-social a:hover{background:#08285c;border-color:#08285c;color:#ffc12b!important;transform:translateY(-1px)}
+.msa-header-social svg{width:14px;height:14px;display:block;flex:none}
+.msa-mobile-social{display:flex;align-items:center;gap:10px;padding-top:8px;border-top:1px solid #e9e7e3;margin-top:4px}
+.msa-mobile-social a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid #dce3ee;background:#f8fafd;color:#08285c!important;font-size:12px;font-weight:700;text-decoration:none}
+.msa-mobile-social svg{width:15px;height:15px;flex:none}
+</style><style id="msa-brand-stack-css">
+.brand,.msa-brand{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;text-align:center!important}
+.brandlogo,.msa-brandlogo{width:64px!important;height:64px!important;object-fit:contain!important;display:block!important;flex:none!important}
+.brand small,.msa-brand small{display:block!important;font-family:'DM Sans',Arial,sans-serif!important;font-weight:700!important;font-size:11px!important;line-height:1.15!important;letter-spacing:.02em!important;color:#08285c!important;margin:0!important;white-space:nowrap!important}
+.navinner,.msa-header-inner{min-height:96px!important}
+body{padding-top:96px!important}
+@media(max-width:1050px){
+  .navinner,.msa-header-inner{min-height:82px!important}
+  body{padding-top:82px!important}
+  .brandlogo,.msa-brandlogo{width:54px!important;height:54px!important}
+}
+@media(max-width:760px){
+  .brandlogo,.msa-brandlogo{width:48px!important;height:48px!important}
+  .brand small,.msa-brand small{font-size:9.5px!important}
+}
+</style></head>
+<body>
+
+<header class="msa-header"><div class="msa-header-inner"><a class="msa-brand" href="../index.html"><img alt="My Story Abroad MSA — Creating Success Stories" class="msa-brandlogo" src="../assets/msa-logo.png"/><small>Creating Success Stories</small></a><div class="msa-navright"><div class="msa-navcontact"><span>&#9742; &nbsp; +91 98765 43210</span><span>&#9993; &nbsp; connect@mystoryabroad.in</span><span>&#128205; Vadodara, Gujarat</span><span class="msa-header-social" aria-label="Social media"><a href="https://www.linkedin.com/in/my-story-abroad-88b215150" target="_blank" rel="noopener noreferrer" aria-label="MSA on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 9h4v12H3zm6 0h4v2c1-2 3-2 4-2 3 0 4 2 4 5v7h-4v-7c0-2-1-2-2-2s-2 1-2 2v7H9z"/></svg></a><a href="https://www.instagram.com/mystoryabroad_india/" target="_blank" rel="noopener noreferrer" aria-label="MSA on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></span><a class="msa-btn-appt" href="../contact/index.html">Book an Appointment &#8599;</a></div><nav aria-label="Main navigation" class="msa-links"><a href="../index.html">Home</a><div class="msa-dropdown"><a href="../about/index.html">About Us &#9662;</a><div class="msa-dropdown-menu" role="menu"><a href="../about/index.html#our-team" role="menuitem">Our Team</a><a href="../about/index.html#vision" role="menuitem">Vision</a><a href="../about/index.html#mission" role="menuitem">Mission</a></div></div><a href="../destinations/index.html">Destinations</a><a href="../events/index.html">Events</a><a class="active" href="../testimonials/index.html">Testimonials</a><a href="../student-services/index.html">Student Services</a><a href="../institutional-services/index.html">Institutional Services</a><a href="../resources/index.html">Resources</a><a href="../contact/index.html">Contact Us</a></nav></div><button aria-label="Toggle navigation" class="msa-mobilemenu" onclick="document.querySelector('.msa-mobilelinks').classList.toggle('open')">&#9776;</button></div><div class="msa-mobilelinks"><a href="../index.html">Home</a><a href="../about/index.html">About Us</a><a class="msa-sublink" href="../about/index.html#our-team">&#8627; Our Team</a><a class="msa-sublink" href="../about/index.html#vision">&#8627; Vision</a><a class="msa-sublink" href="../about/index.html#mission">&#8627; Mission</a><a href="../destinations/index.html">Destinations</a><a href="../events/index.html">Events</a><a class="active" href="../testimonials/index.html">Testimonials</a><a href="../student-services/index.html">Student Services</a><a href="../institutional-services/index.html">Institutional Services</a><a href="../resources/index.html">Resources</a><a href="../contact/index.html">Contact Us</a><div class="msa-mobile-social"><a href="https://www.linkedin.com/in/my-story-abroad-88b215150" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 9h4v12H3zm6 0h4v2c1-2 3-2 4-2 3 0 4 2 4 5v7h-4v-7c0-2-1-2-2-2s-2 1-2 2v7H9z"/></svg> LinkedIn</a><a href="https://www.instagram.com/mystoryabroad_india/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a></div></div></header>
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-visual" aria-hidden="true" style="background-image:url('videos/hero-bg.jpg')"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a> / Student Video Stories</div>
+    <div class="eyebrow">Discover Your Path at My Story Abroad</div>
+    <h1 class="hd">Hear From Students Who <span>Made the Move.</span></h1>
+    <p>From the first counselling call to a granted visa: watch how ambitious students turned their study abroad goals into university offer letters and global careers.</p>
+    <div class="acts">
+      <button class="btn" id="watchFirst" type="button">Watch Featured Story &#9654;</button>
+      <a class="btn ghost" href="#stories">Browse All Stories &#8595;</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="sess" id="stories">
+    <div class="eyebrow">Visa &amp; Admission Highlights</div>
+    <h2 class="hd">Student Video Testimonials</h2>
+    <p class="sub">Play any student story directly on screen right alongside their admission details and journey summary.</p>
+
+    <div class="bar">
+      <div class="filters" id="filters" role="group" aria-label="Filter stories"></div>
+      <input class="search" id="search" type="search" placeholder="Search by student, country…" aria-label="Search student stories">
+    </div>
+
+    <div class="story-summary" id="storySummary"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <nav class="pager hidden" id="pager" aria-label="Story pages"></nav>
+  </section>
+
+  <section class="quotes-box">
+    <div class="eyebrow">Student Feedback</div>
+    <h2 class="hd">What Students Say About Us</h2>
+    <p class="sub">Real outcomes shared by students and families guided by our Vadodara counselling team.</p>
+    <div class="marquee" aria-label="Student testimonials strip">
+      <div class="track" id="track"></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="footer-brand" href="../index.html" title="My Story Abroad - MSA">
+          <img src="../assets/msa-logo.png" alt="My Story Abroad Logo" class="footer-logo"/>
+        </a>
+        <p class="footer-about-text">
+          Your Story. Your World. Your Future. Connecting ambitious students and forward-thinking institutions through ethical guidance, university admissions, and international academic expansion.
+        </p>
+        <div class="footer-contact-info">
+          <a href="tel:+917600330170">☎ &nbsp;+91 7600 330 170</a>
+          <a href="mailto:connect@mystoryabroad.com">✉ &nbsp;connect@mystoryabroad.com</a>
+          <span>📍 &nbsp;Urban 2, 307-310, Vasna Bhayli Main Rd, opposite IIT Ashram, Bhayli, Vadodara, Gujarat 391410</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>For Students</h4>
+        <div class="footer-links">
+          <a href="../destinations/index.html">Study Destinations</a>
+          <a href="../student-services/index.html">Profile Assessment</a>
+          <a href="../student-services/index.html">University Shortlisting</a>
+          <a href="../student-services/index.html">Test Prep (IELTS / PTE)</a>
+          <a href="../student-services/index.html">Visa &amp; Travel Guidance</a>
+          <a href="../student-services/index.html">Pre-Departure Briefings</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>For Institutions</h4>
+        <div class="footer-links">
+          <a href="../institutional-services/index.html">In-Country Representation</a>
+          <a href="../institutional-services/index.html">India Campus Establishment</a>
+          <a href="../institutional-services/index.html">Online &amp; Hybrid Degrees</a>
+          <a href="../institutional-services/index.html">Academic Twinning &amp; MOUs</a>
+          <a href="../institutional-services/index.html">Market Entry &amp; Recruitment</a>
+          <a href="../contact/index.html">Partner With MSA</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore MSA</h4>
+        <div class="footer-links">
+          <a href="../about/index.html">About Us</a>
+          <a href="../destinations/index.html">Top Global Hubs</a>
+          <a href="../events/index.html">Upcoming Events</a>
+          <a href="../resources/index.html">Student Resources</a>
+          <a href="../contact/index.html">Book Appointment</a>
+          <a href="../contact/index.html">Contact Office</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-badge-strip">
+      <span>100% Free Profile Assessment</span>
+      <span>Certified Education Counselors</span>
+      <span>Global University Network</span>
+      <span>Comprehensive Visa Guidance</span>
+    </div>
+
+    <section class="msa-social" aria-label="Social media">
+      <div class="msa-social-links">
+        <a href="https://www.linkedin.com/in/my-story-abroad-88b215150" target="_blank" rel="noopener noreferrer" aria-label="Follow MSA on LinkedIn (opens in a new tab)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 9h4v12H3zm6 0h4v2c1-2 3-2 4-2 3 0 4 2 4 5v7h-4v-7c0-2-1-2-2-2s-2 1-2 2v7H9z"></path></svg>
+        </a>
+        <a href="https://www.instagram.com/mystoryabroad_india/" target="_blank" rel="noopener noreferrer" aria-label="Follow MSA on Instagram (opens in a new tab)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+        </a>
+      </div>
+    </section>
+
+    <div class="footer-bottom">
+      <div>
+        © <span id="year">2026</span> My Story Abroad (MSA). All rights reserved. Vadodara, Gujarat.
+      </div>
+      <div class="footer-bottom-links">
+        <a href="../about/index.html">Privacy Policy</a>
+        <a href="../about/index.html">Terms &amp; Conditions</a>
+        <a href="../about/index.html">Disclaimer</a>
+        <a href="../contact/index.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<section class="cta">
+  <h2 class="hd">Your Story Could Be Next.</h2>
+  <p>Book a free counselling session and get a personalized roadmap for your course, university shortlisting, scholarship, and visa options.</p>
+  <a class="btn" href="../contact/index.html">Book Free Counselling &#8599;</a>
+  <div class="phones">
+    <span>H.O., Vadodara: <a href="tel:+917600330170">+91 7600 330 170</a> / 86</span>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4 class="hd">My Story Abroad (MSA)</h4>
+        <p>Your Story. Your World. Your Future. Connecting ambitious students and forward-thinking institutions through ethical guidance, university admissions, and international academic expansion.</p>
+        <p style="margin-top:12px">&#9742; +91 7600 330 170<br>&#9993; connect@mystoryabroad.com<br>&#128205; Urban 2, 307-310, Vasna Bhayli Main Rd, opposite IIT Ashram, Bhayli, Vadodara, Gujarat 391410</p>
+      </div>
+      <div><h4 class="hd">For Students</h4>
+        <a href="../destinations/index.html">Study Destinations</a>
+        <a href="../student-services/index.html">Profile Assessment</a>
+        <a href="../student-services/index.html">University Shortlisting</a>
+        <a href="../student-services/index.html">Test Prep (IELTS / PTE)</a>
+        <a href="../student-services/index.html">Visa &amp; Travel Guidance</a></div>
+      <div><h4 class="hd">For Institutions</h4>
+        <a href="../institutional-services/index.html">In-Country Representation</a>
+        <a href="../institutional-services/index.html">India Campus Establishment</a>
+        <a href="../institutional-services/index.html">Online &amp; Hybrid Degrees</a>
+        <a href="../contact/index.html">Partner With MSA</a></div>
+      <div><h4 class="hd">Explore MSA</h4>
+        <a href="../about/index.html">About Us</a>
+        <a href="../destinations/index.html">Top Global Hubs</a>
+        <a href="../events/index.html">Upcoming Events</a>
+        <a href="../resources/index.html">Student Resources</a>
+        <a href="../contact/index.html">Contact Office</a></div>
+    </div>
+    <div class="fcopy">
+      <span>&copy; <span id="yr">2026</span> My Story Abroad (MSA). All rights reserved. Vadodara, Gujarat.</span>
+      <span><a href="https://mystoryabroad.com/privacy-policy.php" target="_blank" rel="noopener">Privacy Policy</a><a href="https://mystoryabroad.com/terms-and-conditions.php" target="_blank" rel="noopener">Terms &amp; Conditions</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/917600330170?text=Hello%20My%20Story%20Abroad%2C%20I%20would%20like%20to%20inquire%20about%20study%20abroad%20consultation." target="_blank" rel="noopener">Chat on WhatsApp</a>
+
+<script>
+/* =====================================================================
+   CONTENT: one entry per video. To add a video, copy a block, upload the
+   .mp4 (+ a .jpg thumbnail) into the /videos folder and fill the details.
+   ===================================================================== */
+var stories = [
+  { name:"Unnati Prajapati", group:"UK", flag:"\uD83C\uDDEC\uD83C\uDDE7",
+    headline:"Discovered MSA through her college group and attended the World Education Maha Fair. After joining MSA's IELTS classes and working closely with Gira Lalwani and Director Sumeet Tembe, Unnati secured admission and her UK Student Visa for the Master of Research (MRes) in Physics at Nottingham Trent University.",
+    dur:"0:39", orient:"portrait",
+    src:"videos/unnati-prajapati.mp4", poster:"videos/unnati-prajapati.jpg",
+    facts:[["Destination","United Kingdom \uD83C\uDDEC\uD83C\uDDE7"],["University","Nottingham Trent University"],["Program","M.Res Physics"]] },
+  { name:"Aditya Arya", group:"Australia", flag:"\uD83C\uDDE6\uD83C\uDDFA",
+    headline:"Transitioning from a software developer role into data and business analytics, Aditya chose MSA based on strong reviews. MSA guided him end-to-end—from document checks and applications to interview prep—helping him secure his Australia visa for the Master of Business Analytics & Master of Information System Management at Macquarie University.",
+    dur:"1:00", orient:"landscape",
+    src:"videos/aditya-arya.mp4", poster:"videos/aditya-arya.jpg",
+    facts:[["Destination","Australia \uD83C\uDDE6\uD83C\uDDFA"],["University","Macquarie University"],["Program","Master of Business Analytics"]] },
+  { name:"Neel Shah", group:"UK", flag:"\uD83C\uDDEC\uD83C\uDDE7",
+    headline:"Coming from a Gujarati-medium background with a B.Sc. (Hons) in Physics from MSU Vadodara (2025), Neel boosted his English and IELTS score under Seema Madam and Deepak Sir. Guided by Gira Madam, Jacqueline Madam, Director Sumeet Sir, and Kritika Madam, he secured his M.Sc. Physics admission at the University of Hertfordshire, UK—with budget-aligned shortlisting, education loan help, and end-to-end visa support.",
+    dur:"2:29", orient:"portrait",
+    src:"videos/neel-shah.mp4", poster:"videos/neel-shah.jpg",
+    facts:[["Destination","United Kingdom \uD83C\uDDEC\uD83C\uDDE7"],["University","University of Hertfordshire"],["Program","Theoretical Physics with Advanced Research"]] },
+  { name:"Shashank Airani", group:"UK", flag:"\uD83C\uDDEC\uD83C\uDDE7",
+    headline:"A BCA graduate from Pune aspiring to build a career in sports, Shashank discovered MSA online and completed his entire counselling, course selection, education loan, documentation, and UK visa process remotely—securing admission to Manchester Metropolitan University for M.Sc. Sport Business with assured onshore support.",
+    dur:"2:41", orient:"landscape",
+    src:"videos/shashank-airani.mp4", poster:"",
+    facts:[["Destination","United Kingdom \uD83C\uDDEC\uD83C\uDDE7"],["University","Manchester Metropolitan University"],["Program","Master of Science Sport Business"]] },
+  { name:"Isha Ghatate", group:"Australia", flag:"\uD83C\uDDE6\uD83C\uDDFA",
+    headline:"Transitioning from a different academic background to match her family business goals, Isha completed her entire journey online with MSA—from IELTS prep with Padma Ma'am and alumni connections to education loan and visa support—and is now thriving at Deakin University, Australia, having completed her first trimester with High Distinction.",
+    dur:"2:49", orient:"landscape",
+    src:"videos/isha-ghatate.mp4", poster:"",
+    facts:[["Destination","Australia \uD83C\uDDE6\uD83C\uDDFA"],["University","Deakin University"],["Program","Master of Sustainability (Professional)"]] },
+  { name:"Sharath Pillai", group:"Canada", flag:"\uD83C\uDDE8\uD83C\uDDE6",
+    headline:"After applying for his wife's student visa for the September intake, Sharath received his Canada Dependent Visa / Work Permit approval smoothly with guidance from Sumeet, Jacqueline, and the MSA team.",
+    dur:"0:22", orient:"landscape",
+    src:"videos/sharath-pillai.mp4", poster:"videos/sharath-pillai.jpg",
+    facts:[["Destination","Canada \uD83C\uDDE8\uD83C\uDDE6"],["University","N/A"],["Program","Dependent Visa"]] },
+  { name:"Zimmy Shah", group:"Australia", flag:"\uD83C\uDDE6\uD83C\uDDFA",
+    headline:"From Anand District, Zimmy discovered MSA at her college campus after being selected in Australia's Ballot Visa (Subclass 462) draw. Guided by Sumeet Tembe Sir, Jacqueline Ma'am, and the MSA team, she received her Australia Subclass 462 visa in just 45 days.",
+    dur:"0:55", orient:"portrait",
+    src:"videos/zimmy-shah.mp4", poster:"",
+    facts:[["Destination","Australia \uD83C\uDDE6\uD83C\uDDFA"],["University","N/A"],["Program","Subclass 462 Visa"]] }
+];
+
+var reviews = [
+  ["From the World Education Maha Fair and IELTS classes to my Nottingham Trent MRes Physics UK visa, MSA made every step smooth.", "Unnati Prajapati \u00B7 UK"],
+  ["MSA helped me A-to-Z with documents, application, and interview prep for Macquarie University, Australia.", "Aditya Arya \u00B7 Australia"],
+  ["From Gujarati medium to M.Sc. Physics at the University of Hertfordshire, UK—MSA guided me through IELTS coaching, shortlisting, education loan, and visa.", "Neel Shah \u00B7 UK"],
+  ["MSA handled everything online—from personalized course selection and university application to education loan and UK visa—for Manchester Metropolitan University.", "Shashank Airani \u00B7 UK"],
+  ["From online counselling and IELTS prep to education loan and Australia student visa, MSA made every step easy—I just finished my first trimester at Deakin University with High Distinction.", "Isha Ghatate \u00B7 Australia"],
+  ["Got my Canada dependent work permit after my wife's student visa—Sumeet, Jacqueline & the MSA team were super supportive.", "Sharath Pillai \u00B7 Canada"],
+  ["After being selected for Australia's Subclass 462 Ballot Visa, Sumeet Sir, Jacqueline Ma'am, and the MSA team helped me get my visa approved in just 45 days.", "Zimmy Shah \u00B7 Australia"]
+];
+
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function initials(n){ return n.split(" ").map(function(w){ return w[0] || ""; }).slice(0,2).join(""); }
+function fmt(t){ t = Math.max(0, Math.floor(t || 0)); return Math.floor(t/60) + ":" + String(t%60).padStart(2, "0"); }
+
+var ICON = {
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+  vol:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>',
+  mute:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 4V6L7 10H3zm13.6 2 2.4-2.4-1.4-1.4L15.2 10.6 12.8 8.2l-1.4 1.4L13.8 12l-2.4 2.4 1.4 1.4 2.4-2.4 2.4 2.4 1.4-1.4z"/></svg>',
+  full:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h5v2H7v3H5V5zm9 0h5v5h-2V7h-3V5zM5 14h2v3h3v2H5v-5zm12 0h2v5h-5v-2h3v-3z"/></svg>'
+};
+
+var groups = ["All"];
+stories.forEach(function(s){ if(s.group && groups.indexOf(s.group) === -1) groups.push(s.group); });
+
+var PAGE_SIZE = 6;
+var active = "All", visible = stories.slice(), page = 1, showAll = false;
+var filtersEl = $("#filters"), gridEl = $("#grid"), searchEl = $("#search");
+var summaryEl = $("#storySummary"), pagerEl = $("#pager");
+
+function renderFilters(){
+  filtersEl.innerHTML = groups.map(function(g){
+    var n = g === "All" ? stories.length : stories.filter(function(s){ return s.group === g; }).length;
+    return '<button class="' + (g === active ? "active" : "") + '" data-f="' + esc(g) + '" aria-pressed="' + (g === active) + '">' + esc(g) + ' <small>(' + n + ')</small></button>';
+  }).join("");
+}
+
+function pauseAllExcept(exceptVideo){
+  $$("video", gridEl).forEach(function(v){
+    if(v !== exceptVideo && !v.paused) v.pause();
+  });
+}
+
+function renderPager(total, pages, startIdx, endIdx){
+  summaryEl.innerHTML =
+    '<span>Showing <strong>' + (startIdx + 1) + '&ndash;' + endIdx + '</strong> of <strong>' + total + '</strong> student ' + (total === 1 ? 'story' : 'stories') + '</span>' +
+    (total > PAGE_SIZE
+      ? '<button class="view-toggle" id="toggleViewAll" type="button">' + (showAll ? 'Show ' + PAGE_SIZE + ' Per Page' : 'View All (' + total + ')') + '</button>'
+      : '');
+
+  var toggleBtn = $("#toggleViewAll");
+  if(toggleBtn){
+    toggleBtn.onclick = function(){
+      showAll = !showAll;
+      if(!showAll) page = 1;
+      renderGrid();
+    };
+  }
+
+  if(total <= PAGE_SIZE || showAll){
+    pagerEl.classList.add("hidden");
+    pagerEl.innerHTML = "";
+    return;
+  }
+
+  pagerEl.classList.remove("hidden");
+  var pageNums = "";
+  for(var p = 1; p <= pages; p++){
+    pageNums += '<button class="pager-btn' + (p === page ? ' active' : '') + '" type="button" data-page="' + p + '" aria-current="' + (p === page ? 'page' : 'false') + '">' + p + '</button>';
+  }
+  pagerEl.innerHTML =
+    '<span class="pager-info">Page <strong>' + page + '</strong> of <strong>' + pages + '</strong> &middot; Showing ' + (startIdx + 1) + '&ndash;' + endIdx + ' of ' + total + '</span>' +
+    '<div class="pager-btns">' +
+      '<button class="pager-btn" type="button" data-page="' + (page - 1) + '"' + (page <= 1 ? ' disabled' : '') + '>&#8592; Prev</button>' +
+      pageNums +
+      '<button class="pager-btn" type="button" data-page="' + (page + 1) + '"' + (page >= pages ? ' disabled' : '') + '>Next &#8594;</button>' +
+    '</div>';
+}
+
+function renderGrid(){
+  var q = searchEl.value.trim().toLowerCase();
+  visible = stories.filter(function(s){
+    var okGroup = active === "All" || s.group === active;
+    var factsTxt = (s.facts || []).map(function(f){ return f[1]; }).join(" ");
+    var okSearch = !q || (s.name + " " + s.headline + " " + s.group + " " + factsTxt).toLowerCase().indexOf(q) !== -1;
+    return okGroup && okSearch;
+  });
+  if(!visible.length){
+    summaryEl.innerHTML = "";
+    pagerEl.classList.add("hidden");
+    pagerEl.innerHTML = "";
+    gridEl.innerHTML = '<div class="empty">No student stories found. Try another search or filter.</div>';
+    return;
+  }
+
+  var total = visible.length;
+  var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if(page > pages) page = pages;
+  if(page < 1) page = 1;
+  var startIdx = showAll ? 0 : (page - 1) * PAGE_SIZE;
+  var endIdx = showAll ? total : Math.min(total, startIdx + PAGE_SIZE);
+  var slice = visible.slice(startIdx, endIdx);
+
+  renderPager(total, pages, startIdx, endIdx);
+
+  gridEl.innerHTML = slice.map(function(s, i){
+    var portrait = s.orient === "portrait";
+    var factsHtml = (s.facts && s.facts.length)
+      ? '<div class="story-facts">' + s.facts.map(function(f){ return '<div class="story-fact"><span>' + esc(f[0]) + '</span><strong>' + esc(f[1]) + '</strong></div>'; }).join("") + '</div>'
+      : '';
+    return '<article class="story-card ' + (portrait ? "portrait" : "landscape") + '" data-i="' + (startIdx + i) + '">' +
+      '<div class="story-media paused">' +
+        (s.poster ? '<img class="stage-bg" src="' + esc(s.poster) + '" alt="">' : '') +
+        '<video playsinline preload="metadata" ' + (s.poster ? 'poster="' + esc(s.poster) + '"' : '') + ' src="' + esc(s.src) + '"></video>' +
+        (s.group ? '<span class="story-badge">' + (s.flag || "") + " " + esc(s.group) + '</span>' : '') +
+        ((s.dur && !portrait) ? '<span class="story-dur">&#9201; ' + esc(s.dur) + '</span>' : '') +
+        '<button class="big-play" type="button" aria-label="Play ' + esc(s.name) + '\'s story">' + ICON.play + '</button>' +
+        '<div class="vfail">Video could not be loaded.<br>Check the file path in the stories list.</div>' +
+        '<div class="controls">' +
+          '<button class="pp" type="button" aria-label="Play or pause">' + ICON.play + '</button>' +
+          '<span class="time">0:00 / ' + (s.dur && !portrait ? esc(s.dur) : '0:00') + '</span>' +
+          '<input class="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">' +
+          '<button class="spd" type="button" aria-label="Playback speed">1x</button>' +
+          '<button class="mu" type="button" aria-label="Mute">' + ICON.vol + '</button>' +
+          '<button class="fs" type="button" aria-label="Fullscreen">' + ICON.full + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="story-body">' +
+        '<div class="story-top">' +
+          '<div class="story-person">' +
+            '<div class="story-avatar">' + esc(initials(s.name)) + '</div>' +
+            '<div><h3 class="story-title hd">' + esc(s.name) + '</h3>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        (s.headline ? '<blockquote class="story-desc">' + esc(s.headline) + '</blockquote>' : '') +
+        factsHtml +
+        '<div class="story-actions">' +
+          '<a class="btn" href="../contact/index.html">Talk to a Counsellor &#8599;</a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+  $$(".story-card", gridEl).forEach(bindCard);
+}
+
+function bindCard(card){
+  var media = $(".story-media", card), v = $("video", card);
+  var pp = $(".pp", card), bigPlay = $(".big-play", card), seek = $(".seek", card);
+  var tm = $(".time", card), mu = $(".mu", card), spd = $(".spd", card), fs = $(".fs", card);
+  var speeds = [1, 1.25, 1.5], spIdx = 0;
+
+  var toggle = function(){
+    if(v.paused){
+      pauseAllExcept(v);
+      var p = v.play();
+      if(p && p.catch) p.catch(function(){});
+    } else {
+      v.pause();
+    }
+  };
+
+  v.addEventListener("play", function(){
+    pauseAllExcept(v);
+    card.classList.add("playing");
+    media.classList.remove("paused");
+    pp.innerHTML = ICON.pause;
+  });
+  v.addEventListener("pause", function(){
+    card.classList.remove("playing");
+    media.classList.add("paused");
+    pp.innerHTML = ICON.play;
+  });
+  v.addEventListener("ended", function(){
+    card.classList.remove("playing");
+    media.classList.add("paused");
+    pp.innerHTML = ICON.play;
+  });
+  v.addEventListener("timeupdate", function(){
+    var p = v.duration ? v.currentTime / v.duration * 1000 : 0;
+    seek.value = p;
+    seek.style.setProperty("--p", (p / 10) + "%");
+    tm.textContent = fmt(v.currentTime) + " / " + fmt(v.duration);
+  });
+  v.addEventListener("loadedmetadata", function(){
+    tm.textContent = "0:00 / " + fmt(v.duration);
+  });
+  v.addEventListener("error", function(){ media.classList.add("failed"); });
+
+  seek.addEventListener("input", function(){ if(v.duration) v.currentTime = seek.value / 1000 * v.duration; });
+  pp.onclick = toggle; bigPlay.onclick = toggle; v.onclick = toggle;
+  spd.onclick = function(){ spIdx = (spIdx + 1) % speeds.length; v.playbackRate = speeds[spIdx]; spd.textContent = speeds[spIdx] + "x"; };
+  mu.onclick = function(){ v.muted = !v.muted; mu.innerHTML = v.muted ? ICON.mute : ICON.vol; };
+  fs.onclick = function(){ document.fullscreenElement ? document.exitFullscreen() : (media.requestFullscreen && media.requestFullscreen()); };
+}
+
+pagerEl.addEventListener("click", function(e){
+  var b = e.target.closest("[data-page]");
+  if(!b || b.disabled) return;
+  page = +b.getAttribute("data-page");
+  pauseAllExcept(null);
+  renderGrid();
+  $("#stories").scrollIntoView({ behavior:"smooth", block:"start" });
+});
+
+filtersEl.addEventListener("click", function(e){
+  var b = e.target.closest("[data-f]");
+  if(!b) return;
+  active = b.getAttribute("data-f");
+  page = 1;
+  renderFilters();
+  renderGrid();
+});
+searchEl.addEventListener("input", function(){ page = 1; renderGrid(); });
+$("#watchFirst").addEventListener("click", function(){
+  active = "All"; searchEl.value = ""; page = 1; showAll = false;
+  renderFilters(); renderGrid();
+  var firstCard = $(".story-card", gridEl);
+  if(firstCard){
+    firstCard.scrollIntoView({ behavior:"smooth", block:"center" });
+    var v = $("video", firstCard);
+    if(v){
+      pauseAllExcept(v);
+      var p = v.play();
+      if(p && p.catch) p.catch(function(){});
+    }
+  }
+});
+
+/* Marquee reviews */
+(function(){
+  var one = function(r){ return '<div class="mq"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; };
+  var reps = Math.max(1, Math.ceil(8 / reviews.length));
+  var half = "";
+  for(var i = 0; i < reps; i++){ half += reviews.map(one).join(""); }
+  $("#track").innerHTML = half + half;
+})();
+
+$("#yr").textContent = new Date().getFullYear();
+renderFilters();
+renderGrid();
+</script>
+</body>
+</html>
+

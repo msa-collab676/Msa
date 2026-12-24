@@ -1,0 +1,55 @@
+[
+  {
+    "id": "internship-inauguration-ceremony",
+    "slug": "internship-inauguration-ceremony",
+    "title": "Internship Inauguration Ceremony",
+    "date": "2026-12-01",
+    "type": "Past Event",
+    "format": "in-person",
+    "category": "Past Highlights",
+    "eventType": "In-Person",
+    "status": "past",
+    "startDateTime": "2026-12-01T10:00:00+05:30",
+    "endDateTime": "2026-12-01T13:00:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "venue": "Swami Vivekanand Auditorium",
+    "location": {
+      "name": "Swami Vivekanand Auditorium",
+      "mapUrl": null,
+      "onlineLink": null
+    },
+    "organizedBy": "My Story Abroad (MSA)",
+    "supportedBy": "E Plus Foundation",
+    "email": "vadodara.msa@gmail.com",
+    "phone": "+91 7600 330 170",
+    "description": "The Internship Inauguration Ceremony was organized by My Story Abroad and supported by E Plus Foundation.",
+    "coverImage": "assets/events/internship-inauguration-ceremony/cover.jpeg",
+    "image": {
+      "src": "assets/events/internship-inauguration-ceremony/cover.jpeg",
+      "alt": "Internship Inauguration Ceremony"
+    },
+    "photos": [
+      "assets/events/internship-inauguration-ceremony/photos/photo-01.jpeg",
+      "assets/events/internship-inauguration-ceremony/photos/photo-02.jpeg",
+      "assets/events/internship-inauguration-ceremony/photos/photo-03.jpeg",
+      "assets/events/internship-inauguration-ceremony/photos/photo-04.jpeg",
+      "assets/events/internship-inauguration-ceremony/photos/photo-05.jpeg",
+      "assets/events/internship-inauguration-ceremony/photos/photo-06.jpeg",
+      "assets/events/internship-inauguration-ceremony/photos/photo-07.jpeg",
+      "assets/events/internship-inauguration-ceremony/photos/photo-08.jpeg",
+      "assets/events/internship-inauguration-ceremony/photos/photo-09.jpeg"
+    ],
+    "videos": [
+      {
+        "src": "assets/events/internship-inauguration-ceremony/videos/inauguration-ceremony.mp4",
+        "title": "Internship Inauguration Ceremony"
+      }
+    ],
+    "cta": {
+      "label": "View Event",
+      "url": "events/internship-inauguration-ceremony/",
+      "external": false
+    },
+    "isDemo": false
+  }
+]

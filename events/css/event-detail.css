@@ -1,0 +1,431 @@
+/* ==========================================================================
+   My Story Abroad (MSA) — Event Detail Page, Galleries & Lightbox
+   ========================================================================== */
+
+@layer msa-components {
+  .msa-detail-hero {
+    position: relative;
+    background: var(--msa-grad-navy);
+    color: var(--msa-white);
+    padding-block: clamp(2.25rem, 5vw, 3.75rem);
+    border-bottom: 3px solid var(--msa-gold-500);
+  }
+
+  .msa-detail-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: var(--msa-space-6);
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--msa-radius-pill);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: var(--msa-white);
+    font-family: var(--msa-font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color var(--msa-dur-fast) ease, border-color var(--msa-dur-fast) ease;
+  }
+
+  .msa-detail-back:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: var(--msa-gold-500);
+    color: var(--msa-gold-400);
+  }
+
+  .msa-detail-header {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  .msa-detail-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--msa-radius-pill);
+    background: rgba(255, 194, 26, 0.16);
+    border: 1px solid rgba(255, 194, 26, 0.55);
+    color: var(--msa-gold-400);
+    font-family: var(--msa-font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--msa-space-4);
+  }
+
+  .msa-detail-title {
+    font-family: var(--msa-font-display);
+    font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--msa-white);
+    margin: 0 0 var(--msa-space-5);
+  }
+
+  .msa-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--msa-space-4) var(--msa-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .msa-detail-meta__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .msa-detail-meta__item svg {
+    width: 19px;
+    height: 19px;
+    color: var(--msa-gold-500);
+    flex-shrink: 0;
+  }
+
+  .msa-detail-cover {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--msa-radius-lg);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+  }
+
+  .msa-detail-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Main Content Sections */
+  .msa-detail-main {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    background: var(--msa-surface-muted);
+  }
+
+  .msa-detail-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--msa-space-6);
+    margin-bottom: var(--msa-space-10);
+  }
+
+  .msa-detail-card {
+    background: var(--msa-white);
+    border: 1px solid var(--msa-border);
+    border-radius: var(--msa-radius-lg);
+    padding: clamp(1.35rem, 3vw, 2rem);
+    box-shadow: var(--msa-shadow-sm);
+  }
+
+  .msa-detail-card__heading {
+    font-family: var(--msa-font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--msa-navy-900);
+    margin: 0 0 var(--msa-space-4);
+    padding-bottom: var(--msa-space-3);
+    border-bottom: 1px solid var(--msa-border);
+  }
+
+  .msa-detail-desc {
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--msa-ink-700);
+    margin: 0 0 var(--msa-space-5);
+  }
+
+  .msa-detail-facts {
+    display: grid;
+    gap: var(--msa-space-3);
+    margin: 0;
+  }
+
+  .msa-detail-facts__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--msa-radius-sm);
+    background: var(--msa-cream-50);
+    border: 1px solid rgba(255, 194, 26, 0.25);
+  }
+
+  .msa-detail-facts__row dt {
+    font-family: var(--msa-font-display);
+    font-weight: 700;
+    color: var(--msa-navy-900);
+    min-width: 120px;
+  }
+
+  .msa-detail-facts__row dd {
+    margin: 0;
+    color: var(--msa-ink-700);
+  }
+
+  .msa-detail-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--msa-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .msa-detail-contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--msa-radius-md);
+    background: var(--msa-surface-muted);
+    border: 1px solid var(--msa-border);
+    color: var(--msa-navy-900);
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color var(--msa-dur-fast) ease, background-color var(--msa-dur-fast) ease;
+  }
+
+  .msa-detail-contact-link:hover {
+    border-color: var(--msa-red-600);
+    background: var(--msa-red-tint);
+    color: var(--msa-red-700);
+  }
+
+  .msa-detail-contact-link svg {
+    width: 20px;
+    height: 20px;
+    color: var(--msa-red-600);
+    flex-shrink: 0;
+  }
+
+  /* Photo & Video Gallery Sections */
+  .msa-gallery-section {
+    margin-top: var(--msa-space-10);
+  }
+
+  .msa-gallery-section__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: var(--msa-space-5);
+  }
+
+  .msa-gallery-section__title {
+    font-family: var(--msa-font-display);
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    font-weight: 800;
+    color: var(--msa-navy-900);
+    margin: 0;
+  }
+
+  .msa-gallery-section__count {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--msa-ink-500);
+  }
+
+  .msa-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--msa-space-4);
+  }
+
+  .msa-photo-item {
+    position: relative;
+    padding: 0;
+    border: 1px solid var(--msa-border);
+    border-radius: var(--msa-radius-md);
+    overflow: hidden;
+    background: var(--msa-navy-950);
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+    box-shadow: var(--msa-shadow-sm);
+    transition: transform var(--msa-dur-fast) var(--msa-ease-out), box-shadow var(--msa-dur-fast) ease;
+  }
+
+  .msa-photo-item:hover,
+  .msa-photo-item:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--msa-shadow-md);
+  }
+
+  .msa-photo-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 350ms ease;
+  }
+
+  .msa-photo-item:hover img {
+    transform: scale(1.04);
+  }
+
+  /* Video Gallery */
+  .msa-video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+    gap: var(--msa-space-6);
+  }
+
+  .msa-video-card {
+    background: var(--msa-white);
+    border: 1px solid var(--msa-border);
+    border-radius: var(--msa-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--msa-shadow-sm);
+  }
+
+  .msa-video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+
+  .msa-video-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Lightbox Dialog */
+  .msa-lightbox {
+    border: none;
+    padding: 0;
+    margin: auto;
+    max-width: min(96vw, 1100px);
+    max-height: 92vh;
+    width: 100%;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .msa-lightbox::backdrop {
+    background: rgba(6, 26, 68, 0.9);
+    backdrop-filter: blur(6px);
+  }
+
+  .msa-lightbox__shell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--msa-navy-950);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--msa-radius-lg);
+    padding: 1rem;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  }
+
+  .msa-lightbox__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    color: var(--msa-white);
+    font-family: var(--msa-font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .msa-lightbox__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-height: 72vh;
+    overflow: hidden;
+  }
+
+  .msa-lightbox__img {
+    max-width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+    border-radius: var(--msa-radius-sm);
+  }
+
+  .msa-lightbox__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--msa-radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(6, 26, 68, 0.85);
+    color: var(--msa-white);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .msa-lightbox__btn:hover {
+    background: var(--msa-red-600);
+    border-color: var(--msa-red-600);
+  }
+
+  .msa-lightbox__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+
+  .msa-lightbox__nav--prev {
+    left: 0.75rem;
+  }
+
+  .msa-lightbox__nav--next {
+    right: 0.75rem;
+  }
+
+  /* Not Found State */
+  .msa-not-found {
+    padding: clamp(3rem, 7vw, 5rem) 1rem;
+    text-align: center;
+  }
+
+  /* Inline single-page detail container inside #events */
+  #msa-inline-event-detail .msa-detail-hero {
+    border-radius: var(--msa-radius-lg) var(--msa-radius-lg) 0 0;
+  }
+
+  #msa-inline-event-detail .msa-detail-main {
+    border-radius: 0 0 var(--msa-radius-lg) var(--msa-radius-lg);
+    border: 1px solid var(--msa-border);
+    border-top: none;
+  }
+
+  @media (max-width: 960px) {
+    .msa-detail-header,
+    .msa-detail-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .msa-photo-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .msa-photo-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

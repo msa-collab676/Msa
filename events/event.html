@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Details | My Story Abroad (MSA) — Vadodara</title>
+  <meta
+    name="description"
+    content="View event details, photo gallery, and video highlights from My Story Abroad (MSA) in Vadodara, Gujarat."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <link rel="stylesheet" href="css/event-detail.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body class="msa-events">
+  <a class="msa-skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="msa-site-header">
+    <div class="msa-topbar">
+      <div class="msa-container msa-topbar__inner">
+        <nav class="msa-topbar__links" aria-label="Quick services">
+          <a class="msa-topbar__link" href="index.html#events">Study Abroad</a>
+          <span class="msa-topbar__sep" aria-hidden="true">|</span>
+          <a class="msa-topbar__link" href="index.html#events">University Admissions</a>
+          <span class="msa-topbar__sep" aria-hidden="true">|</span>
+          <a class="msa-topbar__link" href="index.html#events">Test Prep</a>
+          <span class="msa-topbar__sep" aria-hidden="true">|</span>
+          <a class="msa-topbar__link" href="index.html#events">Visa &amp; Travel</a>
+          <span class="msa-topbar__sep" aria-hidden="true">|</span>
+          <a class="msa-topbar__link" href="index.html#events">Career Support</a>
+        </nav>
+        <p class="msa-topbar__tagline">Creating Success Stories</p>
+      </div>
+    </div>
+
+    <div class="msa-header" id="msa-sticky-header">
+      <div class="msa-container">
+        <div class="msa-header__top">
+          <a class="msa-logo" href="index.html" aria-label="My Story Abroad (MSA) Home">
+            <img
+              class="msa-logo__img"
+              src="assets/img/msa-logo.png"
+              alt="My Story Abroad (MSA) Logo"
+              width="54"
+              height="54"
+            />
+          </a>
+
+          <div class="msa-header__contacts">
+            <a class="msa-contact-chip" href="tel:+917600330170">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>+91 7600 330 170</span>
+            </a>
+
+            <a class="msa-contact-chip" href="mailto:connect@mystoryabroad.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>connect@mystoryabroad.com</span>
+            </a>
+
+            <a class="msa-btn msa-btn--primary msa-btn--sm" href="index.html#book-appointment">
+              <span>Book an Appointment</span>
+              <span class="msa-btn__arrow msa-btn__arrow--ne" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <button
+            type="button"
+            class="msa-menu-toggle"
+            id="msa-menu-open"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="msa-mobile-drawer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="msa-nav-bar" aria-label="Main navigation">
+          <ul class="msa-nav__list">
+            <li><a class="msa-nav__link" href="index.html">Home</a></li>
+            <li><a class="msa-nav__link" href="index.html#host">About Us</a></li>
+            <li><a class="msa-nav__link" href="index.html#hero">Destinations</a></li>
+            <li><a class="msa-nav__link is-active" href="index.html#events" aria-current="page">Events</a></li>
+            <li><a class="msa-nav__link" href="index.html#events">Student Services</a></li>
+            <li><a class="msa-nav__link" href="index.html#host">Institutional Services</a></li>
+            <li><a class="msa-nav__link" href="index.html#events">Resources</a></li>
+            <li><a class="msa-nav__link" href="#contact">Contact Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="msa-drawer-backdrop" id="msa-drawer-backdrop" hidden></div>
+  <aside
+    class="msa-drawer"
+    id="msa-mobile-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile navigation menu"
+    hidden
+  >
+    <div class="msa-drawer__head">
+      <img src="assets/img/msa-logo.png" alt="My Story Abroad (MSA)" width="44" height="44" />
+      <button type="button" class="msa-drawer__close" id="msa-menu-close" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="msa-drawer__nav" aria-label="Mobile navigation">
+      <a class="msa-drawer__link" href="index.html">Home</a>
+      <a class="msa-drawer__link" href="index.html#host">About Us</a>
+      <a class="msa-drawer__link" href="index.html#hero">Destinations</a>
+      <a class="msa-drawer__link is-active" href="index.html#events" aria-current="page">Events</a>
+      <a class="msa-drawer__link" href="index.html#events">Student Services</a>
+      <a class="msa-drawer__link" href="index.html#host">Institutional Services</a>
+      <a class="msa-drawer__link" href="index.html#events">Resources</a>
+      <a class="msa-drawer__link" href="#contact">Contact Us</a>
+    </nav>
+
+    <div class="msa-drawer__footer">
+      <a class="msa-contact-chip" href="tel:+917600330170">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>+91 7600 330 170</span>
+      </a>
+      <a class="msa-contact-chip" href="mailto:connect@mystoryabroad.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+        <span>connect@mystoryabroad.com</span>
+      </a>
+      <a class="msa-btn msa-btn--primary msa-btn--block" href="index.html#book-appointment">
+        <span>Book an Appointment</span>
+        <span class="msa-btn__arrow msa-btn__arrow--ne" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <div id="msa-event-detail-root"></div>
+  </main>
+
+  <footer class="msa-footer" id="contact">
+    <div class="msa-container">
+      <div class="msa-footer__grid">
+        <div>
+          <a class="msa-footer__logo-wrap" href="index.html" aria-label="My Story Abroad (MSA)">
+            <img
+              class="msa-footer__logo"
+              src="assets/img/msa-logo.png"
+              alt="My Story Abroad (MSA) Logo"
+              width="46"
+              height="46"
+              loading="lazy"
+            />
+          </a>
+          <p class="msa-footer__tagline">
+            Your Story. Your World. Your Future. Connecting ambitious students and forward-thinking institutions through
+            ethical guidance, university admissions, and international academic expansion.
+          </p>
+          <ul class="msa-footer__contact-list">
+            <li class="msa-footer__contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <a href="tel:+917600330170">+91 7600 330 170</a>
+            </li>
+            <li class="msa-footer__contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <a href="mailto:connect@mystoryabroad.com">connect@mystoryabroad.com</a>
+            </li>
+            <li class="msa-footer__contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>
+                Urban 2, 307-310, Vasna Bhayli Main Rd, opposite IIT Ashram, Bhayli, Vadodara, Gujarat 391410
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="msa-footer__col-title">For Students</h3>
+          <ul class="msa-footer__links">
+            <li><a class="msa-footer__link" href="index.html#hero">Study Destinations</a></li>
+            <li><a class="msa-footer__link" href="index.html#events">Profile Assessment</a></li>
+            <li><a class="msa-footer__link" href="index.html#events">University Shortlisting</a></li>
+            <li><a class="msa-footer__link" href="index.html#events">Test Prep (IELTS / PTE)</a></li>
+            <li><a class="msa-footer__link" href="index.html#events">Visa &amp; Travel Guidance</a></li>
+            <li><a class="msa-footer__link" href="index.html#events">Pre-Departure Briefings</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="msa-footer__col-title">For Institutions</h3>
+          <ul class="msa-footer__links">
+            <li><a class="msa-footer__link" href="index.html#host">In-Country Representation</a></li>
+            <li><a class="msa-footer__link" href="index.html#host">India Campus Establishment</a></li>
+            <li><a class="msa-footer__link" href="index.html#host">Online &amp; Hybrid Degrees</a></li>
+            <li><a class="msa-footer__link" href="index.html#host">Academic Twinning &amp; MOUs</a></li>
+            <li><a class="msa-footer__link" href="index.html#host">Market Entry &amp; Recruitment</a></li>
+            <li><a class="msa-footer__link" href="index.html#host">Partner With MSA</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="msa-footer__col-title">Explore MSA</h3>
+          <ul class="msa-footer__links">
+            <li><a class="msa-footer__link" href="index.html#host">About Us</a></li>
+            <li><a class="msa-footer__link" href="index.html#hero">Top Global Hubs</a></li>
+            <li><a class="msa-footer__link" href="index.html#events">Upcoming Events</a></li>
+            <li><a class="msa-footer__link" href="index.html#events">Student Resources</a></li>
+            <li><a class="msa-footer__link" href="index.html#book-appointment">Book Appointment</a></li>
+            <li><a class="msa-footer__link" href="#contact">Contact Office</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="msa-trust-strip">
+      <div class="msa-container">
+        <ul class="msa-trust-strip__list">
+          <li class="msa-trust-strip__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+            <span>100% Free Profile Assessment</span>
+          </li>
+          <li class="msa-trust-strip__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+            <span>Certified Education Counselors</span>
+          </li>
+          <li class="msa-trust-strip__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+            <span>Global University Network</span>
+          </li>
+          <li class="msa-trust-strip__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+            <span>Comprehensive Visa Guidance</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="msa-container msa-footer__bottom">
+      <p>&copy; 2026 My Story Abroad (MSA). All rights reserved. Vadodara, Gujarat.</p>
+      <nav class="msa-footer__legal" aria-label="Legal links">
+        <a href="index.html#privacy">Privacy Policy</a>
+        <a href="index.html#terms">Terms &amp; Conditions</a>
+        <a href="index.html#disclaimer">Disclaimer</a>
+      </nav>
+    </div>
+  </footer>
+
+  <a
+    class="msa-whatsapp"
+    href="https://wa.me/917600330170"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with My Story Abroad on WhatsApp (+91 7600 330 170)"
+  >
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.88 11.88 0 0 0 5.8 1.48h.01c6.59 0 11.94-5.35 11.94-11.94a11.86 11.86 0 0 0-3.49-8.42zm-8.46 18.35h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.22-3.72.98.99-3.63-.23-.37a9.89 9.89 0 0 1-1.51-5.27C2.18 6.49 6.61 2.06 12.06 2.06c2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.98c0 5.45-4.43 9.89-9.88 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z" />
+    </svg>
+    <span class="msa-whatsapp__badge" aria-hidden="true">1</span>
+  </a>
+
+  <script type="module" src="js/event-detail.js"></script>
+</body>
+</html>

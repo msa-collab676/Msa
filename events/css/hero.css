@@ -1,0 +1,364 @@
+/* ==========================================================================
+   My Story Abroad (MSA) — Hero, Sequential Airplane Intro & Country Sequence
+   Z-index scale inside .msa-hero:
+     media layers (z:1) < navy overlay (z:2) < hero text (z:3) < HUD controls (z:4)
+   ========================================================================== */
+
+@layer msa-hero {
+  .msa-hero {
+    position: relative;
+    min-height: clamp(640px, 88vh, 860px);
+    display: flex;
+    align-items: center;
+    background-color: var(--msa-navy-950);
+    color: var(--msa-white);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* ------------------------------------------------------------------------
+     Background Media Layer (Poster -> Slideshow -> Country Video A/B -> Intro)
+     ------------------------------------------------------------------------ */
+  .msa-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    background-color: var(--msa-navy-950);
+    filter: brightness(0.80);
+  }
+
+  .msa-hero__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    z-index: 1;
+  }
+
+  /* Ken-Burns Fallback Slideshow */
+  .msa-hero__slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 700ms var(--msa-ease-out);
+    pointer-events: none;
+  }
+
+  .msa-hero.is-slideshow-active .msa-hero__slideshow {
+    opacity: 1;
+  }
+
+  .msa-hero__slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 1.1s ease-in-out;
+  }
+
+  .msa-hero__slide.is-active {
+    opacity: 1;
+    animation: msa-ken-burns 7.5s ease-out forwards;
+  }
+
+  /* Dual A/B Stacked Country Videos */
+  .msa-hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 3;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1000ms ease-in-out;
+    pointer-events: none;
+  }
+
+  .msa-hero__video.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Dedicated Real Airplane Intro Video Layer (strictly separate from A/B country slots) */
+  .msa-hero__intro-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 4;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    filter: brightness(0.84) saturate(0.88);
+  }
+
+  .msa-hero__intro-video.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Navy Gradient Overlay (always above video layers for transition continuity & contrast) */
+  .msa-hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--msa-grad-hero-overlay);
+    pointer-events: none;
+  }
+
+  .msa-hero__overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 22% 45%,
+      rgba(255, 194, 26, 0.08) 0%,
+      transparent 48%
+    );
+  }
+
+  /* ------------------------------------------------------------------------
+     Hero Content & Staggered Entrance Typography
+     ------------------------------------------------------------------------ */
+  .msa-hero__content-wrap {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding-block: clamp(4.5rem, 8vh, 6.5rem);
+  }
+
+  .msa-hero__content {
+    max-width: 720px;
+  }
+
+  /* Keep text in DOM for screen readers while hidden during intro */
+  .msa-hero.is-text-hidden .msa-hero__eyebrow,
+  .msa-hero.is-text-hidden .msa-hero__word,
+  .msa-hero.is-text-hidden .msa-hero__title-accent,
+  .msa-hero.is-text-hidden .msa-hero__desc,
+  .msa-hero.is-text-hidden .msa-hero__actions .msa-btn {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .msa-hero__title-stage {
+    margin-bottom: var(--msa-space-5);
+  }
+
+  .msa-hero__title {
+    color: var(--msa-white);
+    font-size: clamp(2.35rem, 4.8vw, 4.1rem);
+    font-weight: 800;
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+    text-shadow: 0 10px 26px rgba(4, 15, 40, 0.52);
+  }
+
+  .msa-hero__title-line {
+    display: block;
+  }
+
+  .msa-hero__word {
+    display: inline-block;
+  }
+
+  .msa-hero__title-accent {
+    display: inline-block;
+    color: var(--msa-gold-500);
+    text-shadow: 0 0 28px rgba(255, 194, 26, 0.28), 0 10px 26px rgba(4, 15, 40, 0.55);
+  }
+
+  .msa-hero__desc {
+    position: relative;
+    padding-left: var(--msa-space-5);
+    margin-bottom: var(--msa-space-8);
+    font-size: clamp(1rem, 1.45vw, 1.1875rem);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 600px;
+  }
+
+  .msa-hero__desc::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--msa-gold-500);
+    transform-origin: top center;
+    transform: scaleY(var(--border-scale, 1));
+    transition: transform 650ms var(--msa-ease-out);
+  }
+
+  .msa-hero__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--msa-space-4);
+  }
+
+  /* ------------------------------------------------------------------------
+     Bottom Hero HUD: Destination Caption + Controls (safe clearance from WhatsApp)
+     ------------------------------------------------------------------------ */
+  .msa-hero__hud {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(14px, 2.5vh, 26px);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .msa-hero__hud-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--msa-space-4);
+    flex-wrap: wrap;
+  }
+
+  .msa-hero-dest {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--msa-space-3);
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--msa-radius-pill);
+    background: rgba(6, 26, 68, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .msa-hero-dest__pin {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--msa-gold-500);
+    box-shadow: 0 0 0 3px rgba(255, 194, 26, 0.28);
+  }
+
+  .msa-hero-dest__label {
+    font-weight: 700;
+    min-width: 112px;
+    transition: opacity 260ms ease;
+  }
+
+  .msa-hero-dest__dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .msa-hero-dest__dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: background-color 200ms ease, width 200ms ease, opacity 200ms ease;
+  }
+
+  .msa-hero-dest__dot:hover {
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .msa-hero-dest__dot.is-active {
+    width: 16px;
+    border-radius: 99px;
+    background: var(--msa-gold-500);
+  }
+
+  .msa-hero-controls {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--msa-space-2);
+  }
+
+  .msa-hud-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 36px;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--msa-radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(6, 26, 68, 0.78);
+    backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 200ms ease, border-color 200ms ease,
+      color 200ms ease, opacity 200ms ease;
+  }
+
+  .msa-hud-btn:hover {
+    background: rgba(18, 45, 107, 0.92);
+    border-color: rgba(255, 194, 26, 0.8);
+    color: var(--msa-gold-500);
+  }
+
+  .msa-hud-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Keep bottom-right controls clear of fixed WhatsApp button on <=1440px viewports */
+  @media (max-width: 1440px) {
+    .msa-hero__hud-inner {
+      padding-right: 78px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .msa-hero {
+      min-height: 620px;
+      align-items: flex-start;
+    }
+
+    .msa-hero__content-wrap {
+      padding-top: 2.25rem;
+      padding-bottom: 9.5rem;
+    }
+
+    .msa-hero__desc {
+      margin-bottom: var(--msa-space-5);
+    }
+
+    .msa-hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--msa-space-3);
+    }
+
+    .msa-hero__actions .msa-btn {
+      width: 100%;
+    }
+
+    .msa-hero-dest__dots {
+      display: none;
+    }
+
+    .msa-hero__hud-inner {
+      padding-right: 68px;
+      gap: var(--msa-space-2);
+    }
+  }
+}
