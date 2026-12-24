@@ -1,1 +1,20 @@
-﻿events/resources/Inaugration_Ceremony_Video.mp4
+﻿# Secrets & local config
+.env
+.env.*
+*.pem
+*.key
+
+# Archives & database dumps
+*.zip
+*.tar.gz
+*.sql
+
+# Raw / heavy source media
+events/resources/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
