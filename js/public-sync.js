@@ -116,47 +116,59 @@ async function hydrateDestinationsPage(basePrefix) {
 
       function renderDests() {
         const q = (searchEl?.value || "").trim().toLowerCase();
-        const reg = regionEl?.value || "All";
+        const reg = (regionEl?.value || "").trim();
         const list = data.filter((d) => {
-          if (reg !== "All" && reg !== "all" && d.region !== reg) return false;
-          return !q || `${d.name} ${d.region} ${d.title} ${d.description} ${(d.subjects || []).join(" ")}`.toLowerCase().includes(q);
+          const matchesRegion = !reg || reg === "All" || reg === "all" || d.region === reg;
+          const haystack = [d.name, d.title, d.tagline, d.region, d.description, ...(Array.isArray(d.subjects) ? d.subjects : [])].join(" ").toLowerCase();
+          return matchesRegion && (!q || haystack.includes(q));
         });
-        if (countEl) countEl.textContent = `Showing ${list.length} destination${list.length === 1 ? "" : "s"}`;
+        if (countEl) countEl.textContent = `Showing ${list.length} of ${data.length} destinations`;
         cardsEl.innerHTML = "";
+        if (!list.length) {
+          cardsEl.innerHTML = `<div class="dest-empty-state" style="grid-column:1 / -1;">No destinations match your search. Try searching for another country, subject or clearing your filters.</div>`;
+          return;
+        }
         list.forEach((d) => {
           const art = document.createElement("article");
-          art.className = "dest-card";
+          art.className = "country-card-v2";
+          art.dataset.id = d.id;
           art.id = d.id;
+          const imgSrc = d.image ? relUrl(d.image, basePrefix) : "";
           art.innerHTML = `
-            <div class="dest-card-img">
-              ${d.image ? `<img src="${esc(relUrl(d.image, basePrefix))}" alt="" loading="lazy" decoding="async">` : ""}
-              <span class="dest-card-region">${esc(d.region)}</span>
+            <div class="country-card-pic">
+              ${imgSrc ? `<img src="${esc(imgSrc)}" alt="" loading="lazy" decoding="async" onerror="this.style.opacity='0.5'">` : ""}
             </div>
-            <div class="dest-card-body">
-              <h3>${esc(d.name)}</h3>
-              <p>${esc(d.tagline || d.title)}</p>
-              <span class="dest-card-more">Explore ${esc(d.name)} &rarr;</span>
+            <div class="country-card-body">
+              <h3></h3>
+              <p></p>
+              <div class="country-card-learn">
+                <span class="country-card-explore-btn"></span>
+                <button type="button" class="country-card-view-btn" data-id="${esc(d.id)}" aria-label="View guide for ${esc(d.name)}">View guide &rarr;</button>
+              </div>
             </div>`;
           const img = art.querySelector("img");
-          if (img) img.alt = d.name;
-          art.style.cursor = "pointer";
-          art.addEventListener("click", () => {
+          if (img) img.alt = `Study in ${d.name}`;
+          art.querySelector("h3").textContent = `Study in ${d.name}`;
+          art.querySelector("p").textContent = d.tagline || d.title || "";
+          art.querySelector(".country-card-explore-btn").textContent = `Explore ${d.name}`;
+
+          const openModal = () => {
             const ov = document.getElementById("overlay");
             if (!ov) return;
             const dImg = document.getElementById("dialogImg");
-            if (dImg && d.image) {
-              dImg.src = relUrl(d.image, basePrefix);
+            if (dImg && imgSrc) {
+              dImg.src = imgSrc;
               dImg.alt = `${d.name} study destination`;
             }
             const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || ""; };
             setT("dialogRegion", d.region);
-            setT("dialogTitle", d.title || d.name);
+            setT("dialogTitle", d.title || `Study in ${d.name}`);
             setT("dialogTagline", d.tagline);
             setT("dialogDesc", d.description);
             const subj = document.getElementById("dialogSubjects");
             if (subj) {
               subj.innerHTML = "";
-              (d.subjects || []).forEach((s) => {
+              (Array.isArray(d.subjects) ? d.subjects : []).forEach((s) => {
                 const pill = document.createElement("div");
                 pill.className = "dest-dialog-subject-pill";
                 pill.innerHTML = `<span class="chk">&#10003;</span><span></span>`;
@@ -166,7 +178,11 @@ async function hydrateDestinationsPage(basePrefix) {
             }
             ov.classList.add("open");
             document.body.style.overflow = "hidden";
-          });
+          };
+
+          art.addEventListener("click", openModal);
+          const btn = art.querySelector(".country-card-view-btn");
+          if (btn) btn.addEventListener("click", (e) => { e.stopPropagation(); openModal(); });
           cardsEl.appendChild(art);
         });
       }
@@ -176,7 +192,7 @@ async function hydrateDestinationsPage(basePrefix) {
       if (resetEl) {
         resetEl.addEventListener("click", () => {
           if (searchEl) searchEl.value = "";
-          if (regionEl) regionEl.value = "All";
+          if (regionEl) regionEl.value = "";
           renderDests();
         });
       }
@@ -211,13 +227,35 @@ async function hydrateTestimonialsPage(basePrefix) {
     if (source !== "supabase") return;
 
     const searchEl = cloneToStripListeners(document.getElementById("search"));
+    const filtersEl = document.getElementById("filters");
     const summaryEl = document.getElementById("storySummary");
     const pagerEl = document.getElementById("pager");
     if (pagerEl) pagerEl.classList.add("hidden");
+    let activeGroup = "All";
+
+    if (filtersEl) {
+      const groups = ["All", ...Array.from(new Set(data.map((s) => s.group).filter(Boolean)))];
+      filtersEl.innerHTML = "";
+      groups.forEach((g) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = g === "All" ? "pill active" : "pill";
+        btn.textContent = g;
+        btn.addEventListener("click", () => {
+          activeGroup = g;
+          filtersEl.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+          renderStories();
+        });
+        filtersEl.appendChild(btn);
+      });
+    }
 
     function renderStories() {
       const q = (searchEl?.value || "").trim().toLowerCase();
-      const list = data.filter((s) => !q || `${s.name} ${s.group} ${s.headline} ${JSON.stringify(s.facts || [])}`.toLowerCase().includes(q));
+      const list = data.filter((s) => {
+        if (activeGroup !== "All" && s.group !== activeGroup) return false;
+        return !q || `${s.name} ${s.group} ${s.headline} ${JSON.stringify(s.facts || [])}`.toLowerCase().includes(q);
+      });
       if (summaryEl) summaryEl.textContent = `Showing ${list.length} student ${list.length === 1 ? "story" : "stories"}`;
       grid.innerHTML = "";
       if (!list.length) {
@@ -278,22 +316,50 @@ async function hydrateResourcesPage(basePrefix) {
     });
     if (source !== "supabase") return;
 
-    grid.innerHTML = "";
-    data.forEach((g) => {
-      const art = document.createElement("article");
-      art.className = "service resource";
-      art.dataset.category = g.category || "Planning";
-      art.dataset.search = `${g.title} ${g.summary}`.toLowerCase();
-      art.innerHTML = `
-        <div class="symbol">📘</div>
-        <div class="mini">${esc((g.category || "Guide").toUpperCase())}</div>
-        <h3></h3>
-        <p></p>
-        <a href="${esc(relUrl(g.linkUrl || "../contact/index.html#enquiry", basePrefix))}">Ask an MSA advisor &rarr;</a>`;
-      art.querySelector("h3").textContent = g.title;
-      art.querySelector("p").textContent = g.summary;
-      grid.appendChild(art);
-    });
+    const searchEl = cloneToStripListeners(document.getElementById("resourceSearch"));
+    const filtersEl = document.getElementById("filters");
+    const noResEl = document.getElementById("noResults");
+    let activeCat = "All";
+
+    function renderGuides() {
+      const q = (searchEl?.value || "").trim().toLowerCase();
+      const filtered = data.filter((g) => {
+        const cat = (g.category || "Planning").toLowerCase();
+        const fOk = activeCat === "All" || cat.includes(activeCat.toLowerCase());
+        const qOk = !q || `${g.title} ${g.summary} ${g.category}`.toLowerCase().includes(q);
+        return fOk && qOk;
+      });
+      grid.innerHTML = "";
+      if (noResEl) noResEl.style.display = filtered.length ? "none" : "block";
+      filtered.forEach((g) => {
+        const art = document.createElement("article");
+        art.className = "service resource";
+        art.dataset.category = g.category || "Planning";
+        art.dataset.search = `${g.title} ${g.summary}`.toLowerCase();
+        art.innerHTML = `
+          <div class="symbol">📘</div>
+          <div class="mini">${esc((g.category || "Guide").toUpperCase())}</div>
+          <h3></h3>
+          <p></p>
+          <a href="${esc(relUrl(g.linkUrl || "../contact/index.html#enquiry", basePrefix))}">Ask an MSA advisor &rarr;</a>`;
+        art.querySelector("h3").textContent = g.title;
+        art.querySelector("p").textContent = g.summary;
+        grid.appendChild(art);
+      });
+    }
+
+    if (searchEl) searchEl.addEventListener("input", renderGuides);
+    if (filtersEl) {
+      filtersEl.querySelectorAll("button").forEach((btn) => {
+        const fresh = cloneToStripListeners(btn);
+        fresh.addEventListener("click", () => {
+          activeCat = fresh.dataset.filter || fresh.textContent.trim() || "All";
+          filtersEl.querySelectorAll("button").forEach((b) => b.classList.toggle("selected", b === fresh));
+          renderGuides();
+        });
+      });
+    }
+    renderGuides();
   } catch (err) {
     console.error("[MSA Public Sync] Resources page sync failed:", err);
   }
