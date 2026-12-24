@@ -1,10 +1,9 @@
 /**
  * My Story Abroad (MSA) — Full-Site Live Supabase Sync Loader
- * Hydrates Announcement Banner, Hero, Events, Destinations, Testimonials,
- * Guides, FAQs, Services, Team, About, Contact Info, and Enquiry Forms
- * across all 9 pages while preserving existing static HTML as fallback.
+ * Hydrates Banner, Destinations, Testimonials, Guides, FAQs, Services,
+ * Team, About, Vision/Mission, Contact Info, and Enquiry Forms across all pages.
  */
-import { loadCollection, loadSiteContent, submitPublicEnquiry } from "./supabase-service.js?v=3";
+import { loadCollection, loadSiteContent, submitPublicEnquiry } from "./supabase-service.js?v=4";
 
 function getBasePrefix() {
   const script = document.querySelector('script[src*="public-sync.js"]');
@@ -62,72 +61,81 @@ async function hydrateDestinationsPage(basePrefix) {
       onlyField: "visible",
       onlyValue: true
     });
-    if (source !== "supabase") return;
+    if (source === "supabase") {
+      const countEl = document.getElementById("count");
+      const searchEl = document.getElementById("search");
+      const regionEl = document.getElementById("region");
+      const resetEl = document.getElementById("reset");
 
-    const countEl = document.getElementById("count");
-    const searchEl = document.getElementById("search");
-    const regionEl = document.getElementById("region");
-
-    function renderDests() {
-      const q = (searchEl?.value || "").trim().toLowerCase();
-      const reg = regionEl?.value || "All";
-      const list = data.filter((d) => {
-        if (reg !== "All" && reg !== "all" && d.region !== reg) return false;
-        return !q || `${d.name} ${d.region} ${d.title} ${d.description} ${(d.subjects || []).join(" ")}`.toLowerCase().includes(q);
-      });
-      if (countEl) countEl.textContent = `Showing ${list.length} destination${list.length === 1 ? "" : "s"}`;
-      cardsEl.innerHTML = "";
-      list.forEach((d) => {
-        const art = document.createElement("article");
-        art.className = "dest-card";
-        art.id = d.id;
-        art.innerHTML = `
-          <div class="dest-card-img">
-            ${d.image ? `<img src="${esc(relUrl(d.image, basePrefix))}" alt="" loading="lazy" decoding="async">` : ""}
-            <span class="dest-card-region">${esc(d.region)}</span>
-          </div>
-          <div class="dest-card-body">
-            <h3>${esc(d.name)}</h3>
-            <p>${esc(d.tagline || d.title)}</p>
-            <span class="dest-card-more">Explore ${esc(d.name)} &rarr;</span>
-          </div>`;
-        const img = art.querySelector("img");
-        if (img) img.alt = d.name;
-        art.style.cursor = "pointer";
-        art.addEventListener("click", () => {
-          const ov = document.getElementById("overlay");
-          if (!ov) return;
-          const dImg = document.getElementById("dialogImg");
-          if (dImg && d.image) {
-            dImg.src = relUrl(d.image, basePrefix);
-            dImg.alt = `${d.name} study destination`;
-          }
-          const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || ""; };
-          setT("dialogRegion", d.region);
-          setT("dialogTitle", d.title || d.name);
-          setT("dialogTagline", d.tagline);
-          setT("dialogDesc", d.description);
-          const subj = document.getElementById("dialogSubjects");
-          if (subj) {
-            subj.innerHTML = "";
-            (d.subjects || []).forEach((s) => {
-              const pill = document.createElement("div");
-              pill.className = "dest-dialog-subject-pill";
-              pill.innerHTML = `<span class="chk">&#10003;</span><span></span>`;
-              pill.querySelector("span:last-child").textContent = s;
-              subj.appendChild(pill);
-            });
-          }
-          ov.classList.add("open");
-          document.body.style.overflow = "hidden";
+      function renderDests() {
+        const q = (searchEl?.value || "").trim().toLowerCase();
+        const reg = regionEl?.value || "All";
+        const list = data.filter((d) => {
+          if (reg !== "All" && reg !== "all" && d.region !== reg) return false;
+          return !q || `${d.name} ${d.region} ${d.title} ${d.description} ${(d.subjects || []).join(" ")}`.toLowerCase().includes(q);
         });
-        cardsEl.appendChild(art);
-      });
-    }
+        if (countEl) countEl.textContent = `Showing ${list.length} destination${list.length === 1 ? "" : "s"}`;
+        cardsEl.innerHTML = "";
+        list.forEach((d) => {
+          const art = document.createElement("article");
+          art.className = "dest-card";
+          art.id = d.id;
+          art.innerHTML = `
+            <div class="dest-card-img">
+              ${d.image ? `<img src="${esc(relUrl(d.image, basePrefix))}" alt="" loading="lazy" decoding="async">` : ""}
+              <span class="dest-card-region">${esc(d.region)}</span>
+            </div>
+            <div class="dest-card-body">
+              <h3></h3>
+              <p></p>
+              <span class="dest-card-more"></span>
+            </div>`;
+          const img = art.querySelector("img");
+          if (img) img.alt = d.name;
+          art.querySelector("h3").textContent = d.name;
+          art.querySelector("p").textContent = d.tagline || d.title;
+          art.querySelector(".dest-card-more").textContent = `Explore ${d.name} →`;
+          art.style.cursor = "pointer";
+          art.addEventListener("click", () => {
+            const ov = document.getElementById("overlay");
+            if (!ov) return;
+            const dImg = document.getElementById("dialogImg");
+            if (dImg && d.image) {
+              dImg.src = relUrl(d.image, basePrefix);
+              dImg.alt = `${d.name} study destination`;
+            }
+            const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || ""; };
+            setT("dialogRegion", d.region);
+            setT("dialogTitle", d.title || d.name);
+            setT("dialogTagline", d.tagline);
+            setT("dialogDesc", d.description);
+            const subj = document.getElementById("dialogSubjects");
+            if (subj) {
+              subj.innerHTML = "";
+              (d.subjects || []).forEach((s) => {
+                const pill = document.createElement("div");
+                pill.className = "dest-dialog-subject-pill";
+                pill.innerHTML = `<span class="chk">&#10003;</span><span></span>`;
+                pill.querySelector("span:last-child").textContent = s;
+                subj.appendChild(pill);
+              });
+            }
+            ov.classList.add("open");
+            document.body.style.overflow = "hidden";
+          });
+          cardsEl.appendChild(art);
+        });
+      }
 
-    if (searchEl) searchEl.addEventListener("input", renderDests);
-    if (regionEl) regionEl.addEventListener("change", renderDests);
-    renderDests();
+      if (searchEl) searchEl.addEventListener("input", renderDests);
+      if (regionEl) regionEl.addEventListener("change", renderDests);
+      if (resetEl) resetEl.addEventListener("click", () => {
+        if (searchEl) searchEl.value = "";
+        if (regionEl) regionEl.value = "All";
+        renderDests();
+      });
+      renderDests();
+    }
   } catch (err) {
     console.error("[MSA Public Sync] Destinations page sync failed:", err);
   } finally {
@@ -139,9 +147,85 @@ async function hydrateDestinationsPage(basePrefix) {
         setTimeout(() => {
           targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
           targetCard.click();
-        }, 140);
+        }, 160);
       }
     }
+  }
+}
+
+async function hydrateTestimonialsPage(basePrefix) {
+  if (!window.location.pathname.toLowerCase().includes("testimonials")) return;
+  const gridEl = document.getElementById("grid");
+  const filtersEl = document.getElementById("filters");
+  if (!gridEl) return;
+  try {
+    const { data, source } = await loadCollection("testimonials", "testimonials.json", {
+      basePrefix,
+      onlyField: "visible",
+      onlyValue: true
+    });
+    if (source !== "supabase") return;
+
+    const searchEl = document.getElementById("search");
+    const summaryEl = document.getElementById("storySummary");
+    const groups = ["All", ...Array.from(new Set(data.map((s) => s.group).filter(Boolean)))];
+    let activeGroup = "All";
+
+    function renderStories() {
+      if (filtersEl) {
+        filtersEl.innerHTML = groups.map((g) => {
+          const n = g === "All" ? data.length : data.filter((s) => s.group === g).length;
+          return `<button type="button" class="${g === activeGroup ? "active" : ""}" data-g="${esc(g)}">${esc(g)} <small>(${n})</small></button>`;
+        }).join("");
+        filtersEl.querySelectorAll("button").forEach((b) => {
+          b.onclick = () => { activeGroup = b.dataset.g; renderStories(); };
+        });
+      }
+
+      const q = (searchEl?.value || "").trim().toLowerCase();
+      const list = data.filter((s) => {
+        if (activeGroup !== "All" && s.group !== activeGroup) return false;
+        return !q || `${s.name} ${s.group} ${s.headline} ${JSON.stringify(s.facts || [])}`.toLowerCase().includes(q);
+      });
+
+      if (summaryEl) summaryEl.textContent = `Showing ${list.length} student ${list.length === 1 ? "story" : "stories"}`;
+      gridEl.innerHTML = "";
+      list.forEach((s) => {
+        const art = document.createElement("article");
+        art.className = "card";
+        const videoSrc = s.src ? relUrl(s.src.startsWith("videos/") ? `testimonials/${s.src}` : s.src, basePrefix) : "";
+        const posterSrc = s.poster ? relUrl(s.poster.startsWith("videos/") ? `testimonials/${s.poster}` : s.poster, basePrefix) : "";
+        art.innerHTML = `
+          <div class="media">
+            ${videoSrc
+              ? `<video controls preload="metadata" playsinline ${posterSrc ? `poster="${esc(posterSrc)}"` : ""}><source src="${esc(videoSrc)}" type="video/mp4"></video>`
+              : (posterSrc ? `<img src="${esc(posterSrc)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;">` : "")}
+          </div>
+          <div class="body">
+            <div class="top-row"><span class="country">${esc(s.flag || "")} ${esc(s.group || "")}</span>${s.dur ? `<span class="dur">${esc(s.dur)}</span>` : ""}</div>
+            <h3></h3>
+            <p class="headline"></p>
+            <div class="facts"></div>
+          </div>`;
+        art.querySelector("h3").textContent = s.name;
+        art.querySelector(".headline").textContent = s.headline;
+        const factsEl = art.querySelector(".facts");
+        (s.facts || []).forEach((f) => {
+          const row = document.createElement("div");
+          row.className = "fact";
+          row.innerHTML = `<span></span><strong></strong>`;
+          row.querySelector("span").textContent = f[0];
+          row.querySelector("strong").textContent = f[1];
+          factsEl.appendChild(row);
+        });
+        gridEl.appendChild(art);
+      });
+    }
+
+    if (searchEl) searchEl.addEventListener("input", renderStories);
+    renderStories();
+  } catch (err) {
+    console.error("[MSA Public Sync] Testimonials page sync failed:", err);
   }
 }
 
@@ -178,7 +262,7 @@ async function hydrateServicesPages(basePrefix) {
   const isStudent = path.includes("student-services");
   const isInst = path.includes("institutional-services");
   if (!sec || (!isStudent && !isInst)) return;
-  const grid = sec.querySelector(".grid");
+  const grid = sec.querySelector(".grid, .grid3, .cards");
   if (!grid) return;
 
   try {
@@ -244,8 +328,8 @@ async function hydrateAboutPage(basePrefix, site) {
   if (!window.location.pathname.toLowerCase().includes("about")) return;
   try {
     if (site?.about) {
-      const visEl = document.querySelector("#vision p");
-      const misEl = document.querySelector("#mission p");
+      const visEl = document.querySelector("#vision .vm-quote, #vision p");
+      const misEl = document.querySelector("#mission .vm-quote, #mission p");
       if (visEl && site.about.vision) visEl.textContent = site.about.vision;
       if (misEl && site.about.mission) misEl.textContent = site.about.mission;
     }
@@ -256,23 +340,23 @@ async function hydrateAboutPage(basePrefix, site) {
       onlyValue: true
     });
     if (source !== "supabase") return;
-    const teamGrid = document.querySelector("#msa-directors .grid, #our-team .grid");
+    const teamGrid = document.querySelector("#msa-directors .grid4, #msa-directors .grid, #our-team .grid");
     if (!teamGrid || !data.length) return;
     teamGrid.innerHTML = "";
     data.forEach((m) => {
       const art = document.createElement("article");
-      art.className = "card";
+      art.className = "card diagonal-profile";
       art.innerHTML = `
-        ${m.photoUrl ? `<img src="${esc(relUrl(m.photoUrl, basePrefix))}" alt="" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;">` : ""}
-        <div class="cardbody" style="padding:20px;">
+        <div class="photo">${m.photoUrl ? `<img src="${esc(relUrl(m.photoUrl, basePrefix))}" alt="" loading="lazy">` : ""}</div>
+        <div class="card-body">
           <h3></h3>
-          <p class="msa-dyn-role" style="color:#c90012;font-weight:700;margin-bottom:6px;"></p>
+          <div class="role" style="color:#c90012;font-weight:700;margin-bottom:6px;"></div>
           <p class="bio"></p>
         </div>`;
       const img = art.querySelector("img");
       if (img) img.alt = m.name;
       art.querySelector("h3").textContent = m.name;
-      art.querySelector(".msa-dyn-role").textContent = m.role;
+      art.querySelector(".role").textContent = m.role;
       art.querySelector(".bio").textContent = m.bio;
       teamGrid.appendChild(art);
     });
@@ -332,6 +416,7 @@ function wireEnquiryForms() {
     console.error("[MSA Public Sync] Site content load failed:", err);
   }
   hydrateDestinationsPage(basePrefix);
+  hydrateTestimonialsPage(basePrefix);
   hydrateResourcesPage(basePrefix);
   hydrateServicesPages(basePrefix);
   hydrateFaqs(basePrefix);
