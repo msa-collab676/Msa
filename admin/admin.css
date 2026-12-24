@@ -1086,7 +1086,7 @@ body { background: var(--cream); }
 .dash-hero {
   background:
     linear-gradient(95deg, rgba(4, 35, 47, 0.95) 0%, rgba(4, 35, 47, 0.86) 58%, rgba(8, 125, 121, 0.62) 100%),
-    url("../assets/hero-campus.png") center/cover;
+    url("../assets/hero-campus-night.jpg") center/cover;
   border-radius: 14px;
   padding: 28px 30px;
   color: #fff;
@@ -1176,7 +1176,7 @@ body { background: var(--cream); }
   padding: 24px 16px;
   background:
     linear-gradient(135deg, rgba(4, 35, 47, 0.94) 0%, rgba(6, 38, 51, 0.88) 55%, rgba(8, 125, 121, 0.58) 100%),
-    url("../assets/hero-campus.png") center/cover;
+    url("../assets/hero-campus-night.jpg") center/cover;
 }
 .login-shell {
   width: min(920px, 100%);
@@ -1191,7 +1191,7 @@ body { background: var(--cream); }
 .login-aside {
   background:
     linear-gradient(160deg, rgba(4, 35, 47, 0.92) 0%, rgba(8, 125, 121, 0.78) 100%),
-    url("../assets/hero-campus.png") center/cover;
+    url("../assets/hero-campus-night.jpg") center/cover;
   color: #fff;
   padding: 36px 32px;
   display: flex;
@@ -1372,7 +1372,7 @@ body {
 .dash-hero {
   background:
     linear-gradient(95deg, rgba(6, 31, 78, 0.96) 0%, rgba(9, 40, 91, 0.86) 58%, rgba(201, 0, 18, 0.42) 100%),
-    url("../assets/hero-campus.png") center/cover;
+    url("../assets/hero-campus-night.jpg") center/cover;
   box-shadow: 0 14px 36px rgba(9, 40, 91, 0.18);
 }
 .dash-hero .kicker { color: #ffca42; }
@@ -1417,12 +1417,12 @@ body {
 .login-page {
   background:
     linear-gradient(135deg, rgba(6, 31, 78, 0.95) 0%, rgba(9, 40, 91, 0.88) 55%, rgba(185, 0, 19, 0.55) 100%),
-    url("../assets/hero-campus.png") center/cover;
+    url("../assets/hero-campus-night.jpg") center/cover;
 }
 .login-aside {
   background:
     linear-gradient(160deg, rgba(6, 31, 78, 0.95) 0%, rgba(9, 40, 91, 0.82) 60%, rgba(185, 0, 19, 0.52) 100%),
-    url("../assets/hero-campus.png") center/cover;
+    url("../assets/hero-campus-night.jpg") center/cover;
 }
 .login-aside .kicker { color: #ffca42; }
 .login-points li::before { color: #ffc32b; }

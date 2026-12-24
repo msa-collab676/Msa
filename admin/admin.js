@@ -148,7 +148,7 @@ function persistDraftIfLocal() {
 function updateDraftStatusText() {
   const el = document.getElementById("draft-status-text");
   if (!el) return;
-  if (state.mode === "firebase") {
+  if (state.mode === "supabase") {
     el.textContent = "All changes save directly to your live Supabase PostgreSQL database.";
   } else if (state.lastDraftSavedAt) {
     el.textContent = `Local drafts auto-saved in this browser at ${state.lastDraftSavedAt}. Download a Full Backup to keep a permanent file copy.`;
@@ -393,8 +393,8 @@ function renderDashboard() {
   const draftCount = state.events.filter((e) => e.status === "draft").length;
   const c = state.siteContent?.contact || {};
   checks.push({
-    dot: state.mode === "firebase" ? "ok" : "warn",
-    text: state.mode === "firebase"
+    dot: state.mode === "supabase" ? "ok" : "warn",
+    text: state.mode === "supabase"
       ? "<strong>Live Database Connected:</strong> Edits save directly to Supabase PostgreSQL."
       : "<strong>Offline Preview Mode:</strong> Changes save in this browser. Export a Full Backup anytime or connect Supabase in <code>js/config.js</code>."
   });
@@ -489,18 +489,18 @@ async function handleEventAct(act, id) {
       if (swap < 0 || swap >= state.events.length) return;
       [state.events[idx], state.events[swap]] = [state.events[swap], state.events[idx]];
       state.events = reindex(state.events);
-      if (state.mode === "firebase") await persistCollectionOrder("events", state.events);
+      if (state.mode === "supabase") await persistCollectionOrder("events", state.events);
     } else if (act === "toggle") {
       const upd = { ...ev, status: (ev.status || "published") === "published" ? "draft" : "published" };
-      if (state.mode === "firebase") await saveCollectionDoc("events", id, upd);
+      if (state.mode === "supabase") await saveCollectionDoc("events", id, upd);
       state.events[idx] = upd;
     } else if (act === "dup") {
       const cp = { ...ev, id: slugId("event", ev.name), name: `${ev.name} (Copy)`, status: "draft", order: nextOrder(state.events) };
-      if (state.mode === "firebase") await saveCollectionDoc("events", cp.id, cp);
+      if (state.mode === "supabase") await saveCollectionDoc("events", cp.id, cp);
       state.events.push(cp);
     } else if (act === "del") {
       if (!(await askConfirm("Delete Event", `Delete "${ev.name}"?`))) return;
-      if (state.mode === "firebase") await deleteCollectionDoc("events", id);
+      if (state.mode === "supabase") await deleteCollectionDoc("events", id);
       state.events = reindex(state.events.filter((x) => x.id !== id));
     }
     persistDraftIfLocal(); setCounts(); renderEvents(); renderDashboard();
@@ -525,7 +525,8 @@ function openEventEditor(existing) {
       <div class="field full"><label for="ev-desc">Description</label><textarea id="ev-desc" rows="3">${esc(ev.desc)}</textarea></div>
       <div class="field full"><label for="ev-image">Cover Image (URL or Upload Image, max 10 MB)</label><div class="upload-row"><input id="ev-image" type="text" style="flex:1;" value="${esc(ev.image)}" /><label class="btn btn-secondary btn-sm upload-btn">${SVG.upload}<span>Upload</span><input id="ev-image-file" type="file" accept="image/*" /></label></div><div class="img-preview-box" hidden><img id="ev-image-preview" alt="Preview" /></div></div>
       <div class="field"><label for="ev-cta">Button Text</label><input id="ev-cta" type="text" value="${esc(ev.cta)}" /></div>
-      <div class="field"><label for="ev-url">Registration Link</label><input id="ev-url" type="text" value="${esc(ev.url)}" /></div>
+      <div class="field"><label for="ev-url">Registration / Event Link</label><input id="ev-url" type="text" value="${esc(ev.url)}" /></div>
+      <div class="field full"><label for="ev-video">Optional Highlight Video Path / URL</label><input id="ev-video" type="text" value="${esc(ev.videoUrl || "")}" placeholder="events/assets/events/...mp4 or YouTube URL" /></div>
       <div class="field full"><label style="justify-content:space-between;"><span>Venue, Time &amp; Details</span><button type="button" class="btn btn-secondary btn-sm" id="add-meta-btn">+ Add Line</button></label><div id="ev-meta-rows" class="meta-rows">${(ev.meta || []).map((m) => metaRowHtml(m[0], m[1])).join("")}</div></div>
     </div>`, async () => {
     const name = document.getElementById("ev-name").value.trim();
@@ -537,8 +538,8 @@ function openEventEditor(existing) {
       if (t) meta.push([r.querySelector(".meta-icon").value, t]);
     });
     const id = existing ? existing.id : slugId("event", name);
-    const payload = { id, name, date, tag: document.getElementById("ev-tag").value.trim() || "Event", type: document.getElementById("ev-type").value, image: document.getElementById("ev-image").value.trim(), videoUrl: existing?.videoUrl || "", desc: document.getElementById("ev-desc").value.trim(), meta, cta: document.getElementById("ev-cta").value.trim() || "Register Now", url: document.getElementById("ev-url").value.trim(), status: document.getElementById("ev-status").value, order: existing ? existing.order : nextOrder(state.events) };
-    if (state.mode === "firebase") await saveCollectionDoc("events", id, payload);
+    const payload = { id, name, date, tag: document.getElementById("ev-tag").value.trim() || "Event", type: document.getElementById("ev-type").value, image: document.getElementById("ev-image").value.trim(), videoUrl: document.getElementById("ev-video").value.trim(), desc: document.getElementById("ev-desc").value.trim(), meta, cta: document.getElementById("ev-cta").value.trim() || "Register Now", url: document.getElementById("ev-url").value.trim(), status: document.getElementById("ev-status").value, order: existing ? existing.order : nextOrder(state.events) };
+    if (state.mode === "supabase") await saveCollectionDoc("events", id, payload);
     if (existing) state.events[state.events.findIndex((x) => x.id === id)] = payload;
     else state.events.push(payload);
     renderEvents();
@@ -610,14 +611,14 @@ async function handleDestAct(act, id) {
       if (swap < 0 || swap >= state.destinations.length) return;
       [state.destinations[idx], state.destinations[swap]] = [state.destinations[swap], state.destinations[idx]];
       state.destinations = reindex(state.destinations);
-      if (state.mode === "firebase") await persistCollectionOrder("destinations", state.destinations);
+      if (state.mode === "supabase") await persistCollectionOrder("destinations", state.destinations);
     } else if (act === "toggle") {
       const upd = { ...d, visible: d.visible === false };
-      if (state.mode === "firebase") await saveCollectionDoc("destinations", id, upd);
+      if (state.mode === "supabase") await saveCollectionDoc("destinations", id, upd);
       state.destinations[idx] = upd;
     } else if (act === "del") {
       if (!(await askConfirm("Delete Destination", `Remove "${d.name}"?`))) return;
-      if (state.mode === "firebase") await deleteCollectionDoc("destinations", id);
+      if (state.mode === "supabase") await deleteCollectionDoc("destinations", id);
       state.destinations = reindex(state.destinations.filter((x) => x.id !== id));
     }
     persistDraftIfLocal(); setCounts(); renderDestinations(); renderDashboard();
@@ -642,7 +643,7 @@ function openDestEditor(existing) {
     if (!name) throw new Error("Country name is required.");
     const id = existing ? existing.id : slugId("dest", name);
     const payload = { id, name, region: document.getElementById("ds-region").value, title: document.getElementById("ds-title").value.trim(), tagline: document.getElementById("ds-tagline").value.trim(), description: document.getElementById("ds-desc").value.trim(), subjects: document.getElementById("ds-subjects").value.split("\n").map((s) => s.trim()).filter(Boolean), image: document.getElementById("ds-image").value.trim(), visible: document.getElementById("ds-visible").checked, order: existing ? existing.order : nextOrder(state.destinations) };
-    if (state.mode === "firebase") await saveCollectionDoc("destinations", id, payload);
+    if (state.mode === "supabase") await saveCollectionDoc("destinations", id, payload);
     if (existing) state.destinations[state.destinations.findIndex((x) => x.id === id)] = payload;
     else state.destinations.push(payload);
     renderDestinations();
@@ -707,14 +708,14 @@ async function handleTestAct(act, id) {
       if (swap < 0 || swap >= state.testimonials.length) return;
       [state.testimonials[idx], state.testimonials[swap]] = [state.testimonials[swap], state.testimonials[idx]];
       state.testimonials = reindex(state.testimonials);
-      if (state.mode === "firebase") await persistCollectionOrder("testimonials", state.testimonials);
+      if (state.mode === "supabase") await persistCollectionOrder("testimonials", state.testimonials);
     } else if (act === "toggle") {
       const upd = { ...t, visible: t.visible === false };
-      if (state.mode === "firebase") await saveCollectionDoc("testimonials", id, upd);
+      if (state.mode === "supabase") await saveCollectionDoc("testimonials", id, upd);
       state.testimonials[idx] = upd;
     } else if (act === "del") {
       if (!(await askConfirm("Delete Story", `Delete "${t.name}"'s testimonial?`))) return;
-      if (state.mode === "firebase") await deleteCollectionDoc("testimonials", id);
+      if (state.mode === "supabase") await deleteCollectionDoc("testimonials", id);
       state.testimonials = reindex(state.testimonials.filter((x) => x.id !== id));
     }
     persistDraftIfLocal(); setCounts(); renderTestimonials(); renderDashboard();
@@ -746,7 +747,7 @@ function openTestEditor(existing) {
     }).filter((x) => x && x[0] && x[1]);
     const id = existing ? existing.id : slugId("story", name);
     const payload = { id, name, group: document.getElementById("ts-group").value.trim() || "Global", flag: t.flag || "", headline: document.getElementById("ts-headline").value.trim(), dur: document.getElementById("ts-dur").value.trim(), orient: document.getElementById("ts-orient").value, src: document.getElementById("ts-src").value.trim(), poster: document.getElementById("ts-poster").value.trim(), youtubeUrl: document.getElementById("ts-yt").value.trim(), facts, visible: document.getElementById("ts-visible").checked, order: existing ? existing.order : nextOrder(state.testimonials) };
-    if (state.mode === "firebase") await saveCollectionDoc("testimonials", id, payload);
+    if (state.mode === "supabase") await saveCollectionDoc("testimonials", id, payload);
     if (existing) state.testimonials[state.testimonials.findIndex((x) => x.id === id)] = payload;
     else state.testimonials.push(payload);
     renderTestimonials();
@@ -797,11 +798,11 @@ function renderResources() {
     if (b.dataset.gact === "edit") return openGuideEditor(state.guides[idx]);
     if (b.dataset.gact === "toggle") {
       const upd = { ...state.guides[idx], visible: state.guides[idx].visible === false };
-      if (state.mode === "firebase") await saveCollectionDoc("guides", upd.id, upd);
+      if (state.mode === "supabase") await saveCollectionDoc("guides", upd.id, upd);
       state.guides[idx] = upd;
     } else if (b.dataset.gact === "del") {
       if (!(await askConfirm("Delete Guide", `Delete "${state.guides[idx].title}"?`))) return;
-      if (state.mode === "firebase") await deleteCollectionDoc("guides", b.dataset.id);
+      if (state.mode === "supabase") await deleteCollectionDoc("guides", b.dataset.id);
       state.guides = reindex(state.guides.filter((x) => x.id !== b.dataset.id));
     }
     persistDraftIfLocal(); setCounts(); renderResources(); renderDashboard();
@@ -830,11 +831,11 @@ function renderResources() {
     if (b.dataset.fact === "edit") return openFaqEditor(state.faqs[idx]);
     if (b.dataset.fact === "toggle") {
       const upd = { ...state.faqs[idx], visible: state.faqs[idx].visible === false };
-      if (state.mode === "firebase") await saveCollectionDoc("faqs", upd.id, upd);
+      if (state.mode === "supabase") await saveCollectionDoc("faqs", upd.id, upd);
       state.faqs[idx] = upd;
     } else if (b.dataset.fact === "del") {
       if (!(await askConfirm("Delete FAQ", "Delete this question?"))) return;
-      if (state.mode === "firebase") await deleteCollectionDoc("faqs", b.dataset.id);
+      if (state.mode === "supabase") await deleteCollectionDoc("faqs", b.dataset.id);
       state.faqs = reindex(state.faqs.filter((x) => x.id !== b.dataset.id));
     }
     persistDraftIfLocal(); setCounts(); renderResources(); renderDashboard();
@@ -856,7 +857,7 @@ function openGuideEditor(existing) {
     if (!title) throw new Error("Title is required.");
     const id = existing ? existing.id : slugId("guide", title);
     const payload = { id, title, category: document.getElementById("gd-cat").value.trim(), readTime: document.getElementById("gd-time").value.trim(), summary: document.getElementById("gd-sum").value.trim(), linkUrl: document.getElementById("gd-url").value.trim(), visible: document.getElementById("gd-vis").checked, order: existing ? existing.order : nextOrder(state.guides) };
-    if (state.mode === "firebase") await saveCollectionDoc("guides", id, payload);
+    if (state.mode === "supabase") await saveCollectionDoc("guides", id, payload);
     if (existing) state.guides[state.guides.findIndex((x) => x.id === id)] = payload;
     else state.guides.push(payload);
     renderResources(); toast("Guide saved.", "success");
@@ -877,7 +878,7 @@ function openFaqEditor(existing) {
     if (!question || !answer) throw new Error("Question and answer are required.");
     const id = existing ? existing.id : slugId("faq", question);
     const payload = { id, page: document.getElementById("fq-page").value, question, answer, visible: document.getElementById("fq-vis").checked, order: existing ? existing.order : nextOrder(state.faqs) };
-    if (state.mode === "firebase") await saveCollectionDoc("faqs", id, payload);
+    if (state.mode === "supabase") await saveCollectionDoc("faqs", id, payload);
     if (existing) state.faqs[state.faqs.findIndex((x) => x.id === id)] = payload;
     else state.faqs.push(payload);
     renderResources(); toast("FAQ saved.", "success");
@@ -928,11 +929,11 @@ function renderServicesAndTeam() {
     if (b.dataset.sv === "edit") return openServiceEditor(state.services[idx]);
     if (b.dataset.sv === "toggle") {
       const upd = { ...state.services[idx], visible: state.services[idx].visible === false };
-      if (state.mode === "firebase") await saveCollectionDoc("services", upd.id, upd);
+      if (state.mode === "supabase") await saveCollectionDoc("services", upd.id, upd);
       state.services[idx] = upd;
     } else if (b.dataset.sv === "del") {
       if (!(await askConfirm("Delete Service", `Delete "${state.services[idx].title}"?`))) return;
-      if (state.mode === "firebase") await deleteCollectionDoc("services", b.dataset.id);
+      if (state.mode === "supabase") await deleteCollectionDoc("services", b.dataset.id);
       state.services = state.services.filter((x) => x.id !== b.dataset.id);
     }
     persistDraftIfLocal(); setCounts(); renderServicesAndTeam(); renderDashboard();
@@ -962,11 +963,11 @@ function renderServicesAndTeam() {
     if (b.dataset.tm === "edit") return openTeamEditor(state.team[idx]);
     if (b.dataset.tm === "toggle") {
       const upd = { ...state.team[idx], visible: state.team[idx].visible === false };
-      if (state.mode === "firebase") await saveCollectionDoc("team", upd.id, upd);
+      if (state.mode === "supabase") await saveCollectionDoc("team", upd.id, upd);
       state.team[idx] = upd;
     } else if (b.dataset.tm === "del") {
       if (!(await askConfirm("Delete Team Member", `Delete "${state.team[idx].name}"?`))) return;
-      if (state.mode === "firebase") await deleteCollectionDoc("team", b.dataset.id);
+      if (state.mode === "supabase") await deleteCollectionDoc("team", b.dataset.id);
       state.team = state.team.filter((x) => x.id !== b.dataset.id);
     }
     persistDraftIfLocal(); setCounts(); renderServicesAndTeam(); renderDashboard();
@@ -988,7 +989,7 @@ function openServiceEditor(existing) {
     if (!title) throw new Error("Title is required.");
     const id = existing ? existing.id : slugId("svc", title);
     const payload = { id, category: document.getElementById("sv-cat").value, title, summary: document.getElementById("sv-sum").value.trim(), features: document.getElementById("sv-feat").value.split("\n").map((f) => f.trim()).filter(Boolean), icon: s.icon || "globe", visible: document.getElementById("sv-vis").checked, order: existing ? existing.order : nextOrder(state.services) };
-    if (state.mode === "firebase") await saveCollectionDoc("services", id, payload);
+    if (state.mode === "supabase") await saveCollectionDoc("services", id, payload);
     if (existing) state.services[state.services.findIndex((x) => x.id === id)] = payload;
     else state.services.push(payload);
     renderServicesAndTeam(); toast("Service saved.", "success");
@@ -1011,7 +1012,7 @@ function openTeamEditor(existing) {
     if (!name || !role) throw new Error("Name and role are required.");
     const id = existing ? existing.id : slugId("team", name);
     const payload = { id, name, role, qualification: document.getElementById("tm-qual").value.trim(), bio: document.getElementById("tm-bio").value.trim(), photoUrl: document.getElementById("tm-photo").value.trim(), visible: document.getElementById("tm-vis").checked, order: existing ? existing.order : nextOrder(state.team) };
-    if (state.mode === "firebase") await saveCollectionDoc("team", id, payload);
+    if (state.mode === "supabase") await saveCollectionDoc("team", id, payload);
     if (existing) state.team[state.team.findIndex((x) => x.id === id)] = payload;
     else state.team.push(payload);
     renderServicesAndTeam(); toast("Team member saved.", "success");
@@ -1058,11 +1059,11 @@ function renderMedia() {
     if (b.dataset.md === "edit") return openMediaEditor(state.media[idx]);
     if (b.dataset.md === "toggle") {
       const upd = { ...state.media[idx], visible: state.media[idx].visible === false };
-      if (state.mode === "firebase") await saveCollectionDoc("hero_media", upd.id, upd);
+      if (state.mode === "supabase") await saveCollectionDoc("hero_media", upd.id, upd);
       state.media[idx] = upd;
     } else if (b.dataset.md === "del") {
       if (!(await askConfirm("Delete Media", `Delete "${state.media[idx].title}"?`))) return;
-      if (state.mode === "firebase") await deleteCollectionDoc("hero_media", b.dataset.id);
+      if (state.mode === "supabase") await deleteCollectionDoc("hero_media", b.dataset.id);
       state.media = reindex(state.media.filter((x) => x.id !== b.dataset.id));
     }
     persistDraftIfLocal(); setCounts(); renderMedia();
@@ -1087,7 +1088,7 @@ function openMediaEditor(existing) {
     if (!title) throw new Error("Title is required.");
     const id = existing ? existing.id : slugId("media", title);
     const payload = { id, section: document.getElementById("md-sec").value, kind: document.getElementById("md-kind").value, title, caption: document.getElementById("md-cap").value.trim(), alt: document.getElementById("md-alt").value.trim(), src: document.getElementById("md-src").value.trim(), poster: document.getElementById("md-poster").value.trim(), fallbackUrl: m.fallbackUrl || "", youtubeUrl: document.getElementById("md-yt").value.trim(), visible: document.getElementById("md-vis").checked, order: existing ? existing.order : nextOrder(state.media) };
-    if (state.mode === "firebase") await saveCollectionDoc("hero_media", id, payload);
+    if (state.mode === "supabase") await saveCollectionDoc("hero_media", id, payload);
     if (existing) state.media[state.media.findIndex((x) => x.id === id)] = payload;
     else state.media.push(payload);
     renderMedia(); toast("Media item saved.", "success");
@@ -1197,11 +1198,11 @@ function collectSiteForm() {
 document.getElementById("btn-save-site").addEventListener("click", async () => {
   try {
     const payload = collectSiteForm();
-    if (state.mode === "firebase") await saveSiteContentDoc(payload);
+    if (state.mode === "supabase") await saveSiteContentDoc(payload);
     state.siteContent = payload;
     persistDraftIfLocal();
     renderDashboard();
-    toast(state.mode === "firebase" ? "Site info saved live!" : "Site info saved to local draft.", "success");
+    toast(state.mode === "supabase" ? "Site info saved live!" : "Site info saved to local draft.", "success");
   } catch (err) { console.error(err); toast(err.message, "error"); }
 });
 document.getElementById("btn-export-site").addEventListener("click", () => {
@@ -1265,7 +1266,7 @@ function renderEnquiries() {
     if (b.dataset.enq === "edit") return openEnquiryEditor(state.enquiries[idx]);
     if (b.dataset.enq === "del") {
       if (!(await askConfirm("Delete Enquiry", `Delete enquiry from "${state.enquiries[idx].name}"?`))) return;
-      if (state.mode === "firebase") await deleteCollectionDoc("enquiries", b.dataset.id);
+      if (state.mode === "supabase") await deleteCollectionDoc("enquiries", b.dataset.id);
       state.enquiries = state.enquiries.filter((x) => x.id !== b.dataset.id);
       persistDraftIfLocal(); setCounts(); renderEnquiries(); renderDashboard();
       toast("Enquiry deleted.", "success");
@@ -1290,7 +1291,7 @@ function openEnquiryEditor(existing) {
     if (!name) throw new Error("Student name is required.");
     const id = existing ? existing.id : slugId("enq", name);
     const payload = { id, name, email: document.getElementById("eq-email").value.trim(), phone: document.getElementById("eq-phone").value.trim(), country: document.getElementById("eq-country").value.trim(), sourcePage: document.getElementById("eq-src").value.trim(), message: document.getElementById("eq-msg").value.trim(), status: document.getElementById("eq-status").value, notes: document.getElementById("eq-notes").value.trim(), createdAt: existing?.createdAt || new Date().toISOString() };
-    if (state.mode === "firebase") await saveCollectionDoc("enquiries", id, payload);
+    if (state.mode === "supabase") await saveCollectionDoc("enquiries", id, payload);
     if (existing) state.enquiries[state.enquiries.findIndex((x) => x.id === id)] = payload;
     else state.enquiries.unshift(payload);
     renderEnquiries(); toast("Enquiry saved.", "success");
@@ -1396,7 +1397,7 @@ function showAppShell(mode, userEmail) {
   const notice = document.getElementById("global-mode-notice");
   const signOutLabel = document.getElementById("sign-out-label");
 
-  if (mode === "firebase") {
+  if (mode === "supabase") {
     pill.className = "pill pill-live";
     pillText.textContent = "Live Supabase";
     userEl.textContent = userEmail || "Admin";
@@ -1412,7 +1413,7 @@ function showAppShell(mode, userEmail) {
 }
 
 document.getElementById("btn-sign-out").addEventListener("click", async () => {
-  if (state.mode === "firebase") {
+  if (state.mode === "supabase") {
     try { await signOutAdmin(); } catch (err) { console.error(err); }
   }
   window.location.href = "login.html";
@@ -1430,7 +1431,7 @@ if (!isSupabaseConfigured()) {
     if (!user) { window.location.href = "login.html"; return; }
     if (!(await checkIsAdmin(user.id))) { await signOutAdmin(); window.location.href = "login.html"; return; }
     state.user = user;
-    showAppShell("firebase", user.email);
+    showAppShell("supabase", user.email);
     loadAllData();
   });
 }

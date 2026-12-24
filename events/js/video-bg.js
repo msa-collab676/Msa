@@ -25,7 +25,10 @@ export async function initVideoBackground(heroTextController) {
   const toggleIcon = document.getElementById('msa-bg-toggle-icon');
   const replayBtn = document.getElementById('msa-replay-intro');
 
-  if (!hero || !videoA || !videoB || !slideshowEl) return;
+  if (!hero || !videoA || !videoB || !slideshowEl) {
+    heroTextController?.playEntrance?.({ immediate: true });
+    return;
+  }
 
   let introConfig = null;
   let destinations = [];

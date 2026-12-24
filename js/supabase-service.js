@@ -144,10 +144,9 @@ export async function loadCollection(tableName, fallbackFile, options = {}) {
       if (onlyField !== null) q = q.eq(onlyField, onlyValue);
       const { data, error } = await q;
       if (error) throw error;
-      if (Array.isArray(data) && data.length > 0) {
+      if (Array.isArray(data)) {
         return { data: sortItems(data, sortMode), source: "supabase", error: null };
       }
-      console.warn(`[MSA Data] Supabase table "${tableName}" is empty — falling back to ${fallbackFile}.`);
     } catch (err) {
       dbError = err;
       console.error(`[MSA Data] Error reading Supabase "${tableName}", falling back to ${fallbackFile}:`, err);
@@ -355,6 +354,80 @@ export function downloadCsvFile(filename, headers, rows) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function normalizeEventForHome(row) {
+  const meta = Array.isArray(row.meta) ? row.meta : [];
+  let image = row.image || "";
+  if (image && !/^(https?:|data:|\/|events\/)/i.test(image)) {
+    image = `events/${image}`;
+  }
+  return {
+    id: row.id,
+    name: row.name || row.title || "Event",
+    date: row.date || "",
+    tag: row.tag || row.category || "Event",
+    type: (row.type || row.format || "other").toLowerCase(),
+    image,
+    desc: row.desc || row.description || "",
+    meta,
+    cta: row.cta || "Register Now",
+    url: row.url || ""
+  };
+}
+
+export function normalizeEventForEventsPage(row) {
+  const dateStr = row.date || "2026-12-31";
+  const startIso = row.startDateTime || `${dateStr}T10:00:00+05:30`;
+  const endIso = row.endDateTime || `${dateStr}T13:00:00+05:30`;
+  const meta = Array.isArray(row.meta) ? row.meta : [];
+  const pinRow = meta.find((m) => Array.isArray(m) && m[0] === "pin");
+  const peopleRow = meta.find((m) => Array.isArray(m) && m[0] === "people");
+  const venue = row.venue || (pinRow ? pinRow[1] : "MSA Centre, Vadodara");
+  let imgSrc = row.image || "";
+  if (imgSrc.startsWith("events/")) imgSrc = imgSrc.slice("events/".length);
+  let ctaUrl = row.url || "#book-appointment";
+  if (ctaUrl.startsWith("events/")) ctaUrl = ctaUrl.slice("events/".length);
+  const isExternal = /^https?:/i.test(ctaUrl);
+  const endMs = new Date(endIso).getTime();
+  const isPast = row.eventTiming === "past" || (!Number.isNaN(endMs) && endMs < Date.now() && row.eventTiming !== "upcoming");
+
+  return {
+    id: row.id,
+    slug: row.slug || row.id,
+    title: row.name || row.title || "Event",
+    date: dateStr,
+    type: row.tag || row.type || "Event",
+    format: (row.type || "in-person").toLowerCase(),
+    category: row.tag || (isPast ? "Past Highlights" : "Upcoming"),
+    status: isPast ? "past" : "upcoming",
+    startDateTime: startIso,
+    endDateTime: endIso,
+    timezone: "Asia/Kolkata",
+    venue,
+    location: {
+      name: venue,
+      mapUrl: null,
+      onlineLink: null
+    },
+    capacityNote: peopleRow ? peopleRow[1] : "",
+    description: row.desc || row.description || "",
+    coverImage: imgSrc,
+    image: {
+      src: imgSrc || "assets/img/events/discovery.jpg",
+      alt: row.name || "My Story Abroad Event"
+    },
+    photos: Array.isArray(row.photos) ? row.photos : [],
+    videos: row.videoUrl
+      ? [{ src: row.videoUrl.replace(/^events\//, ""), title: row.name || "Event Highlight" }]
+      : [],
+    cta: {
+      label: row.cta || "Register Now",
+      url: ctaUrl,
+      external: isExternal
+    },
+    isDemo: false
+  };
 }
 
 export function validateBackupObject(obj) {

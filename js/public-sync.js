@@ -1,217 +1,339 @@
 /**
- * My Story Abroad (MSA) — Public Website Drop-In Sync Loader (Supabase + JSON fallback)
- * Connects public HTML pages to Supabase Free Tier (when configured) or local data/*.json.
+ * My Story Abroad (MSA) — Full-Site Live Supabase Sync Loader
+ * Hydrates Announcement Banner, Hero, Events, Destinations, Testimonials,
+ * Guides, FAQs, Services, Team, About, Contact Info, and Enquiry Forms
+ * across all 9 pages while preserving existing static HTML as fallback.
  */
-import { loadCollection, loadSiteContent, submitPublicEnquiry } from "./supabase-service.js";
+import { loadCollection, loadSiteContent, submitPublicEnquiry } from "./supabase-service.js?v=3";
 
 function getBasePrefix() {
   const script = document.querySelector('script[src*="public-sync.js"]');
   return (script && script.dataset.basePrefix) || "";
 }
 
-function escapeText(value) {
+function esc(value) {
   return String(value ?? "");
 }
 
-function resolveRelativeUrl(url, basePrefix) {
+function relUrl(url, basePrefix) {
   if (!url) return "#";
   if (/^(https?:|mailto:|tel:|#|\/)/i.test(url)) return url;
   return `${basePrefix}${url}`;
 }
 
-async function hydrateBanner(basePrefix) {
+async function hydrateBanner(basePrefix, site) {
   const host = document.getElementById("msa-announcement-banner");
-  if (!host) return;
+  if (!host || !site) return;
+  const banner = site.banner;
+  if (!banner || !banner.enabled || !banner.message) {
+    host.hidden = true;
+    return;
+  }
+  host.innerHTML = "";
+  const inner = document.createElement("div");
+  inner.className = "msa-dyn-banner__inner";
+  if (banner.badge) {
+    const b = document.createElement("span");
+    b.className = "msa-dyn-banner__badge";
+    b.textContent = esc(banner.badge);
+    inner.appendChild(b);
+  }
+  const msg = document.createElement("span");
+  msg.className = "msa-dyn-banner__msg";
+  msg.textContent = esc(banner.message);
+  inner.appendChild(msg);
+  if (banner.ctaText && banner.ctaUrl) {
+    const a = document.createElement("a");
+    a.className = "msa-dyn-banner__cta";
+    a.href = relUrl(banner.ctaUrl, basePrefix);
+    a.textContent = esc(banner.ctaText);
+    inner.appendChild(a);
+  }
+  host.appendChild(inner);
+  host.hidden = false;
+}
+
+async function hydrateDestinationsPage(basePrefix) {
+  const cardsEl = document.getElementById("cards");
+  if (!cardsEl || !document.getElementById("destinationsExplorer")) return;
   try {
-    const { data } = await loadSiteContent(basePrefix);
-    const banner = data && data.banner;
-    if (!banner || !banner.enabled || !banner.message) {
-      host.hidden = true;
-      return;
+    const { data, source } = await loadCollection("destinations", "destinations.json", {
+      basePrefix,
+      onlyField: "visible",
+      onlyValue: true
+    });
+    if (source !== "supabase") return;
+
+    const countEl = document.getElementById("count");
+    const searchEl = document.getElementById("search");
+    const regionEl = document.getElementById("region");
+
+    function renderDests() {
+      const q = (searchEl?.value || "").trim().toLowerCase();
+      const reg = regionEl?.value || "All";
+      const list = data.filter((d) => {
+        if (reg !== "All" && reg !== "all" && d.region !== reg) return false;
+        return !q || `${d.name} ${d.region} ${d.title} ${d.description} ${(d.subjects || []).join(" ")}`.toLowerCase().includes(q);
+      });
+      if (countEl) countEl.textContent = `Showing ${list.length} destination${list.length === 1 ? "" : "s"}`;
+      cardsEl.innerHTML = "";
+      list.forEach((d) => {
+        const art = document.createElement("article");
+        art.className = "dest-card";
+        art.id = d.id;
+        art.innerHTML = `
+          <div class="dest-card-img">
+            ${d.image ? `<img src="${esc(relUrl(d.image, basePrefix))}" alt="" loading="lazy" decoding="async">` : ""}
+            <span class="dest-card-region">${esc(d.region)}</span>
+          </div>
+          <div class="dest-card-body">
+            <h3>${esc(d.name)}</h3>
+            <p>${esc(d.tagline || d.title)}</p>
+            <span class="dest-card-more">Explore ${esc(d.name)} &rarr;</span>
+          </div>`;
+        const img = art.querySelector("img");
+        if (img) img.alt = d.name;
+        art.style.cursor = "pointer";
+        art.addEventListener("click", () => {
+          const ov = document.getElementById("overlay");
+          if (!ov) return;
+          const dImg = document.getElementById("dialogImg");
+          if (dImg && d.image) {
+            dImg.src = relUrl(d.image, basePrefix);
+            dImg.alt = `${d.name} study destination`;
+          }
+          const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || ""; };
+          setT("dialogRegion", d.region);
+          setT("dialogTitle", d.title || d.name);
+          setT("dialogTagline", d.tagline);
+          setT("dialogDesc", d.description);
+          const subj = document.getElementById("dialogSubjects");
+          if (subj) {
+            subj.innerHTML = "";
+            (d.subjects || []).forEach((s) => {
+              const pill = document.createElement("div");
+              pill.className = "dest-dialog-subject-pill";
+              pill.innerHTML = `<span class="chk">&#10003;</span><span></span>`;
+              pill.querySelector("span:last-child").textContent = s;
+              subj.appendChild(pill);
+            });
+          }
+          ov.classList.add("open");
+          document.body.style.overflow = "hidden";
+        });
+        cardsEl.appendChild(art);
+      });
     }
-    host.innerHTML = "";
-    const inner = document.createElement("div");
-    inner.className = "msa-dyn-banner__inner";
 
-    if (banner.badge) {
-      const badge = document.createElement("span");
-      badge.className = "msa-dyn-banner__badge";
-      badge.textContent = escapeText(banner.badge);
-      inner.appendChild(badge);
-    }
-
-    const msg = document.createElement("span");
-    msg.className = "msa-dyn-banner__msg";
-    msg.textContent = escapeText(banner.message);
-    inner.appendChild(msg);
-
-    if (banner.ctaText && banner.ctaUrl) {
-      const a = document.createElement("a");
-      a.className = "msa-dyn-banner__cta";
-      a.href = resolveRelativeUrl(banner.ctaUrl, basePrefix);
-      a.textContent = escapeText(banner.ctaText);
-      inner.appendChild(a);
-    }
-
-    host.appendChild(inner);
-    host.hidden = false;
+    if (searchEl) searchEl.addEventListener("input", renderDests);
+    if (regionEl) regionEl.addEventListener("change", renderDests);
+    renderDests();
   } catch (err) {
-    console.error("[MSA Public Sync] Failed to hydrate banner:", err);
+    console.error("[MSA Public Sync] Destinations page sync failed:", err);
+  } finally {
+    const hashId = decodeURIComponent((window.location.hash || "").replace(/^#/, "")).trim();
+    if (hashId) {
+      const targetCard = document.getElementById(hashId)
+        || Array.from(document.querySelectorAll("#cards [id]")).find((el) => el.id.toLowerCase() === hashId.toLowerCase());
+      if (targetCard) {
+        setTimeout(() => {
+          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          targetCard.click();
+        }, 140);
+      }
+    }
   }
 }
 
-async function hydrateServices(basePrefix) {
-  const host = document.getElementById("msa-dynamic-services");
-  if (!host) return;
-  const category = host.dataset.category || "institutional";
+async function hydrateResourcesPage(basePrefix) {
+  const grid = document.getElementById("resourceGrid");
+  if (!grid) return;
   try {
-    const { data } = await loadCollection("services", "services-team.json", {
+    const { data, source } = await loadCollection("guides", "resources.json", {
+      basePrefix,
+      extractKey: "guides",
+      onlyField: "visible",
+      onlyValue: true
+    });
+    if (source !== "supabase") return;
+
+    grid.innerHTML = "";
+    data.forEach((g) => {
+      const art = document.createElement("article");
+      art.className = "card";
+      art.style.padding = "22px";
+      art.innerHTML = `<span class="tag">${esc(g.category)}</span><h3></h3><p></p><a class="arrowlink" href="${esc(relUrl(g.linkUrl || "../contact/index.html", basePrefix))}">Read more &rarr;</a>`;
+      art.querySelector("h3").textContent = g.title;
+      art.querySelector("p").textContent = g.summary;
+      grid.appendChild(art);
+    });
+  } catch (err) {
+    console.error("[MSA Public Sync] Resources page sync failed:", err);
+  }
+}
+
+async function hydrateServicesPages(basePrefix) {
+  const sec = document.getElementById("services");
+  const path = window.location.pathname.toLowerCase();
+  const isStudent = path.includes("student-services");
+  const isInst = path.includes("institutional-services");
+  if (!sec || (!isStudent && !isInst)) return;
+  const grid = sec.querySelector(".grid");
+  if (!grid) return;
+
+  try {
+    const { data, source } = await loadCollection("services", "services-team.json", {
       basePrefix,
       extractKey: "services",
       onlyField: "visible",
       onlyValue: true
     });
-    const filtered = data.filter((item) => !category || category === "all" || item.category === category);
-    if (!filtered.length) return;
+    if (source !== "supabase") return;
+    const cat = isInst ? "institutional" : "student";
+    const items = data.filter((s) => s.category === cat);
+    if (!items.length) return;
 
-    const grid = document.createElement("div");
-    grid.className = "msa-dyn-grid";
-    filtered.forEach((svc) => {
-      const card = document.createElement("article");
-      card.className = "msa-dyn-card";
-      const h3 = document.createElement("h3");
-      h3.textContent = escapeText(svc.title);
-      const p = document.createElement("p");
-      p.textContent = escapeText(svc.summary);
-      card.append(h3, p);
-      if (Array.isArray(svc.features) && svc.features.length) {
-        const ul = document.createElement("ul");
-        svc.features.forEach((f) => {
-          const li = document.createElement("li");
-          li.textContent = escapeText(f);
-          ul.appendChild(li);
-        });
-        card.appendChild(ul);
-      }
-      grid.appendChild(card);
+    grid.innerHTML = "";
+    items.forEach((s) => {
+      const art = document.createElement("article");
+      art.className = "card";
+      art.innerHTML = `<div class="cardbody" style="padding:24px;"><h3></h3><p></p></div>`;
+      art.querySelector("h3").textContent = s.title;
+      art.querySelector("p").textContent = s.summary;
+      grid.appendChild(art);
     });
-    host.replaceChildren(grid);
   } catch (err) {
-    console.error("[MSA Public Sync] Failed to hydrate services:", err);
+    console.error("[MSA Public Sync] Services page sync failed:", err);
   }
 }
 
-async function hydrateTeam(basePrefix) {
-  const host = document.getElementById("msa-dynamic-team");
-  if (!host) return;
+async function hydrateFaqs(basePrefix) {
+  const faqSec = document.getElementById("faq");
+  if (!faqSec) return;
+  const path = window.location.pathname.toLowerCase();
+  const pageKey = path.includes("student-services") ? "student-services" : (path.includes("resources") ? "resources" : "both");
   try {
-    const { data } = await loadCollection("team", "services-team.json", {
+    const { data, source } = await loadCollection("faqs", "resources.json", {
+      basePrefix,
+      extractKey: "faqs",
+      onlyField: "visible",
+      onlyValue: true
+    });
+    if (source !== "supabase") return;
+    const items = data.filter((f) => f.page === "both" || f.page === pageKey);
+    if (!items.length) return;
+
+    const existingDetails = faqSec.querySelectorAll("details");
+    const container = existingDetails.length ? existingDetails[0].parentElement : null;
+    if (!container) return;
+    existingDetails.forEach((d) => d.remove());
+    items.forEach((f) => {
+      const det = document.createElement("details");
+      det.className = "faqdetails";
+      det.innerHTML = `<summary></summary><p></p>`;
+      det.querySelector("summary").textContent = f.question;
+      det.querySelector("p").textContent = f.answer;
+      container.appendChild(det);
+    });
+  } catch (err) {
+    console.error("[MSA Public Sync] FAQ sync failed:", err);
+  }
+}
+
+async function hydrateAboutPage(basePrefix, site) {
+  if (!window.location.pathname.toLowerCase().includes("about")) return;
+  try {
+    if (site?.about) {
+      const visEl = document.querySelector("#vision p");
+      const misEl = document.querySelector("#mission p");
+      if (visEl && site.about.vision) visEl.textContent = site.about.vision;
+      if (misEl && site.about.mission) misEl.textContent = site.about.mission;
+    }
+    const { data, source } = await loadCollection("team", "services-team.json", {
       basePrefix,
       extractKey: "team",
       onlyField: "visible",
       onlyValue: true
     });
-    if (!data.length) return;
-
-    const grid = document.createElement("div");
-    grid.className = "msa-dyn-grid";
-    data.forEach((member) => {
-      const card = document.createElement("article");
-      card.className = "msa-dyn-card msa-dyn-card--team";
-      if (member.photoUrl) {
-        const img = document.createElement("img");
-        img.src = resolveRelativeUrl(member.photoUrl, basePrefix);
-        img.alt = escapeText(member.name);
-        img.loading = "lazy";
-        card.appendChild(img);
-      }
-      const h3 = document.createElement("h3");
-      h3.textContent = escapeText(member.name);
-      const role = document.createElement("p");
-      role.className = "msa-dyn-role";
-      role.textContent = escapeText(member.role);
-      const bio = document.createElement("p");
-      bio.textContent = escapeText(member.bio);
-      card.append(h3, role, bio);
-      grid.appendChild(card);
+    if (source !== "supabase") return;
+    const teamGrid = document.querySelector("#msa-directors .grid, #our-team .grid");
+    if (!teamGrid || !data.length) return;
+    teamGrid.innerHTML = "";
+    data.forEach((m) => {
+      const art = document.createElement("article");
+      art.className = "card";
+      art.innerHTML = `
+        ${m.photoUrl ? `<img src="${esc(relUrl(m.photoUrl, basePrefix))}" alt="" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;">` : ""}
+        <div class="cardbody" style="padding:20px;">
+          <h3></h3>
+          <p class="msa-dyn-role" style="color:#c90012;font-weight:700;margin-bottom:6px;"></p>
+          <p class="bio"></p>
+        </div>`;
+      const img = art.querySelector("img");
+      if (img) img.alt = m.name;
+      art.querySelector("h3").textContent = m.name;
+      art.querySelector(".msa-dyn-role").textContent = m.role;
+      art.querySelector(".bio").textContent = m.bio;
+      teamGrid.appendChild(art);
     });
-    host.replaceChildren(grid);
   } catch (err) {
-    console.error("[MSA Public Sync] Failed to hydrate team:", err);
-  }
-}
-
-async function hydrateDataHooks(basePrefix) {
-  const hooks = [
-    { id: "msa-dynamic-events", col: "events", file: "events.json", field: "status", val: "published", globalKey: "MSA_EVENTS_DATA", event: "msa:events-loaded" },
-    { id: "msa-dynamic-destinations", col: "destinations", file: "destinations.json", field: "visible", val: true, globalKey: "MSA_DESTINATIONS_DATA", event: "msa:destinations-loaded" },
-    { id: "msa-dynamic-testimonials", col: "testimonials", file: "testimonials.json", field: "visible", val: true, globalKey: "MSA_TESTIMONIALS_DATA", event: "msa:testimonials-loaded" },
-    { id: "msa-dynamic-resources", col: "guides", file: "resources.json", extractKey: "guides", field: "visible", val: true, globalKey: "MSA_GUIDES_DATA", event: "msa:guides-loaded" },
-    { id: "msa-dynamic-faqs", col: "faqs", file: "resources.json", extractKey: "faqs", field: "visible", val: true, globalKey: "MSA_FAQS_DATA", event: "msa:faqs-loaded" }
-  ];
-
-  for (const h of hooks) {
-    if (!document.getElementById(h.id)) continue;
-    try {
-      const { data } = await loadCollection(h.col, h.file, {
-        basePrefix,
-        extractKey: h.extractKey || null,
-        onlyField: h.field,
-        onlyValue: h.val
-      });
-      if (!data.length) continue;
-      window[h.globalKey] = data;
-      window.dispatchEvent(new CustomEvent(h.event, { detail: data }));
-    } catch (err) {
-      console.error(`[MSA Public Sync] Failed to hydrate ${h.col}:`, err);
-    }
+    console.error("[MSA Public Sync] About/Team sync failed:", err);
   }
 }
 
 function wireEnquiryForms() {
-  document.querySelectorAll("form[data-msa-enquiry]").forEach((form) => {
+  const forms = document.querySelectorAll("form[data-msa-enquiry], #enquiryForm, #consultation");
+  forms.forEach((form) => {
+    if (form.dataset.msaWired === "1") return;
+    form.dataset.msaWired = "1";
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const btn = form.querySelector('button[type="submit"], input[type="submit"]');
-      const statusEl = form.querySelector(".msa-enquiry-status") || (() => {
+      e.stopImmediatePropagation();
+      const statusEl = document.getElementById("formStatus") || form.querySelector(".msa-enquiry-status") || (() => {
         const p = document.createElement("p");
         p.className = "msa-enquiry-status";
         p.setAttribute("role", "status");
         form.appendChild(p);
         return p;
       })();
-
-      const fd = new FormData(form);
+      const getVal = (sel) => (form.querySelector(sel)?.value || "").trim();
       const payload = {
-        name: fd.get("name") || fd.get("fullName") || "",
-        email: fd.get("email") || "",
-        phone: fd.get("phone") || fd.get("mobile") || "",
-        country: fd.get("country") || fd.get("destination") || "",
-        message: fd.get("message") || fd.get("notes") || "",
+        name: getVal('[name="name"], #fullname, #name'),
+        email: getVal('[name="email"], #email'),
+        phone: getVal('[name="phone"], #phone'),
+        country: getVal('[name="country"], [name="destination"], #destination'),
+        message: getVal('[name="message"], #message'),
         sourcePage: form.dataset.msaEnquiry || window.location.pathname
       };
+      if (!payload.name || (!payload.phone && !payload.email)) return;
 
-      if (btn) btn.disabled = true;
       statusEl.textContent = "Submitting your enquiry...";
       try {
         const res = await submitPublicEnquiry(payload);
         statusEl.textContent = res.saved
           ? "Thank you! Your enquiry has been received. Our team will contact you shortly."
-          : "Demo mode: Supabase is not yet connected. Please call +91 7600 330 170 directly.";
+          : "Offline preview: Please call +91 7600 330 170 directly.";
         if (res.saved) form.reset();
       } catch (err) {
         console.error("[MSA Enquiry] Submit failed:", err);
         statusEl.textContent = err.message || "Could not submit your enquiry. Please try again.";
-      } finally {
-        if (btn) btn.disabled = false;
       }
-    });
+    }, true);
   });
 }
 
-const basePrefix = getBasePrefix();
-hydrateBanner(basePrefix);
-hydrateServices(basePrefix);
-hydrateTeam(basePrefix);
-hydrateDataHooks(basePrefix);
-wireEnquiryForms();
+(async function bootPublicSync() {
+  const basePrefix = getBasePrefix();
+  try {
+    const { data: site } = await loadSiteContent(basePrefix);
+    await hydrateBanner(basePrefix, site);
+    await hydrateAboutPage(basePrefix, site);
+  } catch (err) {
+    console.error("[MSA Public Sync] Site content load failed:", err);
+  }
+  hydrateDestinationsPage(basePrefix);
+  hydrateResourcesPage(basePrefix);
+  hydrateServicesPages(basePrefix);
+  hydrateFaqs(basePrefix);
+  wireEnquiryForms();
+})();

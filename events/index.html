@@ -133,14 +133,14 @@ body{padding-top:96px!important}
 <style id="msa-events-header-compat">
 .msa-events .msa-header{border-bottom:0!important;box-shadow:0 2px 20px rgba(12,49,48,.05)!important}
 </style>
-</head><body class="msa-events">
+<link rel="stylesheet" href="../css/msa-dynamic.css?v=3" /></head><body class="msa-events"><div id="msa-announcement-banner" hidden></div>
 <header class="msa-header"><div class="msa-header-inner"><a class="msa-brand" href="../index.html"><img alt="My Story Abroad MSA — Creating Success Stories" class="msa-brandlogo" src="../assets/msa-logo.png"/><small>Creating Success Stories</small></a><div class="msa-navright"><div class="msa-navcontact"><span>&#9742; &nbsp; +91 98765 43210</span><span>&#9993; &nbsp; connect@mystoryabroad.in</span><span>&#128205; Vadodara, Gujarat</span><span class="msa-header-social" aria-label="Social media"><a href="https://www.linkedin.com/in/my-story-abroad-88b215150" target="_blank" rel="noopener noreferrer" aria-label="MSA on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 9h4v12H3zm6 0h4v2c1-2 3-2 4-2 3 0 4 2 4 5v7h-4v-7c0-2-1-2-2-2s-2 1-2 2v7H9z"/></svg></a><a href="https://www.instagram.com/mystoryabroad_india/" target="_blank" rel="noopener noreferrer" aria-label="MSA on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></span><a class="msa-btn-appt" href="../contact/index.html">Book an Appointment &#8599;</a></div><nav aria-label="Main navigation" class="msa-links"><a href="../index.html">Home</a><div class="msa-dropdown"><a href="../about/index.html">About Us &#9662;</a><div class="msa-dropdown-menu" role="menu"><a href="../about/index.html#our-team" role="menuitem">Our Team</a><a href="../about/index.html#vision" role="menuitem">Vision</a><a href="../about/index.html#mission" role="menuitem">Mission</a></div></div><a href="../destinations/index.html">Destinations</a><a class="active" href="../events/index.html">Events</a><a href="../testimonials/index.html">Testimonials</a><a href="../student-services/index.html">Student Services</a><a href="../institutional-services/index.html">Institutional Services</a><a href="../resources/index.html">Resources</a><a href="../contact/index.html">Contact Us</a></nav></div><button aria-label="Toggle navigation" class="msa-mobilemenu" onclick="document.querySelector('.msa-mobilelinks').classList.toggle('open')">&#9776;</button></div><div class="msa-mobilelinks"><a href="../index.html">Home</a><a href="../about/index.html">About Us</a><a class="msa-sublink" href="../about/index.html#our-team">&#8627; Our Team</a><a class="msa-sublink" href="../about/index.html#vision">&#8627; Vision</a><a class="msa-sublink" href="../about/index.html#mission">&#8627; Mission</a><a href="../destinations/index.html">Destinations</a><a class="active" href="../events/index.html">Events</a><a href="../testimonials/index.html">Testimonials</a><a href="../student-services/index.html">Student Services</a><a href="../institutional-services/index.html">Institutional Services</a><a href="../resources/index.html">Resources</a><a href="../contact/index.html">Contact Us</a><div class="msa-mobile-social"><a href="https://www.linkedin.com/in/my-story-abroad-88b215150" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 9h4v12H3zm6 0h4v2c1-2 3-2 4-2 3 0 4 2 4 5v7h-4v-7c0-2-1-2-2-2s-2 1-2 2v7H9z"/></svg> LinkedIn</a><a href="https://www.instagram.com/mystoryabroad_india/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a></div></div></header>
 <main id="main-content">
     <!-- ====================================================================
          HERO SECTION (Airplane Intro -> Country Video Sequence + Text Entrance)
          ==================================================================== -->
     <section class="msa-hero" id="hero" aria-labelledby="msa-hero-heading">
-      <!-- Background Media Layer -->
+      <!-- Background Media Layer (Clean Static Photo) -->
       <div class="msa-hero__media" aria-hidden="true">
         <img
           class="msa-hero__poster"
@@ -149,40 +149,8 @@ body{padding-top:96px!important}
           width="1920"
           height="1080"
           fetchpriority="high"
+          style="opacity:1;"
         />
-
-        <!-- Ken-Burns Fallback Slideshow (populated by video-bg.js) -->
-        <div class="msa-hero__slideshow" id="msa-hero-slideshow"></div>
-
-        <!-- Dual A/B Stacked Crossfading Country Video Elements -->
-        <video
-          class="msa-hero__video"
-          id="msa-hero-video-a"
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          poster="assets/img/hero-poster.jpg"
-        ></video>
-        <video
-          class="msa-hero__video"
-          id="msa-hero-video-b"
-          muted
-          loop
-          playsinline
-          preload="metadata"
-        ></video>
-
-        <!-- Dedicated Real Airplane Intro Video Layer (plays once on load / Replay) -->
-        <video
-          class="msa-hero__intro-video"
-          id="msa-hero-intro-video"
-          muted
-          playsinline
-          preload="auto"
-          poster="assets/video/airplane-intro-poster.jpg"
-          aria-hidden="true"
-        ></video>
       </div>
 
       <div class="msa-hero__overlay" aria-hidden="true"></div>
@@ -223,16 +191,6 @@ body{padding-top:96px!important}
         </div>
       </div>
 
-      <!-- Bottom HUD: Destination Caption + Controls -->
-      <div class="msa-hero__hud">
-        <div class="msa-container msa-hero__hud-inner">
-          <div class="msa-hero-dest" aria-live="off">
-            <span class="msa-hero-dest__pin" aria-hidden="true"></span>
-            <span class="msa-hero-dest__label" id="msa-hero-dest-label">London, UK</span>
-            <div class="msa-hero-dest__dots" id="msa-hero-dest-dots" aria-label="Featured study destinations"></div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- ====================================================================
@@ -499,17 +457,53 @@ body{padding-top:96px!important}
       </div>
     </div>
   </dialog>
-<script>
-    (function () {
-      var script = document.createElement('script');
+<script type="module">
+    import { loadCollection, normalizeEventForEventsPage } from '../js/supabase-service.js?v=3';
+
+    (async function () {
       if (window.location.protocol === 'file:') {
-        script.src = 'js/app.bundle.js';
-      } else {
-        script.type = 'module';
-        script.src = 'js/main.js';
+        var s = document.createElement('script');
+        s.src = 'js/app.bundle.js';
+        document.body.appendChild(s);
+        return;
       }
+      try {
+        var res = await loadCollection('events', 'events.json', {
+          basePrefix: '../',
+          onlyField: 'status',
+          onlyValue: 'published'
+        });
+        if (res.source === 'supabase') {
+          var fallbackPhotos = {};
+          try {
+            var localRes = await fetch('./data/events.json', { cache: 'no-cache' });
+            if (localRes.ok) {
+              var localArr = await localRes.json();
+              if (Array.isArray(localArr)) {
+                localArr.forEach(function (item) {
+                  if (item && item.id) fallbackPhotos[item.id] = item;
+                });
+              }
+            }
+          } catch (e) { console.warn('[MSA Events] Local fallback photo lookup skipped:', e); }
+          window.__MSA_EVENTS_DATA__ = res.data.map(function (row) {
+            var norm = normalizeEventForEventsPage(row);
+            var extra = fallbackPhotos[row.id];
+            if (extra) {
+              if (!norm.photos.length && Array.isArray(extra.photos)) norm.photos = extra.photos;
+              if (!norm.videos.length && Array.isArray(extra.videos)) norm.videos = extra.videos;
+            }
+            return norm;
+          });
+        }
+      } catch (err) {
+        console.error('[MSA Events] Failed to load live Supabase events:', err);
+      }
+      var script = document.createElement('script');
+      script.type = 'module';
+      script.src = 'js/main.js';
       document.body.appendChild(script);
     })();
   </script>
 <script>if(document.getElementById('year'))document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body></html>
+<script type="module" data-base-prefix="../" src="../js/public-sync.js?v=3"></script></body></html>

@@ -336,7 +336,56 @@ body{padding-top:96px!important}
   .brandlogo,.msa-brandlogo{width:48px!important;height:48px!important}
   .brand small,.msa-brand small{font-size:9.5px!important}
 }
-</style></head><body>
+</style><link rel="stylesheet" href="css/msa-dynamic.css" /><style id="msa-home-polish-css">
+/* 6-card unlimited circular Destinations carousel: 3 visible, center-focused, smooth fade/slide */
+.destinations-showcase{padding:42px 0 60px;background:#fff;text-align:center;border-top:12px solid #ffbd22}
+.dest-carousel-wrap{position:relative;max-width:1180px;margin:0 auto;padding:0 52px}
+.destination-tiles{position:relative!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px;padding:20px 6px 26px;align-items:center;overflow:visible!important}
+.destination-tile{position:relative;background:#fff;border:1.5px solid #e4e4e4;border-radius:16px;overflow:hidden;text-align:left;opacity:.42;transform:scale(.91);transition:transform 1.35s cubic-bezier(.22,1,.36,1),opacity 1.35s ease,box-shadow 1.35s ease,border-color 1.35s ease;will-change:transform,opacity}
+.destination-tile.is-hidden{display:none!important}
+.destination-tile.is-slot-left{order:1}
+.destination-tile.is-slot-center,.destination-tile.is-center{order:2;opacity:1;transform:scale(1.04);border-color:#ffc32b;box-shadow:0 20px 42px rgba(9,40,91,.18);z-index:2}
+.destination-tile.is-slot-right{order:3}
+.destination-tile.is-entering{animation:destFadeSlide 1.35s cubic-bezier(.22,1,.36,1) both}
+@keyframes destFadeSlide{
+  0%{opacity:.15;transform:scale(.89) translateY(4px)}
+  100%{opacity:var(--slot-op,.42);transform:scale(var(--slot-sc,.91)) translateY(0)}
+}
+.destination-tile.is-slot-center{--slot-op:1;--slot-sc:1.04}
+.destination-tile:hover{opacity:1}
+.tilephoto{height:auto!important;aspect-ratio:16/10;background-position:center;background-size:cover}
+.tilelabel{padding:14px 16px;font-size:15px}
+.dest-nav-btn{position:absolute;top:46%;transform:translateY(-50%);z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid #e0dcd3;background:#fff;color:#09285b;font-size:20px;font-weight:800;display:grid;place-items:center;box-shadow:0 6px 16px rgba(9,40,91,.12);transition:background .2s ease,color .2s ease,transform .2s ease}
+.dest-nav-btn:hover{background:#c90012;color:#fff;border-color:#c90012;transform:translateY(-50%) scale(1.06)}
+.dest-nav-btn.prev{left:0}
+.dest-nav-btn.next{right:0}
+.dest-carousel-foot{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:6px}
+.dest-dots{display:flex;gap:8px;align-items:center;justify-content:center}
+.dest-dot{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#d6d2c9;transition:width .25s ease,background .25s ease}
+.dest-dot.is-active{width:24px;background:#c90012}
+.dest-view-all{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;background:#09285b;color:#fff;font-weight:800;font-size:13.5px;border:1px solid #09285b;transition:background .2s ease,transform .2s ease}
+.dest-view-all:hover{background:#c90012;border-color:#c90012;transform:translateY(-2px)}
+
+/* Enlarged, highlighted Our Services bar */
+.service-teaser{display:grid!important;grid-template-columns:2.2fr repeat(6,1fr);gap:14px;margin-top:38px;padding:26px 24px;background:linear-gradient(180deg,#fffaf2 0%,#fff4df 100%);border:1px solid #f0dbb0;border-radius:18px;box-shadow:0 10px 28px rgba(9,40,91,.07);align-items:stretch;text-align:center}
+.service-heading{display:flex;flex-direction:column;justify-content:center;padding-right:8px}
+.service-heading span{font-size:12px;letter-spacing:.22em}
+.service-heading h3{font-size:clamp(22px,2vw,26px);line-height:1.25;margin:6px 0 0}
+.service-teaser>a{background:#fff;border:1px solid #eadcc2;border-radius:14px;padding:18px 10px;min-height:122px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12.5px;font-weight:800;line-height:1.35;box-shadow:0 4px 12px rgba(9,40,91,.05);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.service-teaser>a:hover{transform:translateY(-4px);border-color:#c90012;box-shadow:0 12px 24px rgba(9,40,91,.11)}
+.service-teaser>a:first-line{font-size:28px;color:#c90012}
+
+@media(max-width:1050px){
+  .service-teaser{grid-template-columns:repeat(3,1fr)!important;padding:20px 16px}
+  .service-heading{grid-column:1 / -1;text-align:center;padding-right:0;margin-bottom:6px}
+}
+@media(max-width:760px){
+  .dest-carousel-wrap{padding:0 36px}
+  .destination-tiles{grid-template-columns:1fr!important;gap:0}
+  .destination-tile.is-slot-left,.destination-tile.is-slot-right{display:none!important}
+  .service-teaser{grid-template-columns:repeat(2,1fr)!important}
+}
+</style></head><body><div id="msa-announcement-banner" hidden></div>
 <header class="nav"><div class="container navinner"><a class="brand" href="index.html"><img alt="My Story Abroad MSA — Creating Success Stories" class="brandlogo" src="assets/msa-logo.png"/><small>Creating Success Stories</small></a><div class="navright"><div class="navcontact"><span>☎   +91 98765 43210</span><span>✉   connect@mystoryabroad.in</span><span>📍 Vadodara, Gujarat</span><span class="msa-header-social" aria-label="Social media"><a href="https://www.linkedin.com/in/my-story-abroad-88b215150" target="_blank" rel="noopener noreferrer" aria-label="MSA on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 9h4v12H3zm6 0h4v2c1-2 3-2 4-2 3 0 4 2 4 5v7h-4v-7c0-2-1-2-2-2s-2 1-2 2v7H9z"/></svg></a><a href="https://www.instagram.com/mystoryabroad_india/" target="_blank" rel="noopener noreferrer" aria-label="MSA on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></span><a class="btn small" href="#contact">Book an Appointment ↗</a></div><nav class="links"><a class="active" href="index.html">Home</a><div class="msa-dropdown"><a href="about/index.html">About Us &#9662;</a><div class="msa-dropdown-menu" role="menu"><a href="about/index.html#our-team" role="menuitem">Our Team</a><a href="about/index.html#vision" role="menuitem">Vision</a><a href="about/index.html#mission" role="menuitem">Mission</a></div></div><a href="destinations/index.html">Destinations</a><a href="events/index.html">Events</a><a href="testimonials/index.html">Testimonials</a><a href="student-services/index.html">Student Services</a><a href="institutional-services/index.html">Institutional Services</a><a href="resources/index.html">Resources</a><a href="contact/index.html">Contact Us</a></nav></div><button aria-label="Toggle navigation" class="mobilemenu" onclick="document.querySelector('.mobilelinks').classList.toggle('open')">☰</button></div><div class="mobilelinks"><a class="active" href="index.html">Home</a><a href="about/index.html">About Us</a><a class="msa-sublink" href="about/index.html#our-team">&#8627; Our Team</a><a class="msa-sublink" href="about/index.html#vision">&#8627; Vision</a><a class="msa-sublink" href="about/index.html#mission">&#8627; Mission</a><a href="destinations/index.html">Destinations</a><a href="events/index.html">Events</a><a href="testimonials/index.html">Testimonials</a><a href="student-services/index.html">Student Services</a><a href="institutional-services/index.html">Institutional Services</a><a href="resources/index.html">Resources</a><a href="contact/index.html">Contact Us</a><div class="msa-mobile-social"><a href="https://www.linkedin.com/in/my-story-abroad-88b215150" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 9h4v12H3zm6 0h4v2c1-2 3-2 4-2 3 0 4 2 4 5v7h-4v-7c0-2-1-2-2-2s-2 1-2 2v7H9z"/></svg> LinkedIn</a><a href="https://www.instagram.com/mystoryabroad_india/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a></div></div></header>
 <main><section class="hero-stage-wrap" id="home"><div class="stage" id="heroStage">
 <div class="bg-slider" id="bgSlider" aria-hidden="true"></div><div class="bg-scrim" aria-hidden="true"></div>
@@ -414,7 +463,7 @@ body{padding-top:96px!important}
  </div>
 </div>
 <div class="marquee"><div class="track"><span class="flag" title="UK"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></svg></span><span class="flag" title="Australia"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><g transform="scale(0.5)"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></g><circle cx="15" cy="30" r="3.2" fill="#fff"/><circle cx="45" cy="9" r="1.8" fill="#fff"/><circle cx="51" cy="17" r="1.8" fill="#fff"/><circle cx="45" cy="22" r="1.8" fill="#fff"/><circle cx="40" cy="17" r="1.8" fill="#fff"/><circle cx="47" cy="31" r="1.8" fill="#fff"/></svg></span><span class="flag" title="USA"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><g fill="#B22234"><rect y="0" width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.3" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.61" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.54" fill="#3C3B6E"/><g fill="#fff"><circle cx="5" cy="4.5" r="1.1"/><circle cx="11" cy="4.5" r="1.1"/><circle cx="17" cy="4.5" r="1.1"/><circle cx="22" cy="4.5" r="1.1"/><circle cx="8" cy="8.5" r="1.1"/><circle cx="14" cy="8.5" r="1.1"/><circle cx="20" cy="8.5" r="1.1"/><circle cx="5" cy="12.5" r="1.1"/><circle cx="11" cy="12.5" r="1.1"/><circle cx="17" cy="12.5" r="1.1"/><circle cx="22" cy="12.5" r="1.1"/><circle cx="8" cy="16.5" r="1.1"/><circle cx="14" cy="16.5" r="1.1"/><circle cx="20" cy="16.5" r="1.1"/></g></svg></span><span class="flag" title="New Zealand"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><g transform="scale(0.5)"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></g><g fill="#CC142B" stroke="#fff" stroke-width="0.9"><circle cx="45" cy="9" r="2.2"/><circle cx="52" cy="17" r="2.1"/><circle cx="40" cy="18" r="2.1"/><circle cx="45" cy="30" r="2.5"/></g></svg></span><span class="flag" title="Germany"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="13.34" fill="#000"/><rect y="13.33" width="60" height="13.34" fill="#DD0000"/><rect y="26.66" width="60" height="13.34" fill="#FFCE00"/></svg></span><span class="flag" title="Canada"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><rect width="15" height="40" fill="#FF0000"/><rect x="45" width="15" height="40" fill="#FF0000"/><path d="M30 7l2.2 5.4 4.3-1.4-1.3 5.1 4.8-1-1.1 3.3 2.6 1.8-4.7 2.4.7 2.7-6.5-.8v5.5h-2v-5.5l-6.5.8.7-2.7-4.7-2.4 2.6-1.8-1.1-3.3 4.8 1-1.3-5.1 4.3 1.4z" fill="#FF0000"/></svg></span><span class="flag" title="France"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg></span><span class="flag" title="Italy"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#CE2B37"/></svg></span><span class="flag" title="UAE"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect x="15" width="45" height="13.34" fill="#00732F"/><rect x="15" y="13.33" width="45" height="13.34" fill="#fff"/><rect x="15" y="26.66" width="45" height="13.34" fill="#000"/><rect width="15" height="40" fill="#FF0000"/></svg></span><span class="flag" title="Finland"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><rect x="16" width="10" height="40" fill="#002F6C"/><rect y="15" width="60" height="10" fill="#002F6C"/></svg></span><span class="flag" title="Spain"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="10" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/><rect y="30" width="60" height="10" fill="#AA151B"/><rect x="14" y="15" width="7" height="10" rx="2" fill="#AA151B" stroke="#8A6A00" stroke-width="0.8"/></svg></span><span class="flag" title="Ireland"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="40" fill="#169B62"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#FF883E"/></svg></span><span class="flag" title="UK"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></svg></span><span class="flag" title="Australia"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><g transform="scale(0.5)"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></g><circle cx="15" cy="30" r="3.2" fill="#fff"/><circle cx="45" cy="9" r="1.8" fill="#fff"/><circle cx="51" cy="17" r="1.8" fill="#fff"/><circle cx="45" cy="22" r="1.8" fill="#fff"/><circle cx="40" cy="17" r="1.8" fill="#fff"/><circle cx="47" cy="31" r="1.8" fill="#fff"/></svg></span><span class="flag" title="USA"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><g fill="#B22234"><rect y="0" width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.3" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.61" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.54" fill="#3C3B6E"/><g fill="#fff"><circle cx="5" cy="4.5" r="1.1"/><circle cx="11" cy="4.5" r="1.1"/><circle cx="17" cy="4.5" r="1.1"/><circle cx="22" cy="4.5" r="1.1"/><circle cx="8" cy="8.5" r="1.1"/><circle cx="14" cy="8.5" r="1.1"/><circle cx="20" cy="8.5" r="1.1"/><circle cx="5" cy="12.5" r="1.1"/><circle cx="11" cy="12.5" r="1.1"/><circle cx="17" cy="12.5" r="1.1"/><circle cx="22" cy="12.5" r="1.1"/><circle cx="8" cy="16.5" r="1.1"/><circle cx="14" cy="16.5" r="1.1"/><circle cx="20" cy="16.5" r="1.1"/></g></svg></span><span class="flag" title="New Zealand"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><g transform="scale(0.5)"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></g><g fill="#CC142B" stroke="#fff" stroke-width="0.9"><circle cx="45" cy="9" r="2.2"/><circle cx="52" cy="17" r="2.1"/><circle cx="40" cy="18" r="2.1"/><circle cx="45" cy="30" r="2.5"/></g></svg></span><span class="flag" title="Germany"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="13.34" fill="#000"/><rect y="13.33" width="60" height="13.34" fill="#DD0000"/><rect y="26.66" width="60" height="13.34" fill="#FFCE00"/></svg></span><span class="flag" title="Canada"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><rect width="15" height="40" fill="#FF0000"/><rect x="45" width="15" height="40" fill="#FF0000"/><path d="M30 7l2.2 5.4 4.3-1.4-1.3 5.1 4.8-1-1.1 3.3 2.6 1.8-4.7 2.4.7 2.7-6.5-.8v5.5h-2v-5.5l-6.5.8.7-2.7-4.7-2.4 2.6-1.8-1.1-3.3 4.8 1-1.3-5.1 4.3 1.4z" fill="#FF0000"/></svg></span><span class="flag" title="France"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg></span><span class="flag" title="Italy"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#CE2B37"/></svg></span><span class="flag" title="UAE"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect x="15" width="45" height="13.34" fill="#00732F"/><rect x="15" y="13.33" width="45" height="13.34" fill="#fff"/><rect x="15" y="26.66" width="45" height="13.34" fill="#000"/><rect width="15" height="40" fill="#FF0000"/></svg></span><span class="flag" title="Finland"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><rect x="16" width="10" height="40" fill="#002F6C"/><rect y="15" width="60" height="10" fill="#002F6C"/></svg></span><span class="flag" title="Spain"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="10" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/><rect y="30" width="60" height="10" fill="#AA151B"/><rect x="14" y="15" width="7" height="10" rx="2" fill="#AA151B" stroke="#8A6A00" stroke-width="0.8"/></svg></span><span class="flag" title="Ireland"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="40" fill="#169B62"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#FF883E"/></svg></span><span class="flag" title="UK"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></svg></span><span class="flag" title="Australia"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><g transform="scale(0.5)"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></g><circle cx="15" cy="30" r="3.2" fill="#fff"/><circle cx="45" cy="9" r="1.8" fill="#fff"/><circle cx="51" cy="17" r="1.8" fill="#fff"/><circle cx="45" cy="22" r="1.8" fill="#fff"/><circle cx="40" cy="17" r="1.8" fill="#fff"/><circle cx="47" cy="31" r="1.8" fill="#fff"/></svg></span><span class="flag" title="USA"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><g fill="#B22234"><rect y="0" width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.3" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.61" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.54" fill="#3C3B6E"/><g fill="#fff"><circle cx="5" cy="4.5" r="1.1"/><circle cx="11" cy="4.5" r="1.1"/><circle cx="17" cy="4.5" r="1.1"/><circle cx="22" cy="4.5" r="1.1"/><circle cx="8" cy="8.5" r="1.1"/><circle cx="14" cy="8.5" r="1.1"/><circle cx="20" cy="8.5" r="1.1"/><circle cx="5" cy="12.5" r="1.1"/><circle cx="11" cy="12.5" r="1.1"/><circle cx="17" cy="12.5" r="1.1"/><circle cx="22" cy="12.5" r="1.1"/><circle cx="8" cy="16.5" r="1.1"/><circle cx="14" cy="16.5" r="1.1"/><circle cx="20" cy="16.5" r="1.1"/></g></svg></span><span class="flag" title="New Zealand"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><g transform="scale(0.5)"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></g><g fill="#CC142B" stroke="#fff" stroke-width="0.9"><circle cx="45" cy="9" r="2.2"/><circle cx="52" cy="17" r="2.1"/><circle cx="40" cy="18" r="2.1"/><circle cx="45" cy="30" r="2.5"/></g></svg></span><span class="flag" title="Germany"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="13.34" fill="#000"/><rect y="13.33" width="60" height="13.34" fill="#DD0000"/><rect y="26.66" width="60" height="13.34" fill="#FFCE00"/></svg></span><span class="flag" title="Canada"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><rect width="15" height="40" fill="#FF0000"/><rect x="45" width="15" height="40" fill="#FF0000"/><path d="M30 7l2.2 5.4 4.3-1.4-1.3 5.1 4.8-1-1.1 3.3 2.6 1.8-4.7 2.4.7 2.7-6.5-.8v5.5h-2v-5.5l-6.5.8.7-2.7-4.7-2.4 2.6-1.8-1.1-3.3 4.8 1-1.3-5.1 4.3 1.4z" fill="#FF0000"/></svg></span><span class="flag" title="France"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg></span><span class="flag" title="Italy"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#CE2B37"/></svg></span><span class="flag" title="UAE"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect x="15" width="45" height="13.34" fill="#00732F"/><rect x="15" y="13.33" width="45" height="13.34" fill="#fff"/><rect x="15" y="26.66" width="45" height="13.34" fill="#000"/><rect width="15" height="40" fill="#FF0000"/></svg></span><span class="flag" title="Finland"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><rect x="16" width="10" height="40" fill="#002F6C"/><rect y="15" width="60" height="10" fill="#002F6C"/></svg></span><span class="flag" title="Spain"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="10" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/><rect y="30" width="60" height="10" fill="#AA151B"/><rect x="14" y="15" width="7" height="10" rx="2" fill="#AA151B" stroke="#8A6A00" stroke-width="0.8"/></svg></span><span class="flag" title="Ireland"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="40" fill="#169B62"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#FF883E"/></svg></span><span class="flag" title="UK"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></svg></span><span class="flag" title="Australia"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><g transform="scale(0.5)"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></g><circle cx="15" cy="30" r="3.2" fill="#fff"/><circle cx="45" cy="9" r="1.8" fill="#fff"/><circle cx="51" cy="17" r="1.8" fill="#fff"/><circle cx="45" cy="22" r="1.8" fill="#fff"/><circle cx="40" cy="17" r="1.8" fill="#fff"/><circle cx="47" cy="31" r="1.8" fill="#fff"/></svg></span><span class="flag" title="USA"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><g fill="#B22234"><rect y="0" width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.3" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.61" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.54" fill="#3C3B6E"/><g fill="#fff"><circle cx="5" cy="4.5" r="1.1"/><circle cx="11" cy="4.5" r="1.1"/><circle cx="17" cy="4.5" r="1.1"/><circle cx="22" cy="4.5" r="1.1"/><circle cx="8" cy="8.5" r="1.1"/><circle cx="14" cy="8.5" r="1.1"/><circle cx="20" cy="8.5" r="1.1"/><circle cx="5" cy="12.5" r="1.1"/><circle cx="11" cy="12.5" r="1.1"/><circle cx="17" cy="12.5" r="1.1"/><circle cx="22" cy="12.5" r="1.1"/><circle cx="8" cy="16.5" r="1.1"/><circle cx="14" cy="16.5" r="1.1"/><circle cx="20" cy="16.5" r="1.1"/></g></svg></span><span class="flag" title="New Zealand"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><g transform="scale(0.5)"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/></g><g fill="#CC142B" stroke="#fff" stroke-width="0.9"><circle cx="45" cy="9" r="2.2"/><circle cx="52" cy="17" r="2.1"/><circle cx="40" cy="18" r="2.1"/><circle cx="45" cy="30" r="2.5"/></g></svg></span><span class="flag" title="Germany"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="13.34" fill="#000"/><rect y="13.33" width="60" height="13.34" fill="#DD0000"/><rect y="26.66" width="60" height="13.34" fill="#FFCE00"/></svg></span><span class="flag" title="Canada"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><rect width="15" height="40" fill="#FF0000"/><rect x="45" width="15" height="40" fill="#FF0000"/><path d="M30 7l2.2 5.4 4.3-1.4-1.3 5.1 4.8-1-1.1 3.3 2.6 1.8-4.7 2.4.7 2.7-6.5-.8v5.5h-2v-5.5l-6.5.8.7-2.7-4.7-2.4 2.6-1.8-1.1-3.3 4.8 1-1.3-5.1 4.3 1.4z" fill="#FF0000"/></svg></span><span class="flag" title="France"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg></span><span class="flag" title="Italy"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#CE2B37"/></svg></span><span class="flag" title="UAE"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect x="15" width="45" height="13.34" fill="#00732F"/><rect x="15" y="13.33" width="45" height="13.34" fill="#fff"/><rect x="15" y="26.66" width="45" height="13.34" fill="#000"/><rect width="15" height="40" fill="#FF0000"/></svg></span><span class="flag" title="Finland"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><rect x="16" width="10" height="40" fill="#002F6C"/><rect y="15" width="60" height="10" fill="#002F6C"/></svg></span><span class="flag" title="Spain"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="10" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/><rect y="30" width="60" height="10" fill="#AA151B"/><rect x="14" y="15" width="7" height="10" rx="2" fill="#AA151B" stroke="#8A6A00" stroke-width="0.8"/></svg></span><span class="flag" title="Ireland"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="40" fill="#169B62"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#FF883E"/></svg></span></div></div>
-</div></section><section class="evhl" id="eventsHighlights"><div class="container"><div class="evhl-head"><div class="sectionintro"><div class="eyebrow">Upcoming Event Highlights</div><h2>Explore <span>Upcoming Events</span></h2><p>Register online for free webinars or reserve seats for in-person workshops at our Vadodara guidance centre.</p></div><a class="btn" href="events/index.html">View All Events ↗</a></div><div class="evhl-bar"><div aria-label="Filter upcoming events" class="evhl-filters" role="group"><button aria-pressed="true" class="active" data-evfilter="all" type="button">All Upcoming</button><button aria-pressed="false" data-evfilter="webinar" type="button">Online Webinars</button><button aria-pressed="false" data-evfilter="fair" type="button">In-Person Fairs</button></div><input aria-label="Search upcoming events" class="evhl-search" id="evSearch" placeholder="Search by topic, speaker…" type="search"/></div><div aria-live="polite" class="evhl-grid" id="evGrid"></div></div></section><section class="destinations-showcase"><div class="container"><div class="showcase-kicker">★   STUDY AT TOP GLOBAL DESTINATIONS   ★</div><h2>Explore Your Options Abroad</h2><p>Choose from world-class education hubs and build a future without borders.</p><div class="destination-tiles"><a class="destination-tile" href="destinations/index.html"><div class="tilephoto usa"></div><div class="tilelabel">🇺🇸   USA <b>➜</b></div></a><a class="destination-tile" href="destinations/index.html"><div class="tilephoto uk"></div><div class="tilelabel">🇬🇧   UK <b>➜</b></div></a><a class="destination-tile" href="destinations/index.html"><div class="tilephoto canada"></div><div class="tilelabel">🇨🇦   Canada <b>➜</b></div></a><a class="destination-tile" href="destinations/index.html"><div class="tilephoto europe"></div><div class="tilelabel">🇪🇺   Europe <b>➜</b></div></a><a class="destination-tile" href="destinations/index.html"><div class="tilephoto dubai"></div><div class="tilelabel">🇦🇪   Dubai (UAE) <b>➜</b></div></a><a class="destination-tile" href="destinations/index.html"><div class="tilephoto australia"></div><div class="tilelabel">🇦🇺   Australia <b>➜</b></div></a></div><div class="service-teaser"><div class="service-heading"><span>OUR SERVICES</span><h3>End-to-End Support for<br/>Your Global Education Journey</h3></div><a href="student-services/index.html">🎓<br/>University<br/>Admissions</a><a href="student-services/index.html">▤<br/>Test Prep<br/>(IELTS | PTE | TOEFL)</a><a href="student-services/index.html">✈<br/>Visa &amp;<br/>Travel Support</a><a href="student-services/index.html">♧<br/>Career &amp;<br/>Internships</a><a href="#institutional">▥<br/>Institutional<br/>Partnerships</a><a href="#contact">♡<br/>Personalised<br/>Counselling</a></div></div></section>
+</div></section><section class="evhl" id="eventsHighlights"><div class="container"><div class="evhl-head"><div class="sectionintro"><div class="eyebrow">Upcoming Event Highlights</div><h2>Explore <span>Upcoming Events</span></h2><p>Register online for free webinars or reserve seats for in-person workshops at our Vadodara guidance centre.</p></div><a class="btn" href="events/index.html">View All Events ↗</a></div><div class="evhl-bar"><div aria-label="Filter upcoming events" class="evhl-filters" role="group"><button aria-pressed="true" class="active" data-evfilter="all" type="button">All Upcoming</button><button aria-pressed="false" data-evfilter="webinar" type="button">Online Webinars</button><button aria-pressed="false" data-evfilter="fair" type="button">In-Person Fairs</button></div><input aria-label="Search upcoming events" class="evhl-search" id="evSearch" placeholder="Search by topic, speaker…" type="search"/></div><div aria-live="polite" class="evhl-grid" id="evGrid"></div></div></section><section class="destinations-showcase"><div class="container"><div class="showcase-kicker">★ &nbsp; STUDY AT TOP GLOBAL DESTINATIONS &nbsp; ★</div><h2>Explore Your Options Abroad</h2><p>Choose from world-class education hubs and build a future without borders.</p><div class="dest-carousel-wrap"><button type="button" class="dest-nav-btn prev" id="destPrevBtn" aria-label="Previous destination">&#8249;</button><div class="destination-tiles" id="destCarouselTrack"><a class="destination-tile" href="destinations/index.html#USA"><div class="tilephoto usa"></div><div class="tilelabel">🇺🇸 &nbsp; USA <b>➜</b></div></a><a class="destination-tile is-center" href="destinations/index.html#UK"><div class="tilephoto uk"></div><div class="tilelabel">🇬🇧 &nbsp; UK <b>➜</b></div></a><a class="destination-tile" href="destinations/index.html#Canada"><div class="tilephoto canada"></div><div class="tilelabel">🇨🇦 &nbsp; Canada <b>➜</b></div></a><a class="destination-tile" href="destinations/index.html#Germany"><div class="tilephoto europe"></div><div class="tilelabel">🇪🇺 &nbsp; Europe <b>➜</b></div></a><a class="destination-tile" href="destinations/index.html#Dubai"><div class="tilephoto dubai"></div><div class="tilelabel">🇦🇪 &nbsp; Dubai (UAE) <b>➜</b></div></a><a class="destination-tile" href="destinations/index.html#Australia"><div class="tilephoto australia"></div><div class="tilelabel">🇦🇺 &nbsp; Australia <b>➜</b></div></a></div><button type="button" class="dest-nav-btn next" id="destNextBtn" aria-label="Next destination">&#8250;</button></div><div class="dest-carousel-foot"><div class="dest-dots" id="destDots" aria-label="Destination slides"></div><a class="dest-view-all" href="destinations/index.html">View All Destinations &rarr;</a></div><div class="service-teaser"><div class="service-heading"><span>OUR SERVICES</span><h3>End-to-End Support for<br/>Your Global Education Journey</h3></div><a href="student-services/index.html">🎓<br/>University<br/>Admissions</a><a href="student-services/index.html">▤<br/>Test Prep<br/>(IELTS | PTE | TOEFL)</a><a href="student-services/index.html">✈<br/>Visa &amp;<br/>Travel Support</a><a href="student-services/index.html">♧<br/>Career &amp;<br/>Internships</a><a href="#institutional">▥<br/>Institutional<br/>Partnerships</a><a href="#contact">♡<br/>Personalised<br/>Counselling</a></div></div></section>
 <div class="statstrip"><div class="container"><div><strong>For every ambition</strong><span>Undergraduate · Postgraduate · Research</span></div><div><strong>Explore global destinations</strong><span>Compare countries, courses and pathways</span></div><div><strong>For institutions, too</strong><span>Representation · Campus · Online</span></div></div></div>
 <section class="section" id="destinations"><div class="container"><div class="sectionintro"><div class="eyebrow">Explore the world</div><h2>The world is your classroom.</h2><p>Discover destinations, compare opportunities and find a study pathway that matches your ambitions.</p></div><div class="grid three" id="destinationCards"></div><div class="pills" id="moreCountries"></div></div></section>
 <section class="section soft" id="courses"><div class="container"><div class="sectionintro"><div class="eyebrow">Discover your direction</div><h2>Your interests. Your ambitions.<br/>Your next big move.</h2><p>Choosing the right course is about more than selecting a degree. Explore programmes that connect your interests with your academic background and long-term career plans.</p></div><div class="grid three" id="courseCards"></div><div class="actions"><a class="btn" href="#contact">Find Courses That Fit My Profile ↗</a></div></div></section>
@@ -767,4 +816,251 @@ function closeModal(){document.getElementById('modal').classList.remove('open');
   if (!document.hidden && innerWidth <= 900) nextClothSlide();
  }, 8000);
 })();
-</script></body></html>
+</script>
+<script type="module">
+import { loadCollection, loadSiteContent, normalizeEventForHome, submitPublicEnquiry } from "./js/supabase-service.js?v=3";
+
+function setupInfiniteDestCarousel() {
+  const track = document.getElementById("destCarouselTrack");
+  const dotsWrap = document.getElementById("destDots");
+  const prevBtn = document.getElementById("destPrevBtn");
+  const nextBtn = document.getElementById("destNextBtn");
+  if (!track) return;
+
+  const cards = Array.from(track.querySelectorAll(".destination-tile"));
+  const n = cards.length;
+  if (!n) return;
+
+  let activeIdx = Math.min(1, n - 1);
+  let touchStartX = 0;
+
+  function buildDots() {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = cards.map((_, i) =>
+      `<button type="button" class="dest-dot ${i === activeIdx ? "is-active" : ""}" data-idx="${i}" aria-label="Show destination ${i + 1}"></button>`
+    ).join("");
+    dotsWrap.querySelectorAll(".dest-dot").forEach((b) => {
+      b.onclick = () => { resetAutoTimer(); goTo(Number(b.dataset.idx)); };
+    });
+  }
+
+  function renderSlots(animate = true) {
+    const leftIdx = (activeIdx - 1 + n) % n;
+    const rightIdx = (activeIdx + 1) % n;
+
+    cards.forEach((c, i) => {
+      c.classList.remove("is-slot-left", "is-slot-center", "is-center", "is-slot-right", "is-hidden", "is-entering");
+      if (i === activeIdx) {
+        c.classList.add("is-slot-center", "is-center");
+        if (animate) { void c.offsetWidth; c.classList.add("is-entering"); }
+      } else if (i === leftIdx && n >= 2) {
+        c.classList.add("is-slot-left");
+        if (animate) { void c.offsetWidth; c.classList.add("is-entering"); }
+      } else if (i === rightIdx && n >= 3) {
+        c.classList.add("is-slot-right");
+        if (animate) { void c.offsetWidth; c.classList.add("is-entering"); }
+      } else {
+        c.classList.add("is-hidden");
+      }
+    });
+
+    if (dotsWrap) {
+      dotsWrap.querySelectorAll(".dest-dot").forEach((d, i) => d.classList.toggle("is-active", i === activeIdx));
+    }
+  }
+
+  function goTo(idx) {
+    activeIdx = ((idx % n) + n) % n;
+    renderSlots(true);
+  }
+
+  function resetAutoTimer() {
+    clearInterval(window.__msaDestAutoTimer);
+    window.__msaDestAutoTimer = setInterval(() => {
+      if (document.hidden || track.dataset.paused === "1") return;
+      goTo(activeIdx + 1);
+    }, 5500);
+  }
+
+  if (!track.dataset.bound) {
+    track.dataset.bound = "1";
+    track.addEventListener("mouseenter", () => { track.dataset.paused = "1"; });
+    track.addEventListener("mouseleave", () => { track.dataset.paused = "0"; });
+    track.addEventListener("touchstart", (e) => {
+      track.dataset.paused = "1";
+      touchStartX = e.changedTouches[0]?.clientX || 0;
+    }, { passive: true });
+    track.addEventListener("touchend", (e) => {
+      const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX;
+      if (Math.abs(dx) > 40) { resetAutoTimer(); goTo(activeIdx + (dx < 0 ? 1 : -1)); }
+      setTimeout(() => { track.dataset.paused = "0"; }, 2500);
+    }, { passive: true });
+  }
+
+  if (prevBtn) prevBtn.onclick = () => { resetAutoTimer(); goTo(activeIdx - 1); };
+  if (nextBtn) nextBtn.onclick = () => { resetAutoTimer(); goTo(activeIdx + 1); };
+
+  buildDots();
+  renderSlots(false);
+  resetAutoTimer();
+}
+
+setupInfiniteDestCarousel();
+
+/* Full Home Live Supabase Sync (Events, Destinations, Hero, Services, Banner, Contact) */
+(async function syncHomeLive() {
+  try {
+    const [evRes, destRes, svcRes, mediaRes, siteRes] = await Promise.all([
+      loadCollection("events", "events.json", { onlyField: "status", onlyValue: "published" }),
+      loadCollection("destinations", "destinations.json", { onlyField: "visible", onlyValue: true }),
+      loadCollection("services", "services-team.json", { extractKey: "services", onlyField: "visible", onlyValue: true }),
+      loadCollection("hero_media", "hero-media.json", { onlyField: "visible", onlyValue: true }),
+      loadSiteContent("")
+    ]);
+
+    const site = siteRes.data;
+    if (site && site.banner) {
+      const host = document.getElementById("msa-announcement-banner");
+      if (host) {
+        if (!site.banner.enabled || !site.banner.message) host.hidden = true;
+        else {
+          host.innerHTML = `<div class="msa-dyn-banner__inner">${site.banner.badge ? `<span class="msa-dyn-banner__badge"></span>` : ""}<span class="msa-dyn-banner__msg"></span>${site.banner.ctaText ? `<a class="msa-dyn-banner__cta"></a>` : ""}</div>`;
+          const b = host.querySelector(".msa-dyn-banner__badge");
+          if (b) b.textContent = site.banner.badge;
+          host.querySelector(".msa-dyn-banner__msg").textContent = site.banner.message;
+          const a = host.querySelector(".msa-dyn-banner__cta");
+          if (a) { a.textContent = site.banner.ctaText; a.href = site.banner.ctaUrl || "contact/index.html"; }
+          host.hidden = false;
+        }
+      }
+    }
+
+    if (site?.hero) {
+      const h1 = document.querySelector("#home h1");
+      const sub = document.querySelector("#home .sub");
+      if (h1 && site.hero.headline) h1.textContent = site.hero.headline;
+      if (sub && site.hero.subtitle) sub.textContent = site.hero.subtitle;
+    }
+
+    // Live Hero Images from hero_media (section === 'hero' & kind === 'image')
+    if (mediaRes.source === "supabase") {
+      const heroImgs = mediaRes.data.filter((m) => m.section === "hero" && m.kind === "image" && m.src);
+      const slider = document.getElementById("bgSlider");
+      if (slider && heroImgs.length) {
+        const slideDivs = slider.querySelectorAll(".bg-slide");
+        heroImgs.forEach((m, idx) => {
+          if (slideDivs[idx]) slideDivs[idx].style.backgroundImage = `url("${m.src}")`;
+        });
+      }
+    }
+
+    // Live 6 Featured Destinations in Infinite Carousel
+    if (destRes.source === "supabase" && destRes.data.length) {
+      const track = document.getElementById("destCarouselTrack");
+      if (track) {
+        const top6 = destRes.data.slice(0, 6);
+        track.innerHTML = "";
+        top6.forEach((d) => {
+          const a = document.createElement("a");
+          a.className = "destination-tile";
+          a.href = `destinations/index.html#${encodeURIComponent(d.id)}`;
+          a.innerHTML = `<div class="tilephoto"></div><div class="tilelabel"><span></span> <b>&#10140;</b></div>`;
+          if (d.image) a.querySelector(".tilephoto").style.backgroundImage = `url("${d.image}")`;
+          a.querySelector(".tilelabel span").textContent = d.name;
+          track.appendChild(a);
+        });
+        setupInfiniteDestCarousel();
+      }
+    }
+
+    // Live Services Cards (#studentCards / #institutionalCards)
+    if (svcRes.source === "supabase" && svcRes.data.length) {
+      const stGrid = document.getElementById("studentCards");
+      const stItems = svcRes.data.filter((s) => s.category === "student");
+      if (stGrid && stItems.length) {
+        stGrid.innerHTML = "";
+        stItems.slice(0, 6).forEach((s, i) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `<div class="cardbody"><span class="tag">${String(i + 1).padStart(2, "0")}</span><h3></h3><p></p></div>`;
+          card.querySelector("h3").textContent = s.title;
+          card.querySelector("p").textContent = s.summary;
+          stGrid.appendChild(card);
+        });
+      }
+    }
+
+    // Live Events (#evGrid)
+    if (evRes.source === "supabase") {
+      const evGrid = document.getElementById("evGrid");
+      if (evGrid) {
+        const list = evRes.data.map(normalizeEventForHome);
+        evGrid.innerHTML = "";
+        if (!list.length) {
+          const empty = document.createElement("div");
+          empty.className = "evhl-empty";
+          empty.textContent = "No upcoming events scheduled right now. Check back soon or book a 1-on-1 counselling session.";
+          evGrid.appendChild(empty);
+        } else {
+          const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+          list.forEach((e) => {
+            const d = new Date((e.date || "2026-12-01") + "T00:00:00");
+            const art = document.createElement("article");
+            art.className = "evhl-card";
+            art.innerHTML = `
+              <div class="evhl-card__media">
+                ${e.image ? `<img src="${e.image}" alt="" loading="lazy" decoding="async">` : ""}
+                <div class="evhl-card__date"><span class="evhl-card__day">${d.getDate()}</span><span class="evhl-card__month">${months[d.getMonth()] || ""}</span></div>
+                <span class="evhl-card__tag"></span>
+              </div>
+              <div class="evhl-card__body">
+                <h3 class="evhl-card__title"></h3>
+                <p class="evhl-card__desc"></p>
+                <div class="evhl-card__footer"><a class="evhl-card__cta"></a></div>
+              </div>`;
+            const img = art.querySelector("img");
+            if (img) img.alt = e.name;
+            art.querySelector(".evhl-card__tag").textContent = e.tag;
+            art.querySelector(".evhl-card__title").textContent = e.name;
+            art.querySelector(".evhl-card__desc").textContent = e.desc;
+            const cta = art.querySelector(".evhl-card__cta");
+            cta.textContent = `${e.cta} ↗`;
+            cta.href = e.url || "contact/index.html";
+            if (/^https?:/i.test(cta.href)) { cta.target = "_blank"; cta.rel = "noopener noreferrer"; }
+            evGrid.appendChild(art);
+          });
+        }
+      }
+    }
+
+    // Wire Home Enquiry Form to Supabase enquiries table
+    const homeForm = document.querySelector("#contact form");
+    if (homeForm && homeForm.dataset.msaWired !== "1") {
+      homeForm.dataset.msaWired = "1";
+      homeForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const getV = (sel) => (homeForm.querySelector(sel)?.value || "").trim();
+        try {
+          const res = await submitPublicEnquiry({
+            name: getV('input[type="text"], #name'),
+            email: getV('input[type="email"], #email'),
+            phone: getV('input[type="tel"], #phone'),
+            country: getV('select, #destination'),
+            message: getV('textarea, #message'),
+            sourcePage: "index.html"
+          });
+          alert(res.saved ? "Thank you! Your enquiry has been sent to My Story Abroad." : "Offline preview: call +91 7600 330 170.");
+          if (res.saved) homeForm.reset();
+        } catch (err) {
+          console.error("[MSA Home Enquiry]", err);
+          alert(err.message || "Could not submit enquiry.");
+        }
+      }, true);
+    }
+  } catch (err) {
+    console.error("[MSA Home Live Sync] Failed:", err);
+  }
+})();
+</script>
+</body></html>
