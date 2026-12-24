@@ -910,13 +910,13 @@ setupInfiniteDestCarousel();
 /* Full Home Live Supabase Sync (Events, Destinations, Hero, Services, Banner, Contact) */
 (async function syncHomeLive() {
   try {
-    const [evRes, destRes, svcRes, mediaRes, faqRes, testRes, siteRes] = await Promise.all([
+    const [evRes, destRes, svcRes, mediaRes, testRes, faqRes, siteRes] = await Promise.all([
       loadCollection("events", "events.json", { onlyField: "status", onlyValue: "published" }),
       loadCollection("destinations", "destinations.json", { onlyField: "visible", onlyValue: true }),
       loadCollection("services", "services-team.json", { extractKey: "services", onlyField: "visible", onlyValue: true }),
       loadCollection("hero_media", "hero-media.json", { onlyField: "visible", onlyValue: true }),
-      loadCollection("faqs", "resources.json", { extractKey: "faqs", onlyField: "visible", onlyValue: true }),
       loadCollection("testimonials", "testimonials.json", { onlyField: "visible", onlyValue: true }),
+      loadCollection("faqs", "resources.json", { extractKey: "faqs", onlyField: "visible", onlyValue: true }),
       loadSiteContent("")
     ]);
 
@@ -956,10 +956,10 @@ setupInfiniteDestCarousel();
       }
     }
 
-    // Live Destinations: 6 Featured Infinite Carousel + #destinationCards
-    if (destRes.source === "supabase") {
+    // Live 6 Featured Destinations in Infinite Carousel
+    if (destRes.source === "supabase" && destRes.data.length) {
       const track = document.getElementById("destCarouselTrack");
-      if (track && destRes.data.length) {
+      if (track) {
         const top6 = destRes.data.slice(0, 6);
         track.innerHTML = "";
         top6.forEach((d) => {
@@ -973,28 +973,15 @@ setupInfiniteDestCarousel();
         });
         setupInfiniteDestCarousel();
       }
-      const dGrid = document.getElementById("destinationCards");
-      if (dGrid && destRes.data.length) {
-        dGrid.innerHTML = "";
-        destRes.data.slice(0, 6).forEach((d) => {
-          const c = document.createElement("a");
-          c.className = "card";
-          c.href = `destinations/index.html#${encodeURIComponent(d.id)}`;
-          c.innerHTML = `<div class="img" style="background-image:url('${d.image || ""}')"></div><div class="cardbody"><span class="tag">${d.region || ""}</span><h3></h3><p></p><span class="arrowlink">Explore ${d.name} &rarr;</span></div>`;
-          c.querySelector("h3").textContent = d.name;
-          c.querySelector("p").textContent = d.tagline || d.title || "";
-          dGrid.appendChild(c);
-        });
-      }
     }
 
-    // Live Services Cards (#studentCards + #institutionCards)
-    if (svcRes.source === "supabase" && svcRes.data.length) {
+    // Live Services Cards (#studentCards & #institutionCards)
+    if (svcRes.source === "supabase") {
       const stGrid = document.getElementById("studentCards");
       const stItems = svcRes.data.filter((s) => s.category === "student");
-      if (stGrid) {
+      if (stGrid && stItems.length) {
         stGrid.innerHTML = "";
-        stItems.slice(0, 6).forEach((s, i) => {
+        stItems.slice(0, 9).forEach((s, i) => {
           const card = document.createElement("article");
           card.className = "card";
           card.innerHTML = `<div class="cardbody"><span class="tag">${String(i + 1).padStart(2, "0")}</span><h3></h3><p></p></div>`;
@@ -1003,55 +990,95 @@ setupInfiniteDestCarousel();
           stGrid.appendChild(card);
         });
       }
-      const inGrid = document.getElementById("institutionCards");
-      const inItems = svcRes.data.filter((s) => s.category === "institutional");
-      if (inGrid) {
-        inGrid.innerHTML = "";
-        inItems.slice(0, 6).forEach((s) => {
+      const instGrid = document.getElementById("institutionCards");
+      const instItems = svcRes.data.filter((s) => s.category === "institutional");
+      if (instGrid && instItems.length) {
+        instGrid.innerHTML = "";
+        instItems.slice(0, 9).forEach((s) => {
           const card = document.createElement("article");
           card.className = "card";
-          card.innerHTML = `<div class="cardbody"><h3></h3><p></p><a class="arrowlink" href="institutional-services/index.html">Learn more &rarr;</a></div>`;
+          card.innerHTML = `<div class="cardbody"><span class="icon">✦</span><h3></h3><p></p><a class="arrowlink" href="institutional-services/index.html">Explore &rarr;</a></div>`;
           card.querySelector("h3").textContent = s.title;
           card.querySelector("p").textContent = s.summary;
-          inGrid.appendChild(card);
+          instGrid.appendChild(card);
+        });
+      }
+    }
+
+    // Live Destinations lower grid (#destinationCards & #moreCountries)
+    if (destRes.source === "supabase") {
+      const dGrid = document.getElementById("destinationCards");
+      if (dGrid) {
+        dGrid.innerHTML = "";
+        destRes.data.slice(0, 6).forEach((d) => {
+          const card = document.createElement("article");
+          card.className = "card country";
+          card.innerHTML = `<div class="img"></div><div class="cardbody"><h3></h3><p></p><a class="arrowlink" href="destinations/index.html#${encodeURIComponent(d.id)}">Explore destination &rarr;</a></div>`;
+          if (d.image) card.querySelector(".img").style.backgroundImage = `url("${d.image}")`;
+          card.querySelector("h3").textContent = d.name;
+          card.querySelector("p").textContent = d.tagline || d.title || "";
+          dGrid.appendChild(card);
+        });
+      }
+      const moreEl = document.getElementById("moreCountries");
+      if (moreEl) {
+        moreEl.innerHTML = "";
+        destRes.data.slice(6).forEach((d) => {
+          const a = document.createElement("a");
+          a.className = "pill";
+          a.href = `destinations/index.html#${encodeURIComponent(d.id)}`;
+          a.textContent = d.name;
+          moreEl.appendChild(a);
+        });
+      }
+    }
+
+    // Live Student Video Testimonials carousel (#msa-home-videos .msa-video-track)
+    if (testRes.source === "supabase") {
+      const vTrack = document.querySelector("#msa-home-videos .msa-video-track");
+      if (vTrack && testRes.data.length) {
+        vTrack.innerHTML = "";
+        testRes.data.forEach((t) => {
+          if (t.youtubeUrl && /youtu/i.test(t.youtubeUrl)) {
+            const m = t.youtubeUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
+            if (m) {
+              const ifr = document.createElement("iframe");
+              ifr.src = `https://www.youtube.com/embed/${m[1]}`;
+              ifr.title = `${t.name} testimonial`;
+              ifr.allowFullscreen = true;
+              ifr.loading = "lazy";
+              ifr.style.cssText = "flex:0 0 300px;height:420px;border:0;border-radius:14px;";
+              vTrack.appendChild(ifr);
+              return;
+            }
+          }
+          if (t.src) {
+            const vid = document.createElement("video");
+            vid.controls = true;
+            vid.playsInline = true;
+            vid.preload = "metadata";
+            vid.src = t.src;
+            if (t.poster) vid.poster = t.poster;
+            vid.setAttribute("aria-label", `${t.name} testimonial`);
+            vTrack.appendChild(vid);
+          }
         });
       }
     }
 
     // Live FAQs (#faqList)
-    if (faqRes.source === "supabase" && faqRes.data.length) {
-      const fList = document.getElementById("faqList");
-      if (fList) {
-        fList.innerHTML = "";
+    if (faqRes.source === "supabase") {
+      const faqList = document.getElementById("faqList");
+      if (faqList && faqRes.data.length) {
+        faqList.innerHTML = "";
         faqRes.data.forEach((f) => {
           const det = document.createElement("details");
           det.className = "faqdetails";
           det.innerHTML = `<summary></summary><p></p>`;
           det.querySelector("summary").textContent = f.question;
           det.querySelector("p").textContent = f.answer;
-          fList.appendChild(det);
+          faqList.appendChild(det);
         });
-      }
-    }
-
-    // Live Video Testimonials (#msa-home-videos .msa-video-track)
-    if (testRes.source === "supabase" && testRes.data.length) {
-      const vTrack = document.querySelector("#msa-home-videos .msa-video-track");
-      if (vTrack) {
-        const vidItems = testRes.data.filter((t) => t.src);
-        if (vidItems.length) {
-          vTrack.innerHTML = "";
-          vidItems.forEach((t) => {
-            const v = document.createElement("video");
-            v.controls = true;
-            v.preload = "metadata";
-            v.playsInline = true;
-            v.setAttribute("aria-label", t.name);
-            if (t.poster) v.poster = t.poster.startsWith("videos/") ? `testimonials/${t.poster}` : t.poster;
-            v.src = t.src.startsWith("videos/") ? `testimonials/${t.src}` : t.src;
-            vTrack.appendChild(v);
-          });
-        }
       }
     }
 

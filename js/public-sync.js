@@ -1,7 +1,9 @@
 /**
- * My Story Abroad (MSA) — Full-Site Live Supabase Sync Loader
- * Hydrates Banner, Destinations, Testimonials, Guides, FAQs, Services,
- * Team, About, Vision/Mission, Contact Info, and Enquiry Forms across all pages.
+ * My Story Abroad (MSA) — Full-Site Live Supabase Sync Loader (v4)
+ * Syncs EVERY manageable Admin Panel section across all live pages:
+ * Banner, Hero, Events, Destinations, Testimonials, Guides, FAQs,
+ * Student Services, Institutional Services, Team, About, Contact, Enquiries.
+ * Always preserves static HTML as safe offline fallback.
  */
 import { loadCollection, loadSiteContent, submitPublicEnquiry } from "./supabase-service.js?v=4";
 
@@ -16,8 +18,24 @@ function esc(value) {
 
 function relUrl(url, basePrefix) {
   if (!url) return "#";
-  if (/^(https?:|mailto:|tel:|#|\/)/i.test(url)) return url;
+  if (/^(https?:|mailto:|tel:|#|\/|data:)/i.test(url)) return url;
   return `${basePrefix}${url}`;
+}
+
+function youtubeEmbedUrl(url) {
+  if (!url) return "";
+  const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
+  return m ? `https://www.youtube.com/embed/${m[1]}` : "";
+}
+
+function resolveTestimonialMedia(src, basePrefix) {
+  if (!src) return "";
+  if (/^(https?:|data:|\/)/i.test(src)) return src;
+  // Inside /testimonials/, paths like "testimonials/videos/foo.mp4" should be "videos/foo.mp4"
+  if (window.location.pathname.toLowerCase().includes("/testimonials/") && src.startsWith("testimonials/")) {
+    return src.slice("testimonials/".length);
+  }
+  return relUrl(src, basePrefix);
 }
 
 async function hydrateBanner(basePrefix, site) {
@@ -52,6 +70,34 @@ async function hydrateBanner(basePrefix, site) {
   host.hidden = false;
 }
 
+function hydrateContactText(site) {
+  const c = site && site.contact;
+  if (!c) return;
+  if (c.primaryPhone) {
+    document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+      if (a.textContent.includes("98765") || a.textContent.includes("7600")) {
+        a.href = `tel:${c.primaryPhone.replace(/[^\d+]/g, "")}`;
+        a.textContent = c.primaryPhone;
+      }
+    });
+  }
+  if (c.primaryEmail) {
+    document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+      if (a.textContent.includes("mystoryabroad")) {
+        a.href = `mailto:${c.primaryEmail}`;
+        a.textContent = c.primaryEmail;
+      }
+    });
+  }
+}
+
+function cloneToStripListeners(el) {
+  if (!el || !el.parentNode) return el;
+  const fresh = el.cloneNode(true);
+  el.parentNode.replaceChild(fresh, el);
+  return fresh;
+}
+
 async function hydrateDestinationsPage(basePrefix) {
   const cardsEl = document.getElementById("cards");
   if (!cardsEl || !document.getElementById("destinationsExplorer")) return;
@@ -62,10 +108,11 @@ async function hydrateDestinationsPage(basePrefix) {
       onlyValue: true
     });
     if (source === "supabase") {
+      // Strip old inline-script listeners so searches/filters always use live Supabase data
+      const searchEl = cloneToStripListeners(document.getElementById("search"));
+      const regionEl = cloneToStripListeners(document.getElementById("region"));
+      const resetEl = cloneToStripListeners(document.getElementById("reset"));
       const countEl = document.getElementById("count");
-      const searchEl = document.getElementById("search");
-      const regionEl = document.getElementById("region");
-      const resetEl = document.getElementById("reset");
 
       function renderDests() {
         const q = (searchEl?.value || "").trim().toLowerCase();
@@ -86,15 +133,12 @@ async function hydrateDestinationsPage(basePrefix) {
               <span class="dest-card-region">${esc(d.region)}</span>
             </div>
             <div class="dest-card-body">
-              <h3></h3>
-              <p></p>
-              <span class="dest-card-more"></span>
+              <h3>${esc(d.name)}</h3>
+              <p>${esc(d.tagline || d.title)}</p>
+              <span class="dest-card-more">Explore ${esc(d.name)} &rarr;</span>
             </div>`;
           const img = art.querySelector("img");
           if (img) img.alt = d.name;
-          art.querySelector("h3").textContent = d.name;
-          art.querySelector("p").textContent = d.tagline || d.title;
-          art.querySelector(".dest-card-more").textContent = `Explore ${d.name} →`;
           art.style.cursor = "pointer";
           art.addEventListener("click", () => {
             const ov = document.getElementById("overlay");
@@ -129,11 +173,13 @@ async function hydrateDestinationsPage(basePrefix) {
 
       if (searchEl) searchEl.addEventListener("input", renderDests);
       if (regionEl) regionEl.addEventListener("change", renderDests);
-      if (resetEl) resetEl.addEventListener("click", () => {
-        if (searchEl) searchEl.value = "";
-        if (regionEl) regionEl.value = "All";
-        renderDests();
-      });
+      if (resetEl) {
+        resetEl.addEventListener("click", () => {
+          if (searchEl) searchEl.value = "";
+          if (regionEl) regionEl.value = "All";
+          renderDests();
+        });
+      }
       renderDests();
     }
   } catch (err) {
@@ -154,10 +200,8 @@ async function hydrateDestinationsPage(basePrefix) {
 }
 
 async function hydrateTestimonialsPage(basePrefix) {
-  if (!window.location.pathname.toLowerCase().includes("testimonials")) return;
-  const gridEl = document.getElementById("grid");
-  const filtersEl = document.getElementById("filters");
-  if (!gridEl) return;
+  const grid = document.getElementById("grid");
+  if (!grid || !window.location.pathname.toLowerCase().includes("testimonials")) return;
   try {
     const { data, source } = await loadCollection("testimonials", "testimonials.json", {
       basePrefix,
@@ -166,59 +210,52 @@ async function hydrateTestimonialsPage(basePrefix) {
     });
     if (source !== "supabase") return;
 
-    const searchEl = document.getElementById("search");
+    const searchEl = cloneToStripListeners(document.getElementById("search"));
     const summaryEl = document.getElementById("storySummary");
-    const groups = ["All", ...Array.from(new Set(data.map((s) => s.group).filter(Boolean)))];
-    let activeGroup = "All";
+    const pagerEl = document.getElementById("pager");
+    if (pagerEl) pagerEl.classList.add("hidden");
 
     function renderStories() {
-      if (filtersEl) {
-        filtersEl.innerHTML = groups.map((g) => {
-          const n = g === "All" ? data.length : data.filter((s) => s.group === g).length;
-          return `<button type="button" class="${g === activeGroup ? "active" : ""}" data-g="${esc(g)}">${esc(g)} <small>(${n})</small></button>`;
-        }).join("");
-        filtersEl.querySelectorAll("button").forEach((b) => {
-          b.onclick = () => { activeGroup = b.dataset.g; renderStories(); };
-        });
-      }
-
       const q = (searchEl?.value || "").trim().toLowerCase();
-      const list = data.filter((s) => {
-        if (activeGroup !== "All" && s.group !== activeGroup) return false;
-        return !q || `${s.name} ${s.group} ${s.headline} ${JSON.stringify(s.facts || [])}`.toLowerCase().includes(q);
-      });
-
+      const list = data.filter((s) => !q || `${s.name} ${s.group} ${s.headline} ${JSON.stringify(s.facts || [])}`.toLowerCase().includes(q));
       if (summaryEl) summaryEl.textContent = `Showing ${list.length} student ${list.length === 1 ? "story" : "stories"}`;
-      gridEl.innerHTML = "";
+      grid.innerHTML = "";
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No matching student stories found.";
+        grid.appendChild(empty);
+        return;
+      }
       list.forEach((s) => {
         const art = document.createElement("article");
-        art.className = "card";
-        const videoSrc = s.src ? relUrl(s.src.startsWith("videos/") ? `testimonials/${s.src}` : s.src, basePrefix) : "";
-        const posterSrc = s.poster ? relUrl(s.poster.startsWith("videos/") ? `testimonials/${s.poster}` : s.poster, basePrefix) : "";
+        art.className = "story-card";
+        const yt = youtubeEmbedUrl(s.youtubeUrl || s.src);
+        const videoSrc = resolveTestimonialMedia(s.src, basePrefix);
+        const posterSrc = resolveTestimonialMedia(s.poster, basePrefix);
+        const mediaHtml = yt
+          ? `<iframe src="${esc(yt)}" title="${esc(s.name)}" style="width:100%;aspect-ratio:16/9;border:0;" allowfullscreen loading="lazy"></iframe>`
+          : (videoSrc
+              ? `<video controls playsinline preload="metadata" ${posterSrc ? `poster="${esc(posterSrc)}"` : ""} src="${esc(videoSrc)}" style="width:100%;aspect-ratio:16/9;background:#09285b;"></video>`
+              : (posterSrc ? `<img src="${esc(posterSrc)}" alt="${esc(s.name)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;">` : ""));
+
+        const factsHtml = Array.isArray(s.facts) && s.facts.length
+          ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">${s.facts.map((f) => `<span style="font-size:12px;background:#fff5df;color:#09285b;padding:4px 9px;border-radius:6px;font-weight:700;">${esc(f[0])}: ${esc(f[1])}</span>`).join("")}</div>`
+          : "";
+
         art.innerHTML = `
-          <div class="media">
-            ${videoSrc
-              ? `<video controls preload="metadata" playsinline ${posterSrc ? `poster="${esc(posterSrc)}"` : ""}><source src="${esc(videoSrc)}" type="video/mp4"></video>`
-              : (posterSrc ? `<img src="${esc(posterSrc)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;">` : "")}
-          </div>
-          <div class="body">
-            <div class="top-row"><span class="country">${esc(s.flag || "")} ${esc(s.group || "")}</span>${s.dur ? `<span class="dur">${esc(s.dur)}</span>` : ""}</div>
-            <h3></h3>
-            <p class="headline"></p>
-            <div class="facts"></div>
+          ${mediaHtml}
+          <div style="padding:18px 20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+              <h3 style="margin:0;color:#09285b;font-size:18px;"></h3>
+              <span style="font-size:11px;font-weight:800;background:#fff3d5;color:#09285b;padding:3px 9px;border-radius:999px;">${esc(s.group || "Global")}</span>
+            </div>
+            <p style="margin:0;font-size:13.5px;line-height:1.6;color:#475569;"></p>
+            ${factsHtml}
           </div>`;
         art.querySelector("h3").textContent = s.name;
-        art.querySelector(".headline").textContent = s.headline;
-        const factsEl = art.querySelector(".facts");
-        (s.facts || []).forEach((f) => {
-          const row = document.createElement("div");
-          row.className = "fact";
-          row.innerHTML = `<span></span><strong></strong>`;
-          row.querySelector("span").textContent = f[0];
-          row.querySelector("strong").textContent = f[1];
-          factsEl.appendChild(row);
-        });
-        gridEl.appendChild(art);
+        art.querySelector("p").textContent = s.headline || "";
+        grid.appendChild(art);
       });
     }
 
@@ -244,9 +281,15 @@ async function hydrateResourcesPage(basePrefix) {
     grid.innerHTML = "";
     data.forEach((g) => {
       const art = document.createElement("article");
-      art.className = "card";
-      art.style.padding = "22px";
-      art.innerHTML = `<span class="tag">${esc(g.category)}</span><h3></h3><p></p><a class="arrowlink" href="${esc(relUrl(g.linkUrl || "../contact/index.html", basePrefix))}">Read more &rarr;</a>`;
+      art.className = "service resource";
+      art.dataset.category = g.category || "Planning";
+      art.dataset.search = `${g.title} ${g.summary}`.toLowerCase();
+      art.innerHTML = `
+        <div class="symbol">📘</div>
+        <div class="mini">${esc((g.category || "Guide").toUpperCase())}</div>
+        <h3></h3>
+        <p></p>
+        <a href="${esc(relUrl(g.linkUrl || "../contact/index.html#enquiry", basePrefix))}">Ask an MSA advisor &rarr;</a>`;
       art.querySelector("h3").textContent = g.title;
       art.querySelector("p").textContent = g.summary;
       grid.appendChild(art);
@@ -262,7 +305,7 @@ async function hydrateServicesPages(basePrefix) {
   const isStudent = path.includes("student-services");
   const isInst = path.includes("institutional-services");
   if (!sec || (!isStudent && !isInst)) return;
-  const grid = sec.querySelector(".grid, .grid3, .cards");
+  const grid = sec.querySelector(".grid");
   if (!grid) return;
 
   try {
@@ -275,13 +318,13 @@ async function hydrateServicesPages(basePrefix) {
     if (source !== "supabase") return;
     const cat = isInst ? "institutional" : "student";
     const items = data.filter((s) => s.category === cat);
-    if (!items.length) return;
-
     grid.innerHTML = "";
     items.forEach((s) => {
       const art = document.createElement("article");
-      art.className = "card";
-      art.innerHTML = `<div class="cardbody" style="padding:24px;"><h3></h3><p></p></div>`;
+      art.className = "service";
+      const link = isInst ? "../contact/index.html#enquiry" : "#contact";
+      const label = isInst ? "Discuss this service →" : "Talk to a counsellor →";
+      art.innerHTML = `<div class="symbol">✦</div><h3></h3><p></p><a href="${link}">${label}</a>`;
       art.querySelector("h3").textContent = s.title;
       art.querySelector("p").textContent = s.summary;
       grid.appendChild(art);
@@ -305,8 +348,6 @@ async function hydrateFaqs(basePrefix) {
     });
     if (source !== "supabase") return;
     const items = data.filter((f) => f.page === "both" || f.page === pageKey);
-    if (!items.length) return;
-
     const existingDetails = faqSec.querySelectorAll("details");
     const container = existingDetails.length ? existingDetails[0].parentElement : null;
     if (!container) return;
@@ -328,8 +369,8 @@ async function hydrateAboutPage(basePrefix, site) {
   if (!window.location.pathname.toLowerCase().includes("about")) return;
   try {
     if (site?.about) {
-      const visEl = document.querySelector("#vision .vm-quote, #vision p");
-      const misEl = document.querySelector("#mission .vm-quote, #mission p");
+      const visEl = document.querySelector("#vision p");
+      const misEl = document.querySelector("#mission p");
       if (visEl && site.about.vision) visEl.textContent = site.about.vision;
       if (misEl && site.about.mission) misEl.textContent = site.about.mission;
     }
@@ -340,23 +381,26 @@ async function hydrateAboutPage(basePrefix, site) {
       onlyValue: true
     });
     if (source !== "supabase") return;
-    const teamGrid = document.querySelector("#msa-directors .grid4, #msa-directors .grid, #our-team .grid");
-    if (!teamGrid || !data.length) return;
+    const teamGrid = document.querySelector("#msa-directors .grid4, #msa-directors .grid, #our-team .grid4, #our-team .grid");
+    if (!teamGrid) return;
     teamGrid.innerHTML = "";
     data.forEach((m) => {
       const art = document.createElement("article");
       art.className = "card diagonal-profile";
       art.innerHTML = `
         <div class="photo">${m.photoUrl ? `<img src="${esc(relUrl(m.photoUrl, basePrefix))}" alt="" loading="lazy">` : ""}</div>
-        <div class="card-body">
+        <div class="body">
           <h3></h3>
-          <div class="role" style="color:#c90012;font-weight:700;margin-bottom:6px;"></div>
+          <p class="role"></p>
+          ${m.qualification ? `<p class="cred"></p>` : ""}
           <p class="bio"></p>
         </div>`;
       const img = art.querySelector("img");
       if (img) img.alt = m.name;
       art.querySelector("h3").textContent = m.name;
       art.querySelector(".role").textContent = m.role;
+      const cred = art.querySelector(".cred");
+      if (cred) cred.textContent = m.qualification;
       art.querySelector(".bio").textContent = m.bio;
       teamGrid.appendChild(art);
     });
@@ -411,6 +455,7 @@ function wireEnquiryForms() {
   try {
     const { data: site } = await loadSiteContent(basePrefix);
     await hydrateBanner(basePrefix, site);
+    hydrateContactText(site);
     await hydrateAboutPage(basePrefix, site);
   } catch (err) {
     console.error("[MSA Public Sync] Site content load failed:", err);
