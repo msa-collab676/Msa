@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Panel | My Story Abroad</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css?v=3" />
+</head>
+<body>
+  <div id="auth-loading" style="min-height:100vh;display:grid;place-items:center;font-family:'DM Sans',sans-serif;color:#092f3e;">
+    <div style="text-align:center;">
+      <p style="font-weight:700;margin:0 0 6px;">Loading MSA Admin Panel...</p>
+      <p style="font-size:13px;color:#60727a;margin:0;">Checking authentication and loading website content.</p>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Admin navigation">
+      <div class="side-brand">
+        <img src="../assets/msa-logo.png" alt="My Story Abroad" onerror="this.style.display='none'" />
+        <div>
+          <strong>My Story Abroad</strong>
+          <small>Owner Admin Panel</small>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <div class="nav-group-label">Overview</div>
+        <button class="nav-item active" data-tab="dashboard" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <div class="nav-group-label">Website Content</div>
+        <button class="nav-item" data-tab="events" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Events &amp; Webinars</span>
+          <span class="nav-count" id="count-events">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="destinations" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>Destinations</span>
+          <span class="nav-count" id="count-destinations">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="testimonials" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+            <rect x="1" y="5" width="15" height="14" rx="2"></rect>
+          </svg>
+          <span>Video Stories</span>
+          <span class="nav-count" id="count-testimonials">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="resources" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Guides &amp; FAQs</span>
+          <span class="nav-count" id="count-resources">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="services" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Services &amp; Team</span>
+          <span class="nav-count" id="count-services">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="media" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Hero &amp; Media</span>
+          <span class="nav-count" id="count-media">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="site" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+          <span>Banner &amp; Site Info</span>
+        </button>
+
+        <div class="nav-group-label">Inbox &amp; Tools</div>
+        <button class="nav-item" data-tab="enquiries" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>Student Enquiries</span>
+          <span class="nav-count" id="count-enquiries">0</span>
+        </button>
+
+        <button class="nav-item" data-tab="backup" type="button">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Backup &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="side-footer">
+        <div class="side-user" id="side-user-email">Local JSON Mode</div>
+        <a class="side-link" href="../index.html">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>View Main Website</span>
+        </a>
+        <button class="side-link" id="btn-sign-out" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span id="sign-out-label">Back to Login</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-title-wrap">
+          <h1 id="page-title">Dashboard</h1>
+          <div class="topbar-sub" id="page-subtitle">Manage your entire My Story Abroad website in one place.</div>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill pill-local" id="mode-pill">
+            <span class="pill-dot"></span>
+            <span id="mode-pill-text">Offline Preview</span>
+          </span>
+          <a class="btn btn-secondary btn-sm" href="login.html">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Admin Login</span>
+          </a>
+          <a class="btn btn-secondary btn-sm" href="../index.html">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>View Main Website</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="global-mode-notice" class="alert alert-info" hidden></div>
+        <div id="global-error-notice" class="alert alert-danger alert-row" role="alert" hidden>
+          <div style="flex:1;" id="global-error-text"></div>
+          <button class="btn btn-secondary btn-sm" id="btn-global-retry" type="button">Retry</button>
+        </div>
+
+        <!-- TAB 0: DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel" aria-label="Dashboard Overview">
+          <div class="dash-hero">
+            <div>
+              <span class="kicker">My Story Abroad &middot; Owner Workspace</span>
+              <h2>Manage Your Entire Website With Confidence</h2>
+              <p>Update events, study destinations, student video stories, services, team profiles, and enquiries in one place — no technical skills needed.</p>
+              <div class="dash-hero-meta">
+                <span>All 9 live pages covered</span>
+                <span>Auto-saved offline backups</span>
+                <span>Supabase Free Tier ready</span>
+              </div>
+            </div>
+            <div class="dash-hero-actions">
+              <button class="btn btn-hero-light" type="button" data-quick="add-event">+ Add New Event</button>
+              <button class="btn btn-hero-outline" type="button" data-quick="download-backup">Download Backup</button>
+            </div>
+          </div>
+          <div id="dash-stats" class="stat-grid"></div>
+          <div class="dash-split">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Quick Actions</h2>
+                  <p>Jump straight to the most common updates.</p>
+                </div>
+              </div>
+              <div class="quick-grid">
+                <button class="btn btn-primary" type="button" data-quick="add-event">+ Add New Event</button>
+                <button class="btn btn-secondary" type="button" data-quick="add-destination">+ Add Destination</button>
+                <button class="btn btn-secondary" type="button" data-quick="add-testimonial">+ Add Video Story</button>
+                <button class="btn btn-secondary" type="button" data-quick="edit-banner">Edit Top Banner</button>
+                <button class="btn btn-secondary" type="button" data-quick="view-enquiries">Check Enquiries</button>
+                <button class="btn btn-secondary" type="button" data-quick="download-backup">Download Full Backup</button>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Website Readiness Checklist</h2>
+                  <p>Automatic checks to keep your live site accurate.</p>
+                </div>
+              </div>
+              <ul id="dash-checklist" class="checklist"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1: EVENTS MANAGER -->
+        <section id="tab-events" class="tab-panel" aria-label="Events Manager" hidden>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input id="events-search" class="search-input" type="search" placeholder="Search events by title, tag, venue..." aria-label="Search events" />
+              <select id="events-status-filter" class="search-input" style="min-width:140px;" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+            <div class="toolbar-right">
+              <button id="btn-export-events" class="btn btn-secondary" type="button">Export events.json</button>
+              <button id="btn-add-event" class="btn btn-primary" type="button">+ Add Event</button>
+            </div>
+          </div>
+          <div id="events-list" class="item-list"></div>
+        </section>
+
+        <!-- TAB 2: STUDY DESTINATIONS -->
+        <section id="tab-destinations" class="tab-panel" aria-label="Study Destinations" hidden>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input id="dest-search" class="search-input" type="search" placeholder="Search country, region, or subject..." aria-label="Search destinations" />
+              <select id="dest-region-filter" class="search-input" style="min-width:160px;" aria-label="Filter by region">
+                <option value="all">All Regions</option>
+                <option value="Europe">Europe</option>
+                <option value="North America">North America</option>
+                <option value="Oceania">Oceania</option>
+                <option value="Asia">Asia</option>
+                <option value="Middle East">Middle East</option>
+              </select>
+            </div>
+            <div class="toolbar-right">
+              <button id="btn-export-destinations" class="btn btn-secondary" type="button">Export destinations.json</button>
+              <button id="btn-add-destination" class="btn btn-primary" type="button">+ Add Country</button>
+            </div>
+          </div>
+          <div id="destinations-list" class="item-list"></div>
+        </section>
+
+        <!-- TAB 3: TESTIMONIALS & VIDEO STORIES -->
+        <section id="tab-testimonials" class="tab-panel" aria-label="Student Video Stories" hidden>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input id="test-search" class="search-input" type="search" placeholder="Search student name, country, university..." aria-label="Search testimonials" />
+            </div>
+            <div class="toolbar-right">
+              <button id="btn-export-testimonials" class="btn btn-secondary" type="button">Export testimonials.json</button>
+              <button id="btn-add-testimonial" class="btn btn-primary" type="button">+ Add Video Story</button>
+            </div>
+          </div>
+          <div id="testimonials-list" class="item-list"></div>
+        </section>
+
+        <!-- TAB 4: RESOURCES & FAQS -->
+        <section id="tab-resources" class="tab-panel" aria-label="Guides and FAQs" hidden>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="seg-tabs" role="tablist" aria-label="Guides and FAQs view">
+                <button class="seg-tab active" data-restab="guides" type="button">Study Guides</button>
+                <button class="seg-tab" data-restab="faqs" type="button">FAQs</button>
+              </div>
+            </div>
+            <div class="toolbar-right">
+              <button id="btn-export-resources" class="btn btn-secondary" type="button">Export resources.json</button>
+              <button id="btn-add-guide-or-faq" class="btn btn-primary" type="button">+ Add Guide</button>
+            </div>
+          </div>
+          <div id="guides-subpanel"><div id="guides-list" class="item-list"></div></div>
+          <div id="faqs-subpanel" hidden><div id="faqs-list" class="item-list"></div></div>
+        </section>
+
+        <!-- TAB 5: SERVICES & TEAM -->
+        <section id="tab-services" class="tab-panel" aria-label="Services and Team" hidden>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="seg-tabs" role="tablist" aria-label="Services and Team view">
+                <button class="seg-tab active" data-subtab="services-student" type="button">Student Services</button>
+                <button class="seg-tab" data-subtab="services-institutional" type="button">Institutional</button>
+                <button class="seg-tab" data-subtab="team" type="button">Team</button>
+              </div>
+            </div>
+            <div class="toolbar-right">
+              <button id="btn-export-services" class="btn btn-secondary" type="button">Export services-team.json</button>
+              <button id="btn-add-service-or-team" class="btn btn-primary" type="button">+ Add Service</button>
+            </div>
+          </div>
+          <div id="services-subpanel"><div id="services-list" class="item-list"></div></div>
+          <div id="team-subpanel" hidden><div id="team-list" class="item-list"></div></div>
+        </section>
+
+        <!-- TAB 6: HERO & MEDIA GALLERY -->
+        <section id="tab-media" class="tab-panel" aria-label="Hero and Media Gallery" hidden>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <select id="media-section-filter" class="search-input" style="min-width:160px;" aria-label="Filter by section">
+                <option value="all">All Sections</option>
+                <option value="hero">Hero Backdrop</option>
+                <option value="gallery">Gallery &amp; Stories</option>
+              </select>
+            </div>
+            <div class="toolbar-right">
+              <button id="btn-export-media" class="btn btn-secondary" type="button">Export hero-media.json</button>
+              <button id="btn-add-media" class="btn btn-primary" type="button">+ Add Media Item</button>
+            </div>
+          </div>
+          <div class="alert alert-info">
+            <div><strong>Cloudinary Policy:</strong> Upload <strong>images only (max 10 MB)</strong> to keep free-tier credits safe. Keep videos as local <code>testimonials/videos/*.mp4</code> paths, Mixkit/CDN URLs, or YouTube links.</div>
+          </div>
+          <div id="media-grid" class="media-grid"></div>
+        </section>
+
+        <!-- TAB 7: BANNER & SITE INFO -->
+        <section id="tab-site" class="tab-panel" aria-label="Banner and Site Info" hidden>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <span class="pill pill-teal">English Only</span>
+            </div>
+            <div class="toolbar-right">
+              <button id="btn-export-site" class="btn btn-secondary" type="button">Export site-content.json</button>
+              <button id="btn-save-site" class="btn btn-primary" type="button">Save Changes</button>
+            </div>
+          </div>
+
+          <form id="site-form">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Top Announcement Banner</h2>
+                  <p>Shown across the top of your website when turned on.</p>
+                </div>
+                <label class="switch-row">
+                  <input id="banner-enabled" class="switch" type="checkbox" />
+                  <span>Banner Enabled</span>
+                </label>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label for="banner-badge">Badge Label</label><input id="banner-badge" type="text" placeholder="e.g. 2027 Intakes" /></div>
+                <div class="field"><label for="banner-cta-text">Button Text</label><input id="banner-cta-text" type="text" placeholder="e.g. Book Free Counselling" /></div>
+                <div class="field full"><label for="banner-message">Message</label><input id="banner-message" type="text" placeholder="Short announcement message" /></div>
+                <div class="field full"><label for="banner-cta-url">Button Link</label><input id="banner-cta-url" type="text" placeholder="contact/index.html or https://..." /></div>
+              </div>
+              <div style="margin-top:14px;">
+                <span class="field-hint" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;">Live Preview Strip</span>
+                <div id="banner-preview" class="banner-preview"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><div><h2>Homepage Hero Text</h2><p>Main headline and button displayed on your homepage.</p></div></div>
+              <div class="form-grid">
+                <div class="field full"><label for="hero-headline">Main Headline</label><input id="hero-headline" type="text" /></div>
+                <div class="field full"><label for="hero-subtitle">Subtitle</label><textarea id="hero-subtitle" rows="2"></textarea></div>
+                <div class="field"><label for="hero-cta-text">Button Text</label><input id="hero-cta-text" type="text" /></div>
+                <div class="field"><label for="hero-cta-url">Button Link</label><input id="hero-cta-url" type="text" /></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><div><h2>About Story, Vision &amp; Mission</h2><p>Shown on the About Us page.</p></div></div>
+              <div class="form-grid">
+                <div class="field"><label for="about-headline">About Headline</label><input id="about-headline" type="text" /></div>
+                <div class="field"><label for="about-tagline">Tagline</label><input id="about-tagline" type="text" /></div>
+                <div class="field full"><label for="about-paragraphs">Story Paragraphs (separate with a blank line)</label><textarea id="about-paragraphs" rows="4"></textarea></div>
+                <div class="field"><label for="about-vision">Vision</label><textarea id="about-vision" rows="2"></textarea></div>
+                <div class="field"><label for="about-mission">Mission</label><textarea id="about-mission" rows="2"></textarea></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><div><h2>Contact Details &amp; Social Links</h2><p>Check flagged fields before publishing live.</p></div></div>
+              <div class="alert alert-warn">
+                <div id="contact-warning-note">Verify secondary email, legacy placeholder numbers, and exact office hours before publishing.</div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label for="contact-phone">Primary Phone</label><input id="contact-phone" type="text" /></div>
+                <div class="field"><label for="contact-whatsapp">WhatsApp Number</label><input id="contact-whatsapp" type="text" /></div>
+                <div class="field"><label for="contact-email">Primary Email</label><input id="contact-email" type="email" /></div>
+                <div class="field">
+                  <label for="contact-email-2"><span>Secondary Email</span><span class="pill pill-warn" id="flag-secondary-email">Verify</span></label>
+                  <input id="contact-email-2" type="email" />
+                </div>
+                <div class="field full"><label for="contact-address">Head Office Address</label><textarea id="contact-address" rows="2"></textarea></div>
+                <div class="field">
+                  <label for="contact-hours"><span>Office Hours</span><span class="pill pill-warn" id="flag-office-hours">Verify</span></label>
+                  <input id="contact-hours" type="text" />
+                </div>
+                <div class="field"><label for="contact-notes">Verification Note</label><input id="contact-notes" type="text" /></div>
+                <div class="field"><label for="soc-instagram">Instagram URL</label><input id="soc-instagram" type="url" placeholder="https://instagram.com/..." /></div>
+                <div class="field"><label for="soc-linkedin">LinkedIn URL</label><input id="soc-linkedin" type="url" placeholder="https://linkedin.com/..." /></div>
+                <div class="field"><label for="soc-facebook">Facebook URL</label><input id="soc-facebook" type="url" placeholder="https://facebook.com/..." /></div>
+                <div class="field"><label for="soc-youtube">YouTube URL</label><input id="soc-youtube" type="url" placeholder="https://youtube.com/..." /></div>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 8: STUDENT ENQUIRIES INBOX -->
+        <section id="tab-enquiries" class="tab-panel" aria-label="Student Enquiries Inbox" hidden>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input id="enq-search" class="search-input" type="search" placeholder="Search name, phone, email, country..." aria-label="Search enquiries" />
+              <select id="enq-status-filter" class="search-input" style="min-width:150px;" aria-label="Filter enquiries by status">
+                <option value="all">All Statuses</option>
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="enrolled">Enrolled</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+            <div class="toolbar-right">
+              <button id="btn-export-enq-csv" class="btn btn-secondary" type="button">Export CSV (Excel)</button>
+              <button id="btn-add-enquiry" class="btn btn-primary" type="button">+ Add Enquiry</button>
+            </div>
+          </div>
+          <div id="enquiries-list" class="item-list"></div>
+        </section>
+
+        <!-- TAB 9: BACKUP & SETTINGS -->
+        <section id="tab-backup" class="tab-panel" aria-label="Backup and Settings" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Full Website Backup &amp; Restore</h2>
+                <p>Keep a safe copy of your entire website content in one click. No technical knowledge needed.</p>
+              </div>
+            </div>
+            <div class="toolbar-left" style="gap:10px;">
+              <button id="btn-full-backup" class="btn btn-primary" type="button">Download Full Backup (.json)</button>
+              <label class="btn btn-secondary upload-btn">
+                <span>Restore from Backup (.json)</span>
+                <input id="input-restore-backup" type="file" accept="application/json,.json" />
+              </label>
+              <button id="btn-reset-drafts" class="btn btn-danger" type="button">Reset Local Drafts</button>
+            </div>
+            <p class="field-hint" style="margin:10px 0 0;" id="draft-status-text">Local drafts are saved automatically in this browser while working offline.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Export Individual Website Files</h2>
+                <p>Download any single file to drop into your <code>data/</code> folder or use in <code>event.php</code>.</p>
+              </div>
+            </div>
+            <div class="export-grid">
+              <div class="export-tile"><strong>Events &amp; Webinars</strong><small>data/events.json</small><button class="btn btn-secondary btn-sm" data-exp="events" type="button">Download</button></div>
+              <div class="export-tile"><strong>Study Destinations</strong><small>data/destinations.json</small><button class="btn btn-secondary btn-sm" data-exp="destinations" type="button">Download</button></div>
+              <div class="export-tile"><strong>Video Stories</strong><small>data/testimonials.json</small><button class="btn btn-secondary btn-sm" data-exp="testimonials" type="button">Download</button></div>
+              <div class="export-tile"><strong>Guides &amp; FAQs</strong><small>data/resources.json</small><button class="btn btn-secondary btn-sm" data-exp="resources" type="button">Download</button></div>
+              <div class="export-tile"><strong>Services &amp; Team</strong><small>data/services-team.json</small><button class="btn btn-secondary btn-sm" data-exp="services" type="button">Download</button></div>
+              <div class="export-tile"><strong>Hero &amp; Media</strong><small>data/hero-media.json</small><button class="btn btn-secondary btn-sm" data-exp="media" type="button">Download</button></div>
+              <div class="export-tile"><strong>Banner &amp; Site Info</strong><small>data/site-content.json</small><button class="btn btn-secondary btn-sm" data-exp="site" type="button">Download</button></div>
+              <div class="export-tile"><strong>Student Enquiries</strong><small>CSV for Excel / Sheets</small><button class="btn btn-secondary btn-sm" data-exp="enquiries-csv" type="button">Download CSV</button></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Connection Status</h2>
+                <p>Technical setup is handled once inside <code>js/config.js</code>. See <code>ADMIN_SETUP.md</code> for step-by-step screenshots/instructions.</p>
+              </div>
+            </div>
+            <ul id="settings-status-list" class="checklist"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Scrollable Bottom Tab Bar -->
+    <nav class="mobile-nav" aria-label="Mobile admin navigation">
+      <button class="nav-item active" data-tab="dashboard" type="button"><span>Home</span></button>
+      <button class="nav-item" data-tab="events" type="button"><span>Events</span></button>
+      <button class="nav-item" data-tab="destinations" type="button"><span>Countries</span></button>
+      <button class="nav-item" data-tab="testimonials" type="button"><span>Stories</span></button>
+      <button class="nav-item" data-tab="resources" type="button"><span>Guides</span></button>
+      <button class="nav-item" data-tab="services" type="button"><span>Services</span></button>
+      <button class="nav-item" data-tab="media" type="button"><span>Media</span></button>
+      <button class="nav-item" data-tab="site" type="button"><span>Site</span></button>
+      <button class="nav-item" data-tab="enquiries" type="button"><span>Inbox</span></button>
+      <button class="nav-item" data-tab="backup" type="button"><span>Backup</span></button>
+    </nav>
+  </div>
+
+  <!-- Editor Modal -->
+  <div id="editor-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="modal-head">
+        <h2 id="editor-title">Edit Item</h2>
+        <button class="btn-icon" id="editor-close" type="button" aria-label="Close modal">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="editor-form" style="display:flex;flex-direction:column;min-height:0;flex:1;">
+        <div class="modal-body" id="editor-body"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" id="editor-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="editor-save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-backdrop" class="modal-backdrop" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="modal-head">
+        <h2 id="confirm-title">Confirm Delete</h2>
+        <button class="btn-icon" id="confirm-close" type="button" aria-label="Close confirmation">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" style="margin:0;color:var(--ink);">Are you sure?</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger-solid" id="confirm-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

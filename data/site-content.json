@@ -1,0 +1,42 @@
+{
+  "banner": {
+    "enabled": true,
+    "badge": "2027 Intakes",
+    "message": "Book a free 1-on-1 profile evaluation for USA, UK, Canada, Europe & Australia.",
+    "ctaText": "Book Free Counselling",
+    "ctaUrl": "contact/index.html"
+  },
+  "hero": {
+    "headline": "Your Story. Your World. Your Future.",
+    "subtitle": "Personalised overseas education counselling, test preparation, university admissions, and institutional expansion services across India.",
+    "primaryCtaText": "Book Free Consultation",
+    "primaryCtaUrl": "contact/index.html"
+  },
+  "about": {
+    "headline": "Creating Global Success Stories Since Inception",
+    "tagline": "Your Story. Your World. Your Future.",
+    "paragraphs": [
+      "My Story Abroad (MSA) empowers Indian students and families with transparent, ethical, and personalised overseas education guidance — from initial profile evaluation and test preparation to university admissions, visa filing, and pre-departure briefings.",
+      "Alongside student counselling, MSA partners with international universities and education institutions for India market entry, ethical student recruitment, admissions operations, and campus engagement."
+    ],
+    "vision": "To empower every ambitious student with clear, ethical, and global education pathways that turn aspirations into lasting careers.",
+    "mission": "Deliver personalised, student-first guidance and trusted institutional partnerships through transparent processes and dedicated mentorship."
+  },
+  "contact": {
+    "primaryPhone": "+91 7600 330 170",
+    "whatsappNumber": "+91 7600 330 170",
+    "primaryEmail": "connect@mystoryabroad.com",
+    "secondaryEmail": "connect@mystoryabroad.in",
+    "secondaryEmailVerified": false,
+    "officeAddress": "Urban 2, 307-310, Vasna Bhayli Main Rd, opposite IIT Ashram, Bhayli, Vadodara, Gujarat 391410",
+    "officeHours": "Mon – Sat: 10:00 AM – 6:30 PM IST",
+    "officeHoursVerified": false,
+    "placeholderNotes": "Verify secondary email (connect@mystoryabroad.in), legacy contact page phone placeholders (+91 98765 43210), and exact office hours before publishing."
+  },
+  "socialLinks": {
+    "instagram": "",
+    "linkedin": "",
+    "facebook": "",
+    "youtube": ""
+  }
+}

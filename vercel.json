@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/dashboard/admin", "destination": "/admin/login.html" },
+    { "source": "/dashboard/admin/", "destination": "/admin/login.html" }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "guides": [
+    {
+      "id": "guide-planning-checklist",
+      "title": "Study Abroad Planning Checklist",
+      "category": "Planning",
+      "summary": "A practical starting list for courses, destinations, deadlines, documents and budgets.",
+      "linkUrl": "contact/index.html",
+      "readTime": "5 min read",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "guide-shortlist-universities",
+      "title": "How to Shortlist Universities",
+      "category": "Admissions",
+      "summary": "Compare programme fit, entry criteria, costs, location and future opportunities.",
+      "linkUrl": "destinations/index.html",
+      "readTime": "6 min read",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "guide-sop-lor-prep",
+      "title": "SOP & LOR Preparation",
+      "category": "Documents",
+      "summary": "Understand what to organise before drafting personal statements and requesting recommendations.",
+      "linkUrl": "student-services/index.html",
+      "readTime": "7 min read",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "guide-english-tests",
+      "title": "IELTS, PTE & TOEFL Basics",
+      "category": "Test Prep",
+      "summary": "Explore common English proficiency tests and questions to ask your target institution.",
+      "linkUrl": "student-services/index.html",
+      "readTime": "5 min read",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "guide-scholarships-budgeting",
+      "title": "Scholarships & Budgeting",
+      "category": "Funding",
+      "summary": "Build a realistic budget and research eligible funding opportunities.",
+      "linkUrl": "contact/index.html",
+      "readTime": "6 min read",
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "guide-visa-checklist",
+      "title": "Visa Documentation Checklist",
+      "category": "Visas",
+      "summary": "Organise requirements early and confirm the latest official visa guidance.",
+      "linkUrl": "contact/index.html",
+      "readTime": "8 min read",
+      "visible": true,
+      "order": 6
+    },
+    {
+      "id": "guide-pre-departure",
+      "title": "Pre-Departure Essentials",
+      "category": "Travel",
+      "summary": "Plan accommodation research, travel documents, arrival logistics and orientation.",
+      "linkUrl": "student-services/index.html",
+      "readTime": "5 min read",
+      "visible": true,
+      "order": 7
+    },
+    {
+      "id": "guide-career-readiness",
+      "title": "Career Readiness Abroad",
+      "category": "Careers",
+      "summary": "Prepare your CV, professional profile and internship-search approach.",
+      "linkUrl": "student-services/index.html",
+      "readTime": "6 min read",
+      "visible": true,
+      "order": 8
+    },
+    {
+      "id": "guide-destination-comparison",
+      "title": "Destination Comparison Guide",
+      "category": "Destinations",
+      "summary": "Review academic fit, living costs, course options and student support by country.",
+      "linkUrl": "destinations/index.html",
+      "readTime": "7 min read",
+      "visible": true,
+      "order": 9
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-start-planning",
+      "page": "both",
+      "question": "When should I start planning to study abroad?",
+      "answer": "Start early enough to research programmes, test requirements, application deadlines and financial planning. Exact timelines depend on your destination and intake.",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "faq-university-selection",
+      "page": "both",
+      "question": "Can MSA help me choose a country and university?",
+      "answer": "Yes. MSA's student counselling approach helps you compare programmes and destinations based on your goals, academic profile, budget and preferences.",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "faq-english-tests",
+      "page": "student-services",
+      "question": "Do all universities require IELTS, PTE or TOEFL?",
+      "answer": "No. English-language requirements differ by institution, programme and applicant profile. Check the latest official admissions requirements.",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "faq-scholarships",
+      "page": "both",
+      "question": "Are scholarships guaranteed?",
+      "answer": "No. Scholarship eligibility and awards are decided by the funding providers and may be competitive.",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "faq-visa-rules",
+      "page": "resources",
+      "question": "Where can I verify visa rules?",
+      "answer": "Always consult the destination country's official immigration and consular websites for current requirements.",
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "faq-guarantee",
+      "page": "student-services",
+      "question": "Can MSA guarantee university admission or a student visa?",
+      "answer": "No. Admission decisions are made by universities and visa decisions by the relevant authorities.",
+      "visible": true,
+      "order": 6
+    }
+  ]
+}

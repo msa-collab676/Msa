@@ -1,0 +1,226 @@
+{
+  "services": [
+    {
+      "id": "svc-ss-counselling",
+      "category": "student",
+      "title": "Career & Course Counselling",
+      "summary": "Explore academic interests, career goals, suitable programmes and destinations with one-to-one guidance.",
+      "features": ["One-to-one profile review", "Career-aligned course mapping", "Parent & student consultation"],
+      "icon": "compass",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "svc-ss-admissions",
+      "category": "student",
+      "title": "University Selection & Admissions",
+      "summary": "Build a thoughtful university shortlist, understand entry requirements and plan your applications and deadlines.",
+      "features": ["Balanced shortlist creation", "Entry criteria review", "Application deadline tracking"],
+      "icon": "building",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "svc-ss-tests",
+      "category": "student",
+      "title": "IELTS, PTE & TOEFL Guidance",
+      "summary": "Understand language-test requirements, choose a suitable exam and plan your preparation strategy.",
+      "features": ["Exam selection advice", "Diagnostic mock feedback", "Target band planning"],
+      "icon": "award",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "svc-ss-sop",
+      "category": "student",
+      "title": "SOP, LOR & Application Support",
+      "summary": "Get structured guidance for statements of purpose, recommendation requests, resumes and supporting documents.",
+      "features": ["SOP structuring & review", "LOR briefing checklist", "Academic CV polishing"],
+      "icon": "file-text",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "svc-ss-funding",
+      "category": "student",
+      "title": "Scholarships & Education Funding",
+      "summary": "Identify potential scholarships, understand eligibility and review education funding options where available.",
+      "features": ["Scholarship discovery", "Budget planning", "Education loan guidance"],
+      "icon": "wallet",
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "svc-ss-visa",
+      "category": "student",
+      "title": "Visa Documentation Guidance",
+      "summary": "Understand relevant visa procedures, document checklists, timelines and interview preparation needs.",
+      "features": ["Document checklist review", "Financial proof check", "Mock visa interview prep"],
+      "icon": "shield",
+      "visible": true,
+      "order": 6
+    },
+    {
+      "id": "svc-ss-travel",
+      "category": "student",
+      "title": "Travel & Pre-Departure",
+      "summary": "Prepare for departure with travel checklists, packing guidance and essential arrival information.",
+      "features": ["Packing & flight tips", "Forex & SIM guidance", "Pre-departure briefing"],
+      "icon": "plane",
+      "visible": true,
+      "order": 7
+    },
+    {
+      "id": "svc-ss-accommodation",
+      "category": "student",
+      "title": "Accommodation & Settling In",
+      "summary": "Learn how to assess housing options, student services and practical next steps for adjusting abroad.",
+      "features": ["On-campus vs off-campus", "Safety & commute checklist", "Local settling-in tips"],
+      "icon": "home",
+      "visible": true,
+      "order": 8
+    },
+    {
+      "id": "svc-ss-career",
+      "category": "student",
+      "title": "Career & Internship Readiness",
+      "summary": "Explore employability planning, CV preparation, internship search strategies and career resources.",
+      "features": ["International CV format", "LinkedIn optimisation", "Internship search roadmap"],
+      "icon": "briefcase",
+      "visible": true,
+      "order": 9
+    },
+    {
+      "id": "svc-inst-market-entry",
+      "category": "institutional",
+      "title": "India Market Entry & Representation",
+      "summary": "Explore in-country representation and local market strategies for overseas universities seeking a stronger presence in India.",
+      "features": ["In-country representation", "Regional market planning", "Long-term brand presence"],
+      "icon": "globe",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "svc-inst-recruitment",
+      "category": "institutional",
+      "title": "Student Recruitment & Outreach",
+      "summary": "Plan education fairs, school and college engagement, digital campaigns and qualified student outreach.",
+      "features": ["Education fairs & roadshows", "College outreach drives", "Qualified student enquiries"],
+      "icon": "users",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "svc-inst-partnerships",
+      "category": "institutional",
+      "title": "University & Agent Partnerships",
+      "summary": "Support institutional collaborations, agent network development, onboarding and relationship management.",
+      "features": ["Partner onboarding", "Sub-agent network support", "Relationship management"],
+      "icon": "handshake",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "svc-inst-admissions-ops",
+      "category": "institutional",
+      "title": "Admissions & Application Operations",
+      "summary": "Coordinate enquiry handling, document checks, application workflows and student communication.",
+      "features": ["Enquiry response workflows", "Document screening", "Application tracking"],
+      "icon": "layers",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "svc-inst-marketing",
+      "category": "institutional",
+      "title": "Marketing, Brand & Digital",
+      "summary": "Develop market-relevant campaigns, institutional storytelling, website content and lead-generation strategies.",
+      "features": ["Localised messaging", "Lead-gen campaigns", "Digital storytelling"],
+      "icon": "megaphone",
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "svc-inst-employability",
+      "category": "institutional",
+      "title": "Career & Employability Initiatives",
+      "summary": "Collaborate on career readiness, employer engagement, internships and student employability programmes.",
+      "features": ["Employer engagement", "Internship pipelines", "Student workshops"],
+      "icon": "trending-up",
+      "visible": true,
+      "order": 6
+    },
+    {
+      "id": "svc-inst-operations",
+      "category": "institutional",
+      "title": "Process & Operations Support",
+      "summary": "Review workflow design, reporting, coordination and scalable operational processes.",
+      "features": ["SOP & workflow design", "Structured reporting", "Team coordination"],
+      "icon": "settings",
+      "visible": true,
+      "order": 7
+    },
+    {
+      "id": "svc-inst-insights",
+      "category": "institutional",
+      "title": "Performance & Market Insights",
+      "summary": "Track outreach effectiveness, recruitment funnel indicators and market feedback for better decisions.",
+      "features": ["Outreach reporting", "Regional trend feedback", "Funnel review"],
+      "icon": "bar-chart",
+      "visible": true,
+      "order": 8
+    },
+    {
+      "id": "svc-inst-events",
+      "category": "institutional",
+      "title": "Campus Engagement & Events",
+      "summary": "Coordinate seminars, information sessions, webinars and student-facing institutional activities.",
+      "features": ["Seminars & discovery days", "Virtual info sessions", "Alumni panels"],
+      "icon": "calendar",
+      "visible": true,
+      "order": 9
+    }
+  ],
+  "team": [
+    {
+      "id": "team-sumeet-tembe",
+      "name": "Mr. Sumeet Tembe",
+      "role": "Executive Director",
+      "qualification": "B.E. (Electrical & Electronics)",
+      "bio": "Former Asia Region Head (Australian Universities), GoI Youth Ambassador, National Youth Awardee (2014), and Founder Member of E-Plus Foundation.",
+      "photoUrl": "assets/team/team-02.jpeg",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "team-kruttika-tembe",
+      "name": "Ms. Kruttika Tembe",
+      "role": "Director & Head — Overseas Admissions",
+      "qualification": "B.E. (Chemical)",
+      "bio": "Leads overseas admissions, compliance, and partner university workflows across Australia, the UK, Canada, the USA, and Europe.",
+      "photoUrl": "assets/team/team-03.jpeg",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "team-gopal-tembe",
+      "name": "Dr. Gopal Tembe",
+      "role": "Director & Advisor",
+      "qualification": "Ph.D., MBA",
+      "bio": "Chairman of E-Plus Foundation and former Asst. VP (R&D), Reliance Industries Ltd., guiding academic standards and mentorship.",
+      "photoUrl": "assets/team/team-04.jpeg",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "team-yashaswini-tembe",
+      "name": "Smt. Yashaswini Tembe",
+      "role": "Director & Advisor",
+      "qualification": "MBA",
+      "bio": "Founder Managing Trustee of E-Plus Foundation, Vadodara; oversees student ethics, governance, and CSR training.",
+      "photoUrl": "assets/team/team-05.jpeg",
+      "visible": true,
+      "order": 4
+    }
+  ]
+}

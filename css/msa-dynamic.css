@@ -1,0 +1,91 @@
+/* Scoped styles for optional dynamic sections dropped onto the live MSA website.
+ * Matches My Story Abroad brand tokens without colliding with .msa-events or page CSS.
+ */
+#msa-announcement-banner {
+  background: #b90013;
+  color: #fff;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255, 195, 43, 0.35);
+}
+.msa-dyn-banner__inner {
+  width: min(1190px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 9px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  text-align: center;
+}
+.msa-dyn-banner__badge {
+  background: #ffc32b;
+  color: #061b3c;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.msa-dyn-banner__msg {
+  color: #ffffff;
+  line-height: 1.4;
+}
+.msa-dyn-banner__cta {
+  color: #ffcf4a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.msa-dyn-banner__cta:hover {
+  color: #ffffff;
+}
+
+.msa-dyn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.msa-dyn-card {
+  background: #ffffff;
+  border: 1px solid #e8e7e5;
+  border-radius: 12px;
+  padding: 20px;
+  font-family: "DM Sans", Arial, sans-serif;
+  color: #102b56;
+  box-shadow: 0 6px 20px rgba(9, 40, 91, 0.05);
+}
+.msa-dyn-card h3 {
+  font-family: "Manrope", "DM Sans", sans-serif;
+  color: #09285b;
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+.msa-dyn-card p {
+  color: #58677c;
+  line-height: 1.6;
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.msa-dyn-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #2f4363;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.msa-dyn-card--team img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.msa-dyn-role {
+  color: #c90012 !important;
+  font-weight: 700;
+  font-size: 13px !important;
+  margin-bottom: 8px !important;
+}

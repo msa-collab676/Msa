@@ -1,0 +1,267 @@
+[
+    {
+        "id":  "USA",
+        "name":  "United States",
+        "region":  "North America",
+        "title":  "Your American Education Journey Starts Here",
+        "tagline":  "Explore choice, specialisation and campus life.",
+        "description":  "The United States offers a diverse higher-education landscape, with universities and colleges spanning research, innovation, professional education and the liberal arts. Explore undergraduate and postgraduate programmes in technology, business, engineering, healthcare, sciences and creative fields. MSA can guide you in comparing institutions, understanding admission requirements, planning applications and reviewing costs and visa requirements.",
+        "subjects":  [
+                         "Computer Science, AI and Data Science",
+                         "Engineering and Robotics",
+                         "Business Administration, Finance and Economics",
+                         "Public Health and Life Sciences",
+                         "Psychology, Design and Liberal Arts"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1562774053-701939374585?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  1
+    },
+    {
+        "id":  "UK",
+        "name":  "United Kingdom",
+        "region":  "Europe",
+        "title":  "Think Globally. Study in the UK.",
+        "tagline":  "Academic tradition with contemporary learning.",
+        "description":  "The United Kingdom offers undergraduate and postgraduate programmes across established universities and specialist institutions. Many master’s programmes are shorter than comparable programmes in some other countries, although duration varies by course. MSA can help you compare universities, understand entry criteria and plan a realistic application timeline.",
+        "subjects":  [
+                         "Business, Management and MBA",
+                         "Computer Science, AI and Cybersecurity",
+                         "Engineering and Renewable Energy",
+                         "Law, International Relations and Public Policy",
+                         "Fashion, Design, Media and Communication",
+                         "Healthcare and Life Sciences"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  2
+    },
+    {
+        "id":  "Canada",
+        "name":  "Canada",
+        "region":  "North America",
+        "title":  "Build Your Future in Canada",
+        "tagline":  "Education, research and diverse student communities.",
+        "description":  "Canada offers university degrees, college diplomas and specialised programmes across a broad range of disciplines. Students can explore options based on qualifications, preferred learning environment, budget and future plans. MSA can help assess programme suitability and understand study-permit requirements. Work rights and post-study pathways depend on current rules and individual eligibility.",
+        "subjects":  [
+                         "Computer Science and Data Analytics",
+                         "Engineering and Applied Technology",
+                         "Business, Accounting and Finance",
+                         "Supply Chain and Project Management",
+                         "Health Sciences and Public Health",
+                         "Environmental Science and Sustainability"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  3
+    },
+    {
+        "id":  "Australia",
+        "name":  "Australia",
+        "region":  "Oceania",
+        "title":  "Discover Your Potential in Australia",
+        "tagline":  "Practical learning and a multicultural environment.",
+        "description":  "Australia offers undergraduate and postgraduate degrees, vocational education and specialised professional programmes. MSA can help you review course options, entry criteria, tuition and living expenses, English-language requirements and the relevant student-visa process.",
+        "subjects":  [
+                         "Information Technology and Cybersecurity",
+                         "Engineering and Construction Management",
+                         "Business, Marketing and Accounting",
+                         "Nursing, Public Health and Health Sciences",
+                         "Education and Social Sciences",
+                         "Environmental Science and Sustainability"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  4
+    },
+    {
+        "id":  "Ireland",
+        "name":  "Ireland",
+        "region":  "Europe",
+        "title":  "Make Ireland Part of Your Story",
+        "tagline":  "A European education destination with technology and research sectors.",
+        "description":  "Ireland offers higher-education opportunities across technology, business, pharmaceuticals, finance, engineering and the sciences. MSA can help compare programmes, understand admissions requirements, investigate available scholarships and prepare for application and visa processes.",
+        "subjects":  [
+                         "Computer Science, Software Engineering and AI",
+                         "Data Analytics and Business Analytics",
+                         "Pharmaceutical Science and Biotechnology",
+                         "Business, Finance and Accounting",
+                         "Engineering and Life Sciences",
+                         "Digital Marketing and Management"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1564959130747-897fb406b9af?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  5
+    },
+    {
+        "id":  "Germany",
+        "name":  "Germany",
+        "region":  "Europe",
+        "title":  "Innovate, Learn and Grow in Germany",
+        "tagline":  "Engineering, applied sciences and research-led learning.",
+        "description":  "Germany is a destination to consider for engineering, technology, applied sciences, research and business. Public and private institutions offer programmes with considerably different tuition and language requirements. MSA can help investigate English-taught and German-taught programmes, prerequisites and overall costs.",
+        "subjects":  [
+                         "Mechanical, Automotive and Electrical Engineering",
+                         "Computer Science and Artificial Intelligence",
+                         "Robotics, Automation and Mechatronics",
+                         "Business, Finance and Management",
+                         "Renewable Energy and Sustainability",
+                         "Applied Sciences and Research"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  6
+    },
+    {
+        "id":  "New Zealand",
+        "name":  "New Zealand",
+        "region":  "Oceania",
+        "title":  "Find Your Path in New Zealand",
+        "tagline":  "A focused academic experience in a distinctive setting.",
+        "description":  "New Zealand offers programmes in business, technology, agriculture, environmental science, engineering and hospitality. MSA can help compare programme structures, entry requirements, fees and living costs, and understand applicable student-visa and post-study rules.",
+        "subjects":  [
+                         "Business Management and MBA",
+                         "Information Technology and Computer Science",
+                         "Engineering and Project Management",
+                         "Agriculture and Agribusiness",
+                         "Tourism and Hospitality Management",
+                         "Finance, Analytics and Environmental Science"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  7
+    },
+    {
+        "id":  "France",
+        "name":  "France",
+        "region":  "Europe",
+        "title":  "Give Your Ambitions a French Perspective",
+        "tagline":  "Business, design, culture and international perspectives.",
+        "description":  "France offers opportunities in business, engineering, hospitality, fashion, design, culinary arts and the sciences through universities, specialised schools and business schools. MSA can help assess suitability, tuition, living costs, language and admission requirements.",
+        "subjects":  [
+                         "International Business and Management",
+                         "Luxury Brand Management and Fashion",
+                         "Hospitality, Tourism and Culinary Arts",
+                         "Engineering and Data Science",
+                         "Marketing, Communication and Design",
+                         "Finance and Sustainability"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  8
+    },
+    {
+        "id":  "Dubai",
+        "name":  "Dubai, UAE",
+        "region":  "Middle East",
+        "title":  "Explore Global Education in Dubai",
+        "tagline":  "International education in a globally connected city.",
+        "description":  "Dubai offers international branch campuses, local higher-education institutions, professional training and specialised qualifications. MSA can help compare the qualification, awarding institution, accreditation or recognition, fees and entry requirements. Study options and visa arrangements vary by institution and course.",
+        "subjects":  [
+                         "Business Administration and International Business",
+                         "Information Technology, AI and Cybersecurity",
+                         "Engineering and Project Management",
+                         "Accounting, Finance and FinTech",
+                         "Logistics and Supply Chain Management",
+                         "Hospitality, Tourism and Media"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  9
+    },
+    {
+        "id":  "Finland",
+        "name":  "Finland",
+        "region":  "Europe",
+        "title":  "Discover a New Way to Learn",
+        "tagline":  "Technology, engineering, education and sustainability.",
+        "description":  "Explore Finnish higher education in technology, engineering, computer science, game development, education and sustainability. MSA can help compare English-taught programmes, tuition, scholarship options and admission requirements.",
+        "subjects":  [
+                         "ICT",
+                         "Game Development",
+                         "Data Science",
+                         "Engineering",
+                         "Education",
+                         "Environmental Science"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  10
+    },
+    {
+        "id":  "Italy",
+        "name":  "Italy",
+        "region":  "Europe",
+        "title":  "Where Creativity Meets Opportunity",
+        "tagline":  "Design, fashion, architecture and more.",
+        "description":  "Discover programmes in design, fashion, architecture, business, engineering and the arts. MSA can help explore university and specialist-school options, language requirements, application documents and funding opportunities.",
+        "subjects":  [
+                         "Fashion Design",
+                         "Architecture",
+                         "Luxury Management",
+                         "Engineering",
+                         "Business",
+                         "Art and Design"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  11
+    },
+    {
+        "id":  "Netherlands",
+        "name":  "Netherlands",
+        "region":  "Europe",
+        "title":  "Think International. Study in the Netherlands.",
+        "tagline":  "Research universities and universities of applied sciences.",
+        "description":  "Explore programmes in business, technology, engineering, logistics and sustainability at Dutch research universities and universities of applied sciences. MSA can guide you through programme selection, academic requirements and financial planning.",
+        "subjects":  [
+                         "Business",
+                         "AI",
+                         "Computer Science",
+                         "Engineering",
+                         "Logistics",
+                         "Agriculture and Sustainability"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1534351590666-13e3e9a6e9f6?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  12
+    },
+    {
+        "id":  "Singapore",
+        "name":  "Singapore",
+        "region":  "Asia",
+        "title":  "A Global Learning Experience in Asia",
+        "tagline":  "A connected regional business and technology hub.",
+        "description":  "Explore international education in a highly connected regional business and technology hub. Compare university programmes, specialised degrees and entry requirements to find an option suited to your goals.",
+        "subjects":  [
+                         "Business",
+                         "Finance",
+                         "FinTech",
+                         "Computing",
+                         "Engineering",
+                         "Logistics and Supply Chain Management"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  13
+    },
+    {
+        "id":  "Hong Kong",
+        "name":  "Hong Kong",
+        "region":  "Asia",
+        "title":  "Connect Your Education to the World",
+        "tagline":  "Internationally oriented learning and professional fields.",
+        "description":  "Discover higher-education opportunities in business, finance, technology, engineering and other internationally oriented fields. MSA can help investigate suitable institutions, programme requirements, costs and application timelines.",
+        "subjects":  [
+                         "Finance",
+                         "Business Analytics",
+                         "Computer Science",
+                         "Engineering",
+                         "FinTech",
+                         "Logistics"
+                     ],
+        "image":  "https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format\u0026fit=crop\u0026w=1100\u0026q=80",
+        "visible":  true,
+        "order":  14
+    }
+]

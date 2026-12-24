@@ -4,7 +4,7 @@ deployment:
     - export DEPLOYPATH=/home/mystoryabroadcom/public_html/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -f index.html $DEPLOYPATH
-    - /bin/cp -Rf about assets contact destinations institutional-services resources student-services testimonials $DEPLOYPATH
+    - /bin/cp -Rf about assets contact destinations institutional-services resources student-services testimonials admin dashboard css js data $DEPLOYPATH
     - /bin/mkdir -p ${DEPLOYPATH}events
     - /bin/cp -f events/index.html events/event.html ${DEPLOYPATH}events/
     - /bin/cp -Rf events/assets events/css events/data events/events events/js ${DEPLOYPATH}events/

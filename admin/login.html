@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Login | My Story Abroad</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css?v=3" />
+</head>
+<body class="login-page">
+  <main class="login-shell" aria-labelledby="login-heading">
+    <!-- Left Branded Hero Panel matching live website -->
+    <aside class="login-aside">
+      <div>
+        <div class="login-brand" style="margin-bottom:28px;">
+          <img src="../assets/msa-logo.png" alt="My Story Abroad logo" onerror="this.style.display='none'" />
+          <div>
+            <strong style="color:#fff;">My Story Abroad</strong>
+            <span style="color:#cfe99d;">Admin Portal</span>
+          </div>
+        </div>
+        <span class="kicker">Owner Control Center</span>
+        <h2>Your Story. Your World. Managed Simply.</h2>
+        <p>Update events, study destinations, video testimonials, guides, services, team profiles, and student enquiries from one clean workspace.</p>
+        <ul class="login-points">
+          <li>No coding needed — clean plain-English forms</li>
+          <li>Protected by Supabase Free Tier Auth &amp; RLS</li>
+          <li>Works offline with automatic backup exports</li>
+        </ul>
+      </div>
+      <div style="font-size:12px;color:#b7d8d5;">
+        mystoryabroad.com &middot; Secure Admin Area
+      </div>
+    </aside>
+
+    <!-- Right Sign-In Form -->
+    <section class="login-panel">
+      <span class="kicker">Sign In</span>
+      <h1 id="login-heading" style="font-size:24px;margin-bottom:6px;">Admin Login</h1>
+      <p class="login-sub" style="margin-bottom:18px;">Sign in with your Supabase admin email and password to manage the website.</p>
+
+      <div id="login-mode-banner" class="alert alert-info" hidden></div>
+      <div id="login-error" class="alert alert-danger" role="alert" hidden></div>
+
+      <form id="login-form" novalidate>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="email">Admin Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="admin@mystoryabroad.com" required />
+        </div>
+
+        <div class="field" style="margin-bottom:16px;">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button id="login-submit" type="submit" class="btn btn-primary" style="width:100%;padding:13px 18px;">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Admin Login</span>
+        </button>
+      </form>
+
+      <div id="local-mode-wrap" hidden>
+        <div class="login-divider">Database not connected yet?</div>
+        <a href="index.html" class="btn btn-secondary" style="width:100%;padding:12px 18px;">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Open Preview Mode (No Database)</span>
+        </a>
+      </div>
+
+      <div class="login-footer">
+        <a href="../index.html" class="btn btn-ghost btn-sm">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Back to Main Website</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import {
+      isSupabaseConfigured,
+      signInAdmin,
+      observeAuth,
+      checkIsAdmin,
+      signOutAdmin
+    } from "../js/supabase-service.js?v=2";
+
+    const form = document.getElementById("login-form");
+    const submitBtn = document.getElementById("login-submit");
+    const errorBox = document.getElementById("login-error");
+    const modeBanner = document.getElementById("login-mode-banner");
+    const localWrap = document.getElementById("local-mode-wrap");
+    const pwInput = document.getElementById("password");
+    const pwToggle = document.getElementById("pw-toggle");
+
+    pwToggle.addEventListener("click", () => {
+      const showing = pwInput.type === "text";
+      pwInput.type = showing ? "password" : "text";
+      pwToggle.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+    });
+
+    function showError(msg) { errorBox.textContent = msg; errorBox.hidden = false; }
+    function clearError() { errorBox.hidden = true; errorBox.textContent = ""; }
+
+    if (!isSupabaseConfigured()) {
+      modeBanner.innerHTML = "<strong>Supabase Not Connected Yet:</strong> Paste your free Supabase URL &amp; anon key into <code>js/config.js</code> to activate live Admin Login. You can open Preview Mode below right now.";
+      modeBanner.hidden = false;
+      localWrap.hidden = false;
+      submitBtn.disabled = true;
+    } else {
+      observeAuth(async (user) => {
+        if (!user) return;
+        const ok = await checkIsAdmin(user.id);
+        if (ok) window.location.href = "index.html";
+        else {
+          showError(`This account is signed in, but user ID "${user.id}" is not added to the "admins" table in Supabase yet.`);
+          await signOutAdmin();
+        }
+      });
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+      const email = form.email.value.trim();
+      const password = pwInput.value;
+      if (!email || !password) {
+        showError("Please enter both your admin email and password.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.querySelector("span").textContent = "Signing in...";
+      try {
+        const user = await signInAdmin(email, password);
+        const ok = await checkIsAdmin(user.id);
+        if (!ok) {
+          await signOutAdmin();
+          showError(`Access denied. Add user ID "${user.id}" to table "public.admins" in Supabase to authorize this account.`);
+          return;
+        }
+        window.location.href = "index.html";
+      } catch (err) {
+        console.error("[MSA Login] Sign-in failed:", err);
+        showError(err.message || "Sign-in failed. Check your email, password, and Supabase config.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.querySelector("span").textContent = "Admin Login";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+[
+  {
+    "id": "story-unnati-prajapati",
+    "name": "Unnati Prajapati",
+    "group": "UK",
+    "flag": "🇬🇧",
+    "headline": "Discovered MSA through her college group and attended the World Education Maha Fair. After joining MSA's IELTS classes and working closely with Gira Lalwani and Director Sumeet Tembe, Unnati secured admission and her UK Student Visa for the Master of Research (MRes) in Physics at Nottingham Trent University.",
+    "dur": "0:39",
+    "orient": "portrait",
+    "src": "testimonials/videos/unnati-prajapati.mp4",
+    "poster": "testimonials/videos/unnati-prajapati.jpg",
+    "youtubeUrl": "",
+    "facts": [
+      ["Destination", "United Kingdom"],
+      ["University", "Nottingham Trent University"],
+      ["Program", "M.Res Physics"]
+    ],
+    "visible": true,
+    "order": 1
+  },
+  {
+    "id": "story-aditya-arya",
+    "name": "Aditya Arya",
+    "group": "Australia",
+    "flag": "🇦🇺",
+    "headline": "Transitioning from a software developer role into data and business analytics, Aditya chose MSA based on strong reviews. MSA guided him end-to-end — from document checks and applications to interview prep — helping him secure his Australia visa for the Master of Business Analytics & Master of Information System Management at Macquarie University.",
+    "dur": "1:00",
+    "orient": "landscape",
+    "src": "testimonials/videos/aditya-arya.mp4",
+    "poster": "testimonials/videos/aditya-arya.jpg",
+    "youtubeUrl": "",
+    "facts": [
+      ["Destination", "Australia"],
+      ["University", "Macquarie University"],
+      ["Program", "Master of Business Analytics"]
+    ],
+    "visible": true,
+    "order": 2
+  },
+  {
+    "id": "story-neel-shah",
+    "name": "Neel Shah",
+    "group": "UK",
+    "flag": "🇬🇧",
+    "headline": "Coming from a Gujarati-medium background with a B.Sc. (Hons) in Physics from MSU Vadodara (2025), Neel boosted his English and IELTS score under Seema Madam and Deepak Sir. Guided by Gira Madam, Jacqueline Madam, Director Sumeet Sir, and Kritika Madam, he secured his M.Sc. Physics admission at the University of Hertfordshire, UK — with budget-aligned shortlisting, education loan help, and end-to-end visa support.",
+    "dur": "2:29",
+    "orient": "portrait",
+    "src": "testimonials/videos/neel-shah.mp4",
+    "poster": "testimonials/videos/neel-shah.jpg",
+    "youtubeUrl": "",
+    "facts": [
+      ["Destination", "United Kingdom"],
+      ["University", "University of Hertfordshire"],
+      ["Program", "Theoretical Physics with Advanced Research"]
+    ],
+    "visible": true,
+    "order": 3
+  },
+  {
+    "id": "story-shashank-airani",
+    "name": "Shashank Airani",
+    "group": "UK",
+    "flag": "🇬🇧",
+    "headline": "A BCA graduate from Pune aspiring to build a career in sports, Shashank discovered MSA online and completed his entire counselling, course selection, education loan, documentation, and UK visa process remotely — securing admission to Manchester Metropolitan University for M.Sc. Sport Business with assured onshore support.",
+    "dur": "2:41",
+    "orient": "landscape",
+    "src": "testimonials/videos/shashank-airani.mp4",
+    "poster": "",
+    "youtubeUrl": "",
+    "facts": [
+      ["Destination", "United Kingdom"],
+      ["University", "Manchester Metropolitan University"],
+      ["Program", "Master of Science Sport Business"]
+    ],
+    "visible": true,
+    "order": 4
+  },
+  {
+    "id": "story-isha-ghatate",
+    "name": "Isha Ghatate",
+    "group": "Australia",
+    "flag": "🇦🇺",
+    "headline": "Transitioning from a different academic background to match her family business goals, Isha completed her entire journey online with MSA — from IELTS prep with Padma Ma'am and alumni connections to education loan and visa support — and is now thriving at Deakin University, Australia, having completed her first trimester with High Distinction.",
+    "dur": "2:49",
+    "orient": "landscape",
+    "src": "testimonials/videos/isha-ghatate.mp4",
+    "poster": "",
+    "youtubeUrl": "",
+    "facts": [
+      ["Destination", "Australia"],
+      ["University", "Deakin University"],
+      ["Program", "Master of Sustainability (Professional)"]
+    ],
+    "visible": true,
+    "order": 5
+  },
+  {
+    "id": "story-sharath-pillai",
+    "name": "Sharath Pillai",
+    "group": "Canada",
+    "flag": "🇨🇦",
+    "headline": "After applying for his wife's student visa for the September intake, Sharath received his Canada Dependent Visa / Work Permit approval smoothly with guidance from Sumeet, Jacqueline, and the MSA team.",
+    "dur": "0:22",
+    "orient": "landscape",
+    "src": "testimonials/videos/sharath-pillai.mp4",
+    "poster": "testimonials/videos/sharath-pillai.jpg",
+    "youtubeUrl": "",
+    "facts": [
+      ["Destination", "Canada"],
+      ["University", "N/A"],
+      ["Program", "Dependent Visa"]
+    ],
+    "visible": true,
+    "order": 6
+  },
+  {
+    "id": "story-zimmy-shah",
+    "name": "Zimmy Shah",
+    "group": "Australia",
+    "flag": "🇦🇺",
+    "headline": "From Anand District, Zimmy discovered MSA at her college campus after being selected in Australia's Ballot Visa (Subclass 462) draw. Guided by Sumeet Tembe Sir, Jacqueline Ma'am, and the MSA team, she received her Australia Subclass 462 visa in just 45 days.",
+    "dur": "0:55",
+    "orient": "portrait",
+    "src": "testimonials/videos/zimmy-shah.mp4",
+    "poster": "",
+    "youtubeUrl": "",
+    "facts": [
+      ["Destination", "Australia"],
+      ["University", "N/A"],
+      ["Program", "Subclass 462 Visa"]
+    ],
+    "visible": true,
+    "order": 7
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "internship-inauguration-ceremony",
+    "name": "Internship Inauguration Ceremony",
+    "date": "2026-12-01",
+    "tag": "Past Highlights",
+    "type": "in-person",
+    "image": "events/assets/events/internship-inauguration-ceremony/cover.jpeg",
+    "videoUrl": "events/assets/events/internship-inauguration-ceremony/videos/inauguration-ceremony.mp4",
+    "desc": "The Internship Inauguration Ceremony was organized by My Story Abroad and supported by E Plus Foundation.",
+    "meta": [
+      [
+        "pin",
+        "Swami Vivekanand Auditorium"
+      ],
+      [
+        "people",
+        "Organized by My Story Abroad (MSA) · Supported by E Plus Foundation"
+      ]
+    ],
+    "cta": "View Event",
+    "url": "events/events/internship-inauguration-ceremony/",
+    "status": "published",
+    "order": 1
+  }
+]
