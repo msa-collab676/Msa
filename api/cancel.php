@@ -52,6 +52,25 @@ $nowStr = (new DateTimeImmutable('now', new DateTimeZone(MSA_TIMEZONE)))->format
 $upd = $pdo->prepare("UPDATE meetings SET status = 'cancelled', cancelled_by = :by, cancelled_at = :at WHERE id = :id");
 $upd->execute([':by' => $cancelledBy, ':at' => $nowStr, ':id' => $meeting['id']]);
 
+$payload = json_encode([
+    'ok' => true,
+    'already_cancelled' => false,
+]);
+
+ignore_user_abort(true);
+header('Connection: close');
+header('Content-Length: ' . strlen($payload));
+echo $payload;
+if (function_exists('ob_get_level')) {
+    while (ob_get_level() > 0) { @ob_end_flush(); }
+}
+@flush();
+if (function_exists('litespeed_finish_request')) {
+    litespeed_finish_request();
+} elseif (function_exists('fastcgi_finish_request')) {
+    fastcgi_finish_request();
+}
+
 $icsCancel = msa_build_ics($meeting, 'CANCEL');
 $slotLabel = msa_format_slot_label($meeting['meeting_time']);
 $note = "Cancelled by: {$cancelledBy}. This time slot has been cleared on the MSA calendar.";
@@ -71,11 +90,5 @@ $repHtml = msa_email_card(
     $note
 );
 
-$userSent = msa_send_email($meeting['email'], "MSA Meeting Cancelled: {$meeting['meeting_date']} at {$slotLabel}", $userHtml, $icsCancel, 'CANCEL');
-$repSent = msa_send_email(MSA_REP_EMAIL, "MSA Meeting Cancelled: {$meeting['name']} ({$meeting['meeting_date']} {$slotLabel})", $repHtml, $icsCancel, 'CANCEL');
-
-echo json_encode([
-    'ok' => true,
-    'already_cancelled' => false,
-    'mail_sent' => ['user' => $userSent, 'representative' => $repSent],
-]);
+msa_send_email($meeting['email'], "MSA Meeting Cancelled: {$meeting['meeting_date']} at {$slotLabel}", $userHtml, $icsCancel, 'CANCEL');
+msa_send_email(MSA_REP_EMAIL, "MSA Meeting Cancelled: {$meeting['name']} ({$meeting['meeting_date']} {$slotLabel})", $repHtml, $icsCancel, 'CANCEL');

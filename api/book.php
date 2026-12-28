@@ -111,24 +111,8 @@ $meeting = [
     'meeting_link' => $meetingLink,
 ];
 
-$ics = msa_build_ics($meeting, 'REQUEST');
 $slotLabel = msa_format_slot_label($time);
-
-$userHtml = msa_email_card(
-    'Meeting Confirmed',
-    'Your 30-minute consultation with My Story Abroad (MSA) is confirmed. A calendar invite (.ics) is attached, and you will receive reminders 1 day and 30 minutes before the meeting.',
-    $meeting
-);
-$repHtml = msa_email_card(
-    'New Meeting Scheduled',
-    "A new 30-minute consultation has been booked by {$name}. The calendar invite (.ics) is attached.",
-    $meeting
-);
-
-$userSent = msa_send_email($email, "MSA Meeting Confirmed: {$date} at {$slotLabel}", $userHtml, $ics, 'REQUEST');
-$repSent = msa_send_email(MSA_REP_EMAIL, "New MSA Meeting Booked: {$name} ({$date} {$slotLabel})", $repHtml, $ics, 'REQUEST');
-
-echo json_encode([
+$payload = json_encode([
     'ok' => true,
     'booking' => [
         'date' => $date,
@@ -141,5 +125,34 @@ echo json_encode([
         'meeting_link' => $meetingLink,
         'cancel_url' => 'cancel.php?token=' . urlencode($cancelToken),
     ],
-    'mail_sent' => ['user' => $userSent, 'representative' => $repSent],
 ]);
+
+// Flush HTTP response immediately so user doesn't wait for SMTP
+ignore_user_abort(true);
+header('Connection: close');
+header('Content-Length: ' . strlen($payload));
+echo $payload;
+if (function_exists('ob_get_level')) {
+    while (ob_get_level() > 0) { @ob_end_flush(); }
+}
+@flush();
+if (function_exists('litespeed_finish_request')) {
+    litespeed_finish_request();
+} elseif (function_exists('fastcgi_finish_request')) {
+    fastcgi_finish_request();
+}
+
+$ics = msa_build_ics($meeting, 'REQUEST');
+$userHtml = msa_email_card(
+    'Meeting Confirmed',
+    'Your 30-minute consultation with My Story Abroad (MSA) is confirmed. A calendar invite (.ics) is attached, and you will receive reminders 1 day and 30 minutes before the meeting.',
+    $meeting
+);
+$repHtml = msa_email_card(
+    'New Meeting Scheduled',
+    "A new 30-minute consultation has been booked by {$name}. The calendar invite (.ics) is attached.",
+    $meeting
+);
+
+msa_send_email($email, "MSA Meeting Confirmed: {$date} at {$slotLabel}", $userHtml, $ics, 'REQUEST');
+msa_send_email(MSA_REP_EMAIL, "New MSA Meeting Booked: {$name} ({$date} {$slotLabel})", $repHtml, $ics, 'REQUEST');

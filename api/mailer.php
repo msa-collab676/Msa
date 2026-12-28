@@ -44,11 +44,12 @@ function msa_send_via_smtp(string $to, string $encodedSubject, string $rawHeader
         ],
     ]);
 
-    $fp = @stream_socket_client($host, $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $ctx);
+    $fp = @stream_socket_client($host, $errno, $errstr, 5, STREAM_CLIENT_CONNECT, $ctx);
     if (!$fp) {
         $error = "Connect failed ({$host}): {$errstr} ({$errno})";
         return false;
     }
+    stream_set_timeout($fp, 5);
 
     $greeting = trim(msa_smtp_read($fp));
     if ((int)substr($greeting, 0, 3) !== 220) {
