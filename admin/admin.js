@@ -335,7 +335,7 @@ async function loadAllData(ignoreDrafts = false) {
       loadCollection("services", "services-team.json", { basePrefix: BASE_PREFIX, extractKey: "services" }),
       loadCollection("team", "services-team.json", { basePrefix: BASE_PREFIX, extractKey: "team" }),
       loadCollection("hero_media", "hero-media.json", { basePrefix: BASE_PREFIX }),
-      loadCollection("enquiries", "enquiries.json", { basePrefix: BASE_PREFIX, sortMode: "newest" }),
+      loadCollection("enquiries", "enquiries.json", { basePrefix: BASE_PREFIX, sortMode: "newest", noFallback: state.mode === "supabase" }),
       loadSiteContent(BASE_PREFIX)
     ]);
 
@@ -1336,7 +1336,11 @@ function renderEnquiries() {
     return !q || `${e.name} ${e.email} ${e.phone} ${e.country} ${e.message}`.toLowerCase().includes(q);
   });
   if (!rows.length) {
-    el.innerHTML = `<div class="state-box"><h3>No matching enquiries</h3><p>Submissions from your website contact forms appear here automatically once Firebase is connected.</p></div>`;
+    const emptyTitle = state.enquiries.length ? "No matching enquiries" : "No enquiries yet";
+    const emptyBody = state.enquiries.length
+      ? "Try clearing your search or status filter."
+      : "New submissions from your website contact forms appear here automatically from live Supabase.";
+    el.innerHTML = `<div class="state-box"><h3>${emptyTitle}</h3><p>${emptyBody}</p></div>`;
     return;
   }
   el.innerHTML = rows.map((e) => {
@@ -1510,6 +1514,7 @@ function showAppShell(mode, userEmail) {
   const signOutLabel = document.getElementById("sign-out-label");
 
   if (mode === "supabase") {
+    clearLocalDrafts();
     pill.className = "pill pill-live";
     pillText.textContent = "Live Supabase";
     userEl.textContent = userEmail || "Admin";

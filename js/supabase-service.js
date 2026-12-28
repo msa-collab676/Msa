@@ -133,7 +133,8 @@ export async function loadCollection(tableName, fallbackFile, options = {}) {
     extractKey = null,
     onlyField = null,
     onlyValue = null,
-    sortMode = "order"
+    sortMode = "order",
+    noFallback = false
   } = options;
 
   let dbError = null;
@@ -149,7 +150,10 @@ export async function loadCollection(tableName, fallbackFile, options = {}) {
       }
     } catch (err) {
       dbError = err;
-      console.error(`[MSA Data] Error reading Supabase "${tableName}", falling back to ${fallbackFile}:`, err);
+      console.error(`[MSA Data] Error reading Supabase "${tableName}"${noFallback ? "" : `, falling back to ${fallbackFile}`}:`, err);
+    }
+    if (noFallback) {
+      return { data: [], source: "supabase", error: dbError };
     }
   }
 
