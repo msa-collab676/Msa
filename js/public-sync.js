@@ -504,10 +504,14 @@ function wireEnquiryForms() {
       statusEl.textContent = "Submitting your enquiry...";
       try {
         const res = await submitPublicEnquiry(payload);
-        statusEl.textContent = res.saved
-          ? "Thank you! Your enquiry has been received. Our team will contact you shortly."
-          : "Offline preview: Please call +91 7600 330 170 directly.";
-        if (res.saved) form.reset();
+        if (res.saved) {
+          form.reset();
+          statusEl.textContent = "Thank you! Your enquiry has been received. Redirecting to Book an Appointment...";
+          const targetUrl = `${getBasePrefix()}book-appointment.html`;
+          setTimeout(() => { window.location.href = targetUrl; }, 600);
+        } else {
+          statusEl.textContent = "Offline preview: Please call +91 7600 330 170 directly.";
+        }
       } catch (err) {
         console.error("[MSA Enquiry] Submit failed:", err);
         statusEl.textContent = err.message || "Could not submit your enquiry. Please try again.";
