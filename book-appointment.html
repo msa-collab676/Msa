@@ -488,7 +488,7 @@ body{padding-top:96px!important}
         const b = data.booking;
         statusEl.className = 'sched-status ok';
         const linkHtml = b.meeting_link ? `<br>Meeting Link: <a href="${b.meeting_link}" target="_blank" rel="noopener noreferrer" style="color:#08285c;font-weight:700;text-decoration:underline">${b.meeting_link}</a>` : '';
-        statusEl.innerHTML = `<strong>Meeting Confirmed!</strong><br>Date: ${b.date} · ${b.slot_label}${linkHtml}<br>Confirmation &amp; calendar invite sent to <strong>${b.email}</strong> and <strong>connect@mystoryabroad.com</strong>.<br><span style="display:inline-block;margin-top:6px;color:#526079">Didn't see it in your Primary inbox? Please check your <strong>Spam / Junk</strong> folder and mark it as "Not spam".</span><br><a href="${b.cancel_url}" style="color:#c90012;font-weight:700;text-decoration:underline;display:inline-block;margin-top:8px">Cancel this meeting</a>`;
+        statusEl.innerHTML = `<strong>Meeting Confirmed!</strong><br>Date: ${b.date} · ${b.slot_label}${linkHtml}<br>Confirmation &amp; calendar invite sent to <strong>${b.email}</strong> and <strong>connect@mystoryabroad.com</strong>.<br><span style="display:inline-block;margin-top:6px;color:#526079">Didn't see it in your Primary inbox?<br><strong>Please check your Spam / Junk folder and mark it as "Not spam".</strong></span><br><a href="${b.cancel_url}" style="color:#c90012;font-weight:700;text-decoration:underline;display:inline-block;margin-top:8px">Cancel this meeting</a>`;
         form.reset();
         loadSlots(selectedDate);
       }
