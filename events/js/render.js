@@ -19,15 +19,19 @@ function renderCardMarkup(event, query, index, activeCategory = 'all') {
   const isPastEvent = Boolean(event.isPast && !event.__isPastDemoSample);
   const timeOrDateDisplay = isPastEvent
     ? formatFullDate(event.date || event.startDateTime, tz)
-    : formatTimeRange(event.startDateTime, event.endDateTime, tz);
+    : (event.timeLabel || formatTimeRange(event.startDateTime, event.endDateTime, tz));
   const isLiveWebinar = event.format === 'online';
-  const ctaLabel = event.cta?.label || (isPastEvent ? 'View Event' : 'Register Now');
-  const rawCtaUrl = event.cta?.url || (isPastEvent && event.slug ? `events/${encodeURIComponent(event.slug)}/` : '#book-appointment');
+  const ctaLabel = isPastEvent
+    ? 'View Event'
+    : (event.cta?.label && event.cta.label.toLowerCase() !== 'view event' ? event.cta.label : 'Register Now');
+  const rawCtaUrl = isPastEvent
+    ? `index.html?event=${encodeURIComponent(event.slug || event.id)}`
+    : (event.cta?.url && event.cta.url !== '#book-appointment' ? event.cta.url : '../contact/index.html');
   const ctaUrl =
     isPastEvent && activeCategory === 'past' && !rawCtaUrl.startsWith('#') && !rawCtaUrl.startsWith('http')
       ? `${rawCtaUrl}${rawCtaUrl.includes('?') ? '&' : '?'}from=past`
       : rawCtaUrl;
-  const isExternal = Boolean(event.cta?.external && ctaUrl.startsWith('http'));
+  const isExternal = Boolean(!isPastEvent && /^https?:/i.test(ctaUrl));
   const isDetailNavigation = isPastEvent && !ctaUrl.startsWith('#');
 
   const titleHtml = highlightMatch(event.title, query);
@@ -133,7 +137,7 @@ function renderCardMarkup(event, query, index, activeCategory = 'all') {
                   ? 'target="_blank" rel="noopener noreferrer"'
                   : isDetailNavigation
                   ? `data-event-slug="${escapeHtml(event.slug)}"`
-                  : 'data-demo-modal="event"'
+                  : ''
               }
               data-event-title="${escapeHtml(event.title)}"
             >

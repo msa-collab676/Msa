@@ -386,54 +386,87 @@ export function downloadCsvFile(filename, headers, rows) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+export function isEventPast(row) {
+  if (!row) return false;
+  const endIso = row.endDateTime || (row.date ? `${row.date}T23:59:59+05:30` : "");
+  if (!endIso) return false;
+  const endMs = new Date(endIso).getTime();
+  return !Number.isNaN(endMs) && endMs < Date.now();
+}
+
 export function normalizeEventForHome(row) {
   const meta = Array.isArray(row.meta) ? row.meta : [];
   let image = row.image || "";
   if (image && !/^(https?:|data:|\/|events\/)/i.test(image)) {
     image = `events/${image}`;
   }
+  const slug = row.slug || row.id;
+  const isPast = isEventPast(row);
+  const rawUrl = String(row.url || "").trim();
+  const isCustomRegUrl = Boolean(rawUrl && /^https?:/i.test(rawUrl));
+  const cta = isPast
+    ? "View Event"
+    : (row.cta && row.cta.trim() && row.cta.trim().toLowerCase() !== "view event" ? row.cta.trim() : "Register Now");
+  const url = isPast
+    ? `events/index.html?event=${encodeURIComponent(slug)}`
+    : (rawUrl || "contact/index.html");
+
   return {
     id: row.id,
+    slug,
     name: row.name || row.title || "Event",
     date: row.date || "",
-    tag: row.tag || row.category || "Event",
+    tag: isPast ? "Past Event" : (row.tag || row.category || "Event"),
     type: (row.type || row.format || "other").toLowerCase(),
     image,
     desc: row.desc || row.description || "",
     meta,
-    cta: row.cta || "Register Now",
-    url: row.url || ""
+    isPast,
+    cta,
+    url,
+    external: !isPast && isCustomRegUrl
   };
 }
 
 export function normalizeEventForEventsPage(row) {
   const dateStr = row.date || "2026-12-31";
   const startIso = row.startDateTime || `${dateStr}T10:00:00+05:30`;
-  const endIso = row.endDateTime || `${dateStr}T13:00:00+05:30`;
+  const endIso = row.endDateTime || `${dateStr}T23:59:59+05:30`;
   const meta = Array.isArray(row.meta) ? row.meta : [];
   const pinRow = meta.find((m) => Array.isArray(m) && m[0] === "pin");
   const peopleRow = meta.find((m) => Array.isArray(m) && m[0] === "people");
+  const clockRow = meta.find((m) => Array.isArray(m) && m[0] === "clock");
   const venue = row.venue || (pinRow ? pinRow[1] : "MSA Centre, Vadodara");
+  const slug = row.slug || row.id;
+
   let imgSrc = row.image || "";
   if (imgSrc.startsWith("events/")) imgSrc = imgSrc.slice("events/".length);
-  let ctaUrl = row.url || "#book-appointment";
-  if (ctaUrl.startsWith("events/")) ctaUrl = ctaUrl.slice("events/".length);
-  const isExternal = /^https?:/i.test(ctaUrl);
-  const endMs = new Date(endIso).getTime();
-  const isPast = row.eventTiming === "past" || (!Number.isNaN(endMs) && endMs < Date.now() && row.eventTiming !== "upcoming");
+
+  const isPast = isEventPast(row);
+  const rawUrl = String(row.url || "").trim();
+  const regUrl = rawUrl ? (rawUrl.startsWith("events/") ? rawUrl.slice("events/".length) : rawUrl) : "../contact/index.html";
+  const ctaUrl = isPast
+    ? `index.html?event=${encodeURIComponent(slug)}`
+    : regUrl;
+  const isExternal = !isPast && /^https?:/i.test(ctaUrl);
+  const ctaLabel = isPast
+    ? "View Event"
+    : (row.cta && row.cta.trim() && row.cta.trim().toLowerCase() !== "view event" ? row.cta.trim() : "Register Now");
 
   return {
     id: row.id,
-    slug: row.slug || row.id,
+    slug,
     title: row.name || row.title || "Event",
     date: dateStr,
     type: row.tag || row.type || "Event",
     format: (row.type || "in-person").toLowerCase(),
-    category: row.tag || (isPast ? "Past Highlights" : "Upcoming"),
+    category: isPast ? "Past Highlights" : (row.tag || "Upcoming"),
     status: isPast ? "past" : "upcoming",
+    isPast,
     startDateTime: startIso,
     endDateTime: endIso,
     timezone: "Asia/Kolkata",
+    timeLabel: clockRow ? clockRow[1] : "",
     venue,
     location: {
       name: venue,
@@ -452,7 +485,7 @@ export function normalizeEventForEventsPage(row) {
       ? [{ src: row.videoUrl.replace(/^events\//, ""), title: row.name || "Event Highlight" }]
       : [],
     cta: {
-      label: row.cta || "Register Now",
+      label: ctaLabel,
       url: ctaUrl,
       external: isExternal
     },

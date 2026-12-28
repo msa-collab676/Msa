@@ -295,6 +295,47 @@
     <span class="msa-whatsapp__badge" aria-hidden="true">1</span>
   </a>
 
-  <script type="module" src="js/event-detail.js"></script>
+  <script type="module">
+    import { loadCollection, normalizeEventForEventsPage } from '../js/supabase-service.js?v=7';
+
+    (async function () {
+      try {
+        var res = await loadCollection('events', 'events.json', {
+          basePrefix: '../',
+          onlyField: 'status',
+          onlyValue: 'published'
+        });
+        if (res.source === 'supabase') {
+          var fallbackPhotos = {};
+          try {
+            var localRes = await fetch('./data/events.json', { cache: 'no-cache' });
+            if (localRes.ok) {
+              var localArr = await localRes.json();
+              if (Array.isArray(localArr)) {
+                localArr.forEach(function (item) {
+                  if (item && item.id) fallbackPhotos[item.id] = item;
+                });
+              }
+            }
+          } catch (e) { console.warn('[MSA Event Detail] Local fallback photo lookup skipped:', e); }
+          window.__MSA_EVENTS_DATA__ = res.data.map(function (row) {
+            var norm = normalizeEventForEventsPage(row);
+            var extra = fallbackPhotos[row.id];
+            if (extra) {
+              if (!norm.photos.length && Array.isArray(extra.photos)) norm.photos = extra.photos;
+              if (!norm.videos.length && Array.isArray(extra.videos)) norm.videos = extra.videos;
+            }
+            return norm;
+          });
+        }
+      } catch (err) {
+        console.error('[MSA Event Detail] Failed to load live Supabase events:', err);
+      }
+      var script = document.createElement('script');
+      script.type = 'module';
+      script.src = 'js/event-detail.js?v=7';
+      document.body.appendChild(script);
+    })();
+  </script>
 </body>
 </html>

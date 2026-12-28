@@ -16,13 +16,14 @@ import {
   saveSiteContentDoc,
   persistCollectionOrder,
   uploadImageToCloudinary,
+  isEventPast,
   loadLocalDrafts,
   saveLocalDrafts,
   clearLocalDrafts,
   downloadJsonFile,
   downloadCsvFile,
   validateBackupObject
-} from "../js/supabase-service.js?v=6";
+} from "../js/supabase-service.js?v=7";
 
 const BASE_PREFIX = "../";
 
@@ -455,6 +456,8 @@ function renderEvents() {
   listEl.innerHTML = rows.map((ev) => {
     const idx = state.events.findIndex((x) => x.id === ev.id);
     const pub = (ev.status || "published") === "published";
+    const past = isEventPast(ev);
+    const metaSummary = Array.isArray(ev.meta) ? ev.meta.map((m) => esc(m[1])).filter(Boolean).join(" &middot; ") : "";
     return `
       <article class="item-card">
         <div class="item-thumb">${ev.image ? `<img src="${esc(resolveSrc(ev.image))}" alt="${esc(ev.name)}" loading="lazy" onerror="this.remove()" />` : SVG.image}</div>
@@ -462,15 +465,19 @@ function renderEvents() {
           <div class="item-title-row">
             <span class="item-title">${esc(ev.name)}</span>
             <span class="pill ${pub ? "pill-live" : "pill-draft"}">${pub ? "Published" : "Draft"}</span>
-            <span class="pill pill-teal">${esc(ev.tag || ev.type || "Event")}</span>
+            <span class="pill ${past ? "pill-warn" : "pill-teal"}">${past ? "Past → View Event" : "Upcoming → Register Now"}</span>
           </div>
           <p class="item-desc">${esc(ev.desc)}</p>
-          <div class="item-meta"><span><strong>Date:</strong> ${esc(ev.date || "TBD")}</span></div>
+          <div class="item-meta">
+            <span><strong>Date:</strong> ${esc(ev.date || "TBD")}</span>
+            ${metaSummary ? `<span>${metaSummary}</span>` : ""}
+          </div>
         </div>
         <div class="item-actions">
+          <a class="btn-icon" title="Preview Event Details" href="../events/index.html?event=${encodeURIComponent(ev.id)}" target="_blank" rel="noopener noreferrer">${SVG.eye}</a>
           <button class="btn-icon" title="Move Up" data-ev="up" data-id="${esc(ev.id)}" ${idx === 0 ? "disabled" : ""}>${SVG.up}</button>
           <button class="btn-icon" title="Move Down" data-ev="down" data-id="${esc(ev.id)}" ${idx === state.events.length - 1 ? "disabled" : ""}>${SVG.down}</button>
-          <button class="btn-icon" title="${pub ? "Hide (Draft)" : "Publish"}" data-ev="toggle" data-id="${esc(ev.id)}">${pub ? SVG.eye : SVG.eyeOff}</button>
+          <button class="btn-icon" title="${pub ? "Hide (Draft)" : "Publish"}" data-ev="toggle" data-id="${esc(ev.id)}">${pub ? SVG.eyeOff : SVG.eye}</button>
           <button class="btn-icon" title="Duplicate" data-ev="dup" data-id="${esc(ev.id)}">${SVG.copy}</button>
           <button class="btn-icon" title="Edit" data-ev="edit" data-id="${esc(ev.id)}">${SVG.edit}</button>
           <button class="btn-icon danger" title="Delete" data-ev="del" data-id="${esc(ev.id)}">${SVG.trash}</button>
@@ -522,6 +529,7 @@ function openEventEditor(existing) {
       <div class="field full"><label for="ev-name">Event Name *</label><input id="ev-name" type="text" required value="${esc(ev.name)}" /></div>
       <div class="field"><label for="ev-date">Date *</label><input id="ev-date" type="date" required value="${esc(ev.date)}" /></div>
       <div class="field"><label for="ev-status">Visibility</label><select id="ev-status"><option value="published" ${(ev.status || "published") === "published" ? "selected" : ""}>Published (Show on Site)</option><option value="draft" ${ev.status === "draft" ? "selected" : ""}>Draft (Hidden)</option></select></div>
+      <div class="field full"><div id="ev-auto-behavior" class="alert alert-info" style="margin:0;padding:9px 12px;font-size:12.5px;"></div></div>
       <div class="field"><label for="ev-tag">Tag Badge</label><input id="ev-tag" type="text" value="${esc(ev.tag)}" /></div>
       <div class="field"><label for="ev-type">Category</label><select id="ev-type"><option value="fair" ${ev.type === "fair" ? "selected" : ""}>Education Fair</option><option value="webinar" ${ev.type === "webinar" ? "selected" : ""}>Webinar</option><option value="ielts" ${ev.type === "ielts" ? "selected" : ""}>IELTS / Test Prep</option><option value="other" ${ev.type === "other" ? "selected" : ""}>Seminar / Other</option></select></div>
       <div class="field full"><label for="ev-desc">Description</label><textarea id="ev-desc" rows="3">${esc(ev.desc)}</textarea></div>
@@ -548,6 +556,28 @@ function openEventEditor(existing) {
     toast(existing ? "Event updated." : "Event added.", "success");
   });
   wireCloudinary("ev-image-file", "ev-image", "ev-image-preview");
+  const dateInput = document.getElementById("ev-date");
+  const behaviorEl = document.getElementById("ev-auto-behavior");
+  const ctaInput = document.getElementById("ev-cta");
+  const updateBehavior = () => {
+    if (!behaviorEl) return;
+    const dVal = dateInput.value;
+    if (!dVal) {
+      behaviorEl.innerHTML = "Pick a date to see whether visitors get <strong>View Event</strong> or <strong>Register Now</strong>.";
+      return;
+    }
+    const past = isEventPast({ date: dVal });
+    if (past) {
+      behaviorEl.innerHTML = "<strong>Past Event detected:</strong> Website will automatically show <strong>View Event &nearr;</strong> and open this event's full details view.";
+      if (ctaInput) ctaInput.placeholder = "View Event (auto for past events)";
+    } else {
+      behaviorEl.innerHTML = "<strong>Upcoming Event detected:</strong> Website will automatically show <strong>Register Now &nearr;</strong> and redirect visitors to the Registration Link below (or Contact page if blank).";
+      if (ctaInput) ctaInput.placeholder = "Register Now";
+    }
+  };
+  dateInput.addEventListener("input", updateBehavior);
+  dateInput.addEventListener("change", updateBehavior);
+  updateBehavior();
   const mw = document.getElementById("ev-meta-rows");
   const bind = () => mw.querySelectorAll(".meta-remove").forEach((b) => (b.onclick = () => b.closest(".meta-row").remove()));
   bind();

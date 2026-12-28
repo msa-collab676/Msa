@@ -818,7 +818,7 @@ function closeModal(){document.getElementById('modal').classList.remove('open');
 })();
 </script>
 <script type="module">
-import { loadCollection, loadSiteContent, normalizeEventForHome, submitPublicEnquiry } from "./js/supabase-service.js?v=4";
+import { loadCollection, loadSiteContent, normalizeEventForHome, submitPublicEnquiry } from "./js/supabase-service.js?v=7";
 
 function setupInfiniteDestCarousel() {
   const track = document.getElementById("destCarouselTrack");
@@ -1095,10 +1095,14 @@ setupInfiniteDestCarousel();
           evGrid.appendChild(empty);
         } else {
           const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+          const evIcons = { pin: "📍", clock: "🕒", globe: "🌐", people: "👥" };
           list.forEach((e) => {
             const d = new Date((e.date || "2026-12-01") + "T00:00:00");
             const art = document.createElement("article");
-            art.className = "evhl-card";
+            art.className = "evhl-card" + (e.isPast ? " past" : "");
+            const metaHtml = Array.isArray(e.meta) && e.meta.length
+              ? `<ul class="evhl-card__meta">${e.meta.map((m) => `<li><span class="evhl-card__icon" aria-hidden="true">${evIcons[m[0]] || "✦"}</span><span></span></li>`).join("")}</ul>`
+              : "";
             art.innerHTML = `
               <div class="evhl-card__media">
                 ${e.image ? `<img src="${e.image}" alt="" loading="lazy" decoding="async">` : ""}
@@ -1108,6 +1112,7 @@ setupInfiniteDestCarousel();
               <div class="evhl-card__body">
                 <h3 class="evhl-card__title"></h3>
                 <p class="evhl-card__desc"></p>
+                ${metaHtml}
                 <div class="evhl-card__footer"><a class="evhl-card__cta"></a></div>
               </div>`;
             const img = art.querySelector("img");
@@ -1115,10 +1120,15 @@ setupInfiniteDestCarousel();
             art.querySelector(".evhl-card__tag").textContent = e.tag;
             art.querySelector(".evhl-card__title").textContent = e.name;
             art.querySelector(".evhl-card__desc").textContent = e.desc;
+            if (Array.isArray(e.meta) && e.meta.length) {
+              art.querySelectorAll(".evhl-card__meta li span:last-child").forEach((sp, i) => {
+                sp.textContent = e.meta[i]?.[1] || "";
+              });
+            }
             const cta = art.querySelector(".evhl-card__cta");
             cta.textContent = `${e.cta} ↗`;
-            cta.href = e.url || "contact/index.html";
-            if (/^https?:/i.test(cta.href)) { cta.target = "_blank"; cta.rel = "noopener noreferrer"; }
+            cta.href = e.url;
+            if (e.external) { cta.target = "_blank"; cta.rel = "noopener noreferrer"; }
             evGrid.appendChild(art);
           });
         }
