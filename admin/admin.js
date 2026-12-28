@@ -523,30 +523,100 @@ function metaRowHtml(icon = "pin", text = "") {
 }
 
 function openEventEditor(existing) {
-  const ev = existing || { name: "", date: "", tag: "In-Person Seminar", type: "other", image: "", videoUrl: "", desc: "", meta: [["pin", "MSA Centre, Bhayli, Vadodara"], ["clock", "11:00 AM – 1:00 PM IST"]], cta: "Register Now", url: "", status: "published" };
+  const ev = existing || {
+    name: "",
+    date: "",
+    tag: "In-Person Seminar",
+    type: "other",
+    image: "",
+    videoUrl: "",
+    desc: "",
+    meta: [
+      ["pin", "MSA Centre, Bhayli, Vadodara"],
+      ["clock", "11:00 AM – 1:00 PM IST"],
+      ["phone", "+91 7600 330 170"],
+      ["mail", "vadodara.msa@gmail.com"],
+      ["org", "My Story Abroad (MSA)"]
+    ],
+    cta: "Register Now",
+    url: "",
+    status: "published"
+  };
+
+  const existingMeta = Array.isArray(ev.meta) ? ev.meta : [];
+  const getMetaVal = (keys, fallback = "") => {
+    const hit = existingMeta.find((m) => Array.isArray(m) && keys.includes(m[0]));
+    return hit ? String(hit[1] || "") : fallback;
+  };
+  const venueVal = getMetaVal(["pin"], "");
+  const timeVal = getMetaVal(["clock"], "");
+  const phoneVal = getMetaVal(["phone"], "+91 7600 330 170");
+  const emailVal = getMetaVal(["mail"], "vadodara.msa@gmail.com");
+  const orgVal = getMetaVal(["org"], "My Story Abroad (MSA)");
+  const supVal = getMetaVal(["support"], "");
+  const reservedKeys = new Set(["pin", "clock", "phone", "mail", "org", "support"]);
+  const extraMeta = existingMeta.filter((m) => Array.isArray(m) && !reservedKeys.has(m[0]));
+
+  const sectionHead = (num, title) => `
+    <div class="field full" style="margin-top:${num === 1 ? "0" : "10px"};padding-bottom:6px;border-bottom:1px solid var(--line,#e8e7e5);">
+      <span class="kicker" style="margin:0;">${num}. ${title}</span>
+    </div>`;
+
   openEditor(existing ? "Edit Event" : "Add Event", `
     <div class="form-grid">
-      <div class="field full"><label for="ev-name">Event Name *</label><input id="ev-name" type="text" required value="${esc(ev.name)}" /></div>
+      ${sectionHead(1, "Basic Info")}
+      <div class="field full"><label for="ev-name">Event Name *</label><input id="ev-name" type="text" required value="${esc(ev.name)}" placeholder="e.g. World Education Maha Fair 2027" /></div>
       <div class="field"><label for="ev-date">Date *</label><input id="ev-date" type="date" required value="${esc(ev.date)}" /></div>
       <div class="field"><label for="ev-status">Visibility</label><select id="ev-status"><option value="published" ${(ev.status || "published") === "published" ? "selected" : ""}>Published (Show on Site)</option><option value="draft" ${ev.status === "draft" ? "selected" : ""}>Draft (Hidden)</option></select></div>
       <div class="field full"><div id="ev-auto-behavior" class="alert alert-info" style="margin:0;padding:9px 12px;font-size:12.5px;"></div></div>
-      <div class="field"><label for="ev-tag">Tag Badge</label><input id="ev-tag" type="text" value="${esc(ev.tag)}" /></div>
+      <div class="field"><label for="ev-tag">Tag Badge</label><input id="ev-tag" type="text" value="${esc(ev.tag)}" placeholder="e.g. Education Fair" /></div>
       <div class="field"><label for="ev-type">Category</label><select id="ev-type"><option value="fair" ${ev.type === "fair" ? "selected" : ""}>Education Fair</option><option value="webinar" ${ev.type === "webinar" ? "selected" : ""}>Webinar</option><option value="ielts" ${ev.type === "ielts" ? "selected" : ""}>IELTS / Test Prep</option><option value="other" ${ev.type === "other" ? "selected" : ""}>Seminar / Other</option></select></div>
-      <div class="field full"><label for="ev-desc">Description</label><textarea id="ev-desc" rows="3">${esc(ev.desc)}</textarea></div>
+
+      ${sectionHead(2, "Description")}
+      <div class="field full">
+        <label for="ev-desc" style="justify-content:space-between;">
+          <span>Event Summary</span>
+          <span id="ev-desc-count" class="field-hint" style="font-weight:600;">${String(ev.desc || "").length} chars</span>
+        </label>
+        <textarea id="ev-desc" rows="4" placeholder="Write a concise 1–2 sentence summary highlighting who should attend and what they will learn.">${esc(ev.desc)}</textarea>
+        <span class="field-hint">Tip: Keep the summary clear and concise (120–240 characters reads best on cards).</span>
+      </div>
+
+      ${sectionHead(3, "Venue &amp; Contact Info")}
+      <div class="field full"><label for="ev-venue">Venue / Address</label><input id="ev-venue" type="text" value="${esc(venueVal)}" placeholder="e.g. Swami Vivekanand Auditorium, Vadodara" /></div>
+      <div class="field"><label for="ev-time">Time</label><input id="ev-time" type="text" value="${esc(timeVal)}" placeholder="e.g. 10:00 AM – 1:00 PM IST" /></div>
+      <div class="field"><label for="ev-phone">Contact Phone</label><input id="ev-phone" type="text" value="${esc(phoneVal)}" placeholder="+91 7600 330 170" /></div>
+      <div class="field"><label for="ev-email">Contact Email</label><input id="ev-email" type="email" value="${esc(emailVal)}" placeholder="vadodara.msa@gmail.com" /></div>
+      <div class="field"><label for="ev-org">Organized By</label><input id="ev-org" type="text" value="${esc(orgVal)}" placeholder="My Story Abroad (MSA)" /></div>
+      <div class="field full"><label for="ev-support">Supported By (Optional)</label><input id="ev-support" type="text" value="${esc(supVal)}" placeholder="e.g. E Plus Foundation" /></div>
+
+      ${sectionHead(4, "Media &amp; Registration")}
       <div class="field full"><label for="ev-image">Cover Image (URL or Upload Image, max 10 MB)</label><div class="upload-row"><input id="ev-image" type="text" style="flex:1;" value="${esc(ev.image)}" /><label class="btn btn-secondary btn-sm upload-btn">${SVG.upload}<span>Upload</span><input id="ev-image-file" type="file" accept="image/*" /></label></div><div class="img-preview-box" hidden><img id="ev-image-preview" alt="Preview" /></div></div>
-      <div class="field"><label for="ev-cta">Button Text</label><input id="ev-cta" type="text" value="${esc(ev.cta)}" /></div>
-      <div class="field"><label for="ev-url">Registration / Event Link</label><input id="ev-url" type="text" value="${esc(ev.url)}" /></div>
       <div class="field full"><label for="ev-video">Optional Highlight Video Path / URL</label><input id="ev-video" type="text" value="${esc(ev.videoUrl || "")}" placeholder="events/assets/events/...mp4 or YouTube URL" /></div>
-      <div class="field full"><label style="justify-content:space-between;"><span>Venue, Time &amp; Details</span><button type="button" class="btn btn-secondary btn-sm" id="add-meta-btn">+ Add Line</button></label><div id="ev-meta-rows" class="meta-rows">${(ev.meta || []).map((m) => metaRowHtml(m[0], m[1])).join("")}</div></div>
+      <div class="field"><label for="ev-cta">Button Text</label><input id="ev-cta" type="text" value="${esc(ev.cta)}" /></div>
+      <div class="field"><label for="ev-url">Registration / Event Link</label><input id="ev-url" type="text" value="${esc(ev.url)}" placeholder="https://forms.gle/... or leave blank for Contact page" /></div>
+      <div class="field full"><label style="justify-content:space-between;"><span>Extra Details (Optional)</span><button type="button" class="btn btn-secondary btn-sm" id="add-meta-btn">+ Add Line</button></label><div id="ev-meta-rows" class="meta-rows">${extraMeta.map((m) => metaRowHtml(m[0], m[1])).join("")}</div></div>
     </div>`, async () => {
     const name = document.getElementById("ev-name").value.trim();
     const date = document.getElementById("ev-date").value;
     if (!name || !date) throw new Error("Event name and date are required.");
+
     const meta = [];
+    const pushMeta = (k, id) => {
+      const val = document.getElementById(id).value.trim();
+      if (val) meta.push([k, val]);
+    };
+    pushMeta("pin", "ev-venue");
+    pushMeta("clock", "ev-time");
+    pushMeta("phone", "ev-phone");
+    pushMeta("mail", "ev-email");
+    pushMeta("org", "ev-org");
+    pushMeta("support", "ev-support");
     document.querySelectorAll("#ev-meta-rows .meta-row").forEach((r) => {
       const t = r.querySelector(".meta-text").value.trim();
       if (t) meta.push([r.querySelector(".meta-icon").value, t]);
     });
+
     const id = existing ? existing.id : slugId("event", name);
     const payload = { id, name, date, tag: document.getElementById("ev-tag").value.trim() || "Event", type: document.getElementById("ev-type").value, image: document.getElementById("ev-image").value.trim(), videoUrl: document.getElementById("ev-video").value.trim(), desc: document.getElementById("ev-desc").value.trim(), meta, cta: document.getElementById("ev-cta").value.trim() || "Register Now", url: document.getElementById("ev-url").value.trim(), status: document.getElementById("ev-status").value, order: existing ? existing.order : nextOrder(state.events) };
     if (state.mode === "supabase") await saveCollectionDoc("events", id, payload);
@@ -555,7 +625,17 @@ function openEventEditor(existing) {
     renderEvents();
     toast(existing ? "Event updated." : "Event added.", "success");
   });
+
   wireCloudinary("ev-image-file", "ev-image", "ev-image-preview");
+
+  const descEl = document.getElementById("ev-desc");
+  const descCount = document.getElementById("ev-desc-count");
+  if (descEl && descCount) {
+    descEl.addEventListener("input", () => {
+      descCount.textContent = `${descEl.value.length} chars`;
+    });
+  }
+
   const dateInput = document.getElementById("ev-date");
   const behaviorEl = document.getElementById("ev-auto-behavior");
   const ctaInput = document.getElementById("ev-cta");

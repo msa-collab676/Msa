@@ -433,10 +433,18 @@ export function normalizeEventForEventsPage(row) {
   const startIso = row.startDateTime || `${dateStr}T10:00:00+05:30`;
   const endIso = row.endDateTime || `${dateStr}T23:59:59+05:30`;
   const meta = Array.isArray(row.meta) ? row.meta : [];
-  const pinRow = meta.find((m) => Array.isArray(m) && m[0] === "pin");
-  const peopleRow = meta.find((m) => Array.isArray(m) && m[0] === "people");
-  const clockRow = meta.find((m) => Array.isArray(m) && m[0] === "clock");
-  const venue = row.venue || (pinRow ? pinRow[1] : "MSA Centre, Vadodara");
+  const getMeta = (key) => {
+    const hit = meta.find((m) => Array.isArray(m) && m[0] === key);
+    return hit ? String(hit[1] || "") : "";
+  };
+  const pinVal = getMeta("pin");
+  const peopleVal = getMeta("people");
+  const clockVal = getMeta("clock");
+  const phoneVal = row.phone || getMeta("phone");
+  const emailVal = row.email || getMeta("mail");
+  const organizedByVal = row.organizedBy || getMeta("org");
+  const supportedByVal = row.supportedBy || getMeta("support");
+  const venue = row.venue || pinVal || "MSA Centre, Vadodara";
   const slug = row.slug || row.id;
 
   let imgSrc = row.image || "";
@@ -466,14 +474,18 @@ export function normalizeEventForEventsPage(row) {
     startDateTime: startIso,
     endDateTime: endIso,
     timezone: "Asia/Kolkata",
-    timeLabel: clockRow ? clockRow[1] : "",
+    timeLabel: clockVal,
     venue,
+    phone: phoneVal,
+    email: emailVal,
+    organizedBy: organizedByVal,
+    supportedBy: supportedByVal,
     location: {
       name: venue,
       mapUrl: null,
       onlineLink: null
     },
-    capacityNote: peopleRow ? peopleRow[1] : "",
+    capacityNote: peopleVal,
     description: row.desc || row.description || "",
     coverImage: imgSrc,
     image: {
