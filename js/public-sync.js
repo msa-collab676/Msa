@@ -499,10 +499,9 @@ function wireEnquiryForms() {
         message: getVal('[name="message"], #message'),
         sourcePage: form.dataset.msaEnquiry || window.location.pathname
       };
-      const interest = getVal('[name="interest"], #interest');
+      const interest = getVal('[name="interest"], #interest, #type');
       if (!payload.name || (!payload.phone && !payload.email)) return;
 
-      const isPrepareEnquiry = form.id === "enquiryForm";
       const buildBookUrl = () => {
         const bp = getBasePrefix();
         const params = new URLSearchParams();
@@ -510,22 +509,19 @@ function wireEnquiryForms() {
         if (payload.email) params.set("email", payload.email);
         if (payload.phone) params.set("phone", payload.phone);
         if (interest) params.set("interest", interest);
-        if (payload.message) params.set("notes", payload.message);
+        const noteParts = [];
+        if (payload.country && payload.country !== "Not decided") noteParts.push(`Destination: ${payload.country}`);
+        if (payload.message) noteParts.push(payload.message);
+        if (noteParts.length) params.set("notes", noteParts.join(" | "));
         const qs = params.toString();
         return `${bp}book-appointment.html${qs ? `?${qs}` : ""}`;
       };
 
       statusEl.textContent = "Submitting your enquiry...";
       try {
-        const res = await submitPublicEnquiry(payload);
-        statusEl.textContent = res.saved
-          ? "Thank you! Redirecting you to book an appointment slot..."
-          : "Redirecting you to book an appointment slot...";
-        if (isPrepareEnquiry) {
-          window.location.href = buildBookUrl();
-          return;
-        }
-        if (res.saved) form.reset();
+        await submitPublicEnquiry(payload);
+        statusEl.textContent = "Redirecting you to book an appointment slot...";
+        window.location.href = buildBookUrl();
       } catch (err) {
         console.error("[MSA Enquiry] Submit failed:", err);
         statusEl.textContent = err.message || "Could not submit your enquiry. Please try again.";

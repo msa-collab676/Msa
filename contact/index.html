@@ -182,10 +182,19 @@ body{padding-top:96px!important}
       firstBad.focus();
       return;
     }
-    const allIds=['fullname','email','phone','type','destination','message'];
-    const txt=allIds.map(id=>id+': '+document.getElementById(id).value.trim()).join('\n');
-    try{await navigator.clipboard.writeText(txt);status.textContent='Your enquiry has been copied. Please share it using an official MSA contact channel once confirmed.';}
-    catch(err){status.textContent='This preview does not send enquiries. Please copy your message manually: '+txt;}
+    const dest=document.getElementById('destination').value;
+    const msgVal=document.getElementById('message').value.trim();
+    const noteParts=[];
+    if(dest)noteParts.push('Destination: '+dest);
+    if(msgVal)noteParts.push(msgVal);
+    const params=new URLSearchParams({
+      name:document.getElementById('fullname').value.trim(),
+      email:document.getElementById('email').value.trim(),
+      phone:document.getElementById('phone').value.trim(),
+      interest:document.getElementById('type').value,
+      notes:noteParts.join(' | ')
+    });
+    window.location.href='../book-appointment.html?'+params.toString();
   });
 })();</script><footer class="site-footer">
   <div class="footer-container">
