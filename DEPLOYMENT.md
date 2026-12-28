@@ -3,13 +3,14 @@
 ## 1. What Goes Through Git vs. Direct Upload
 
 - **Commit & Push via Git (`main` branch):**
-  - All `.html`, `.css`, `.js`, and `.json` files
+  - All `.html`, `.php`, `.css`, `.js`, and `.json` files (including `book-appointment.html`, `cancel.php`, and `api/*.php`)
   - Small optimized images/thumbnails (`assets/`, `about/assets/`, `destinations/assets/`, `student-services/assets/`, `events/assets/`)
   - `.cpanel.yml`, `.gitignore`, and `DEPLOYMENT.md`
-- **Direct Upload via cPanel File Manager / FTP (Do NOT commit to Git):**
+- **Direct Upload / Server-Only (Do NOT commit to Git):**
+  - `api/data/meetings.sqlite` (auto-created on cPanel, protected by `api/data/.htaccess`)
+  - `api/config.local.php` (optional SMTP credentials on server)
   - Raw/unoptimized source media (`events/resources/`)
-  - Large videos exceeding GitHub limits
-  - `.env` / server credentials, `.htaccess` server overrides, and `.zip` / `.sql` backups
+  - `.env`, `.htaccess` server overrides, and `.zip` / `.sql` backups
 
 ## 2. Deploy Workflow After Merging to `main`
 
@@ -17,7 +18,21 @@
 2. Log in to **cPanel** (`mystoryabroadcom`) → **Files → Git™ Version Control**.
 3. Click **Manage** on the repository → open the **Pull or Deploy** tab.
 4. Click **Update from Remote**, then click **Deploy HEAD Commit**.
-5. In **cPanel → File Manager → `/home/mystoryabroadcom/public_html/`**:
-   - Confirm `index.html` and updated folders show the latest **Last Modified** timestamp.
-   - If an old `index.php` still exists in `public_html/`, rename/remove it (or add `DirectoryIndex index.html index.php` to `public_html/.htaccess`) so Apache serves `index.html`.
-6. Hard-refresh the live website (`Ctrl + Shift + R` or Incognito).
+5. Hard-refresh the live website (`Ctrl + Shift + R` or Incognito).
+
+## 3. One-Time Setup for Automated Meeting Reminders (cPanel Cron Job)
+
+1. In **cPanel → Advanced → Cron Jobs**, add a new cron job running **Every 5 Minutes** (`*/5 * * * *`):
+   ```bash
+   /usr/local/bin/php -q /home/mystoryabroadcom/public_html/api/send-reminders.php
+   ```
+   *(This sends both the **1-day-before** and **30-minute-before** reminders to both the attendee and `connect@mystoryabroad.com`.)*
+2. *(Optional for best email deliverability)* Create `/home/mystoryabroadcom/public_html/api/config.local.php` with your cPanel mailbox SMTP credentials:
+   ```php
+   <?php
+   define('MSA_SMTP_HOST', 'mail.mystoryabroad.com');
+   define('MSA_SMTP_PORT', 465);
+   define('MSA_SMTP_SECURE', 'ssl');
+   define('MSA_SMTP_USER', 'connect@mystoryabroad.com');
+   define('MSA_SMTP_PASS', 'YOUR_MAILBOX_PASSWORD');
+   ```

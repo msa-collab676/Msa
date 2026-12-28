@@ -3,6 +3,12 @@
 .env.*
 *.pem
 *.key
+api/config.local.php
+
+# Runtime database
+api/data/*.sqlite*
+*.sqlite
+*.db
 
 # Archives & database dumps
 *.zip

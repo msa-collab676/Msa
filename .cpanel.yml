@@ -3,8 +3,11 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/mystoryabroadcom/public_html/
     - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -f index.html $DEPLOYPATH
+    - /bin/cp -f index.html book-appointment.html cancel.php $DEPLOYPATH
     - /bin/cp -Rf about assets contact destinations institutional-services resources student-services testimonials admin dashboard css js data $DEPLOYPATH
     - /bin/mkdir -p ${DEPLOYPATH}events
     - /bin/cp -f events/index.html events/event.html ${DEPLOYPATH}events/
     - /bin/cp -Rf events/assets events/css events/data events/events events/js ${DEPLOYPATH}events/
+    - /bin/mkdir -p ${DEPLOYPATH}api/data
+    - /bin/cp -f api/config.php api/db.php api/ics.php api/mailer.php api/templates.php api/slots.php api/book.php api/cancel.php api/send-reminders.php ${DEPLOYPATH}api/
+    - /bin/cp -f api/data/.htaccess ${DEPLOYPATH}api/data/
