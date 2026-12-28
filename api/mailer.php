@@ -23,7 +23,7 @@ function msa_smtp_cmd($fp, string $cmd, array $expectCodes): bool
     return in_array($code, $expectCodes, true);
 }
 
-function msa_send_via_smtp(string $to, string $subject, string $rawHeaders, string $rawBody): bool
+function msa_send_via_smtp(string $to, string $encodedSubject, string $rawHeaders, string $rawBody): bool
 {
     $host = (MSA_SMTP_SECURE === 'ssl' ? 'ssl://' : '') . MSA_SMTP_HOST;
     $fp = @fsockopen($host, (int)MSA_SMTP_PORT, $errno, $errstr, 15);
@@ -68,7 +68,7 @@ function msa_send_via_smtp(string $to, string $subject, string $rawHeaders, stri
         return false;
     }
 
-    $msg = "To: <{$to}>\r\nSubject: {$subject}\r\n{$rawHeaders}\r\n\r\n{$rawBody}\r\n.";
+    $msg = "To: <{$to}>\r\nSubject: {$encodedSubject}\r\n{$rawHeaders}\r\n\r\n{$rawBody}\r\n.";
     $msg = preg_replace('/^\./m', '..', $msg);
     $ok = msa_smtp_cmd($fp, $msg, [250]);
     msa_smtp_cmd($fp, 'QUIT', [221]);
@@ -76,37 +76,69 @@ function msa_send_via_smtp(string $to, string $subject, string $rawHeaders, stri
     return $ok;
 }
 
+function msa_html_to_plain(string $html): string
+{
+    $text = preg_replace('/<style\b[^>]*>.*?<\/style>/is', '', $html);
+    $text = preg_replace('/<br\s*\/?>/i', "\n", $text);
+    $text = preg_replace('/<\/(p|div|tr|h[1-6]|li)>/i', "\n", $text);
+    $text = preg_replace('/<\/td>/i', ': ', $text);
+    $text = strip_tags($text);
+    $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = preg_replace("/[ \t]+/", ' ', $text);
+    $text = preg_replace("/\n{3,}/", "\n\n", $text);
+    return trim($text);
+}
+
 function msa_send_email(string $to, string $subject, string $htmlBody, ?string $icsContent = null, string $icsMethod = 'REQUEST'): bool
 {
-    $boundary = 'msa_' . bin2hex(random_bytes(12));
+    $mixedBoundary = 'msa_mix_' . bin2hex(random_bytes(10));
+    $altBoundary = 'msa_alt_' . bin2hex(random_bytes(10));
+    $msgId = '<' . bin2hex(random_bytes(12)) . '@mystoryabroad.com>';
+    $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $plainBody = msa_html_to_plain($htmlBody);
+
     $headers = [
+        'Date: ' . date('r'),
+        'Message-ID: ' . $msgId,
         'MIME-Version: 1.0',
-        'From: ' . MSA_FROM_NAME . ' <' . MSA_FROM_EMAIL . '>',
+        'From: =?UTF-8?B?' . base64_encode(MSA_FROM_NAME) . '?= <' . MSA_FROM_EMAIL . '>',
         'Reply-To: ' . MSA_REP_EMAIL,
-        'Content-Type: multipart/mixed; boundary="' . $boundary . '"',
+        'Content-Type: multipart/mixed; boundary="' . $mixedBoundary . '"',
     ];
 
-    $body = "--{$boundary}\r\n";
+    $body = "--{$mixedBoundary}\r\n";
+    $body .= "Content-Type: multipart/alternative; boundary=\"{$altBoundary}\"\r\n\r\n";
+
+    // Plain-text part (improves inbox placement vs HTML-only)
+    $body .= "--{$altBoundary}\r\n";
+    $body .= "Content-Type: text/plain; charset=UTF-8\r\n";
+    $body .= "Content-Transfer-Encoding: base64\r\n\r\n";
+    $body .= chunk_split(base64_encode($plainBody)) . "\r\n";
+
+    // HTML part
+    $body .= "--{$altBoundary}\r\n";
     $body .= "Content-Type: text/html; charset=UTF-8\r\n";
     $body .= "Content-Transfer-Encoding: base64\r\n\r\n";
     $body .= chunk_split(base64_encode($htmlBody)) . "\r\n";
 
+    $body .= "--{$altBoundary}--\r\n";
+
     if ($icsContent !== null && $icsContent !== '') {
         $filename = ($icsMethod === 'CANCEL') ? 'meeting-cancelled.ics' : 'meeting-invite.ics';
-        $body .= "--{$boundary}\r\n";
+        $body .= "--{$mixedBoundary}\r\n";
         $body .= "Content-Type: text/calendar; charset=UTF-8; method={$icsMethod}; name=\"{$filename}\"\r\n";
         $body .= "Content-Disposition: attachment; filename=\"{$filename}\"\r\n";
         $body .= "Content-Transfer-Encoding: base64\r\n\r\n";
         $body .= chunk_split(base64_encode($icsContent)) . "\r\n";
     }
 
-    $body .= "--{$boundary}--";
+    $body .= "--{$mixedBoundary}--";
 
     if (MSA_SMTP_HOST !== '' && MSA_SMTP_USER !== '' && MSA_SMTP_PASS !== '') {
-        if (msa_send_via_smtp($to, $subject, implode("\r\n", $headers), $body)) {
+        if (msa_send_via_smtp($to, $encodedSubject, implode("\r\n", $headers), $body)) {
             return true;
         }
     }
 
-    return @mail($to, $subject, $body, implode("\r\n", $headers));
+    return @mail($to, $encodedSubject, $body, implode("\r\n", $headers), '-f ' . MSA_FROM_EMAIL);
 }
