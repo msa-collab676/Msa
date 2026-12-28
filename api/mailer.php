@@ -3,6 +3,16 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
 
+function msa_mail_log(string $msg): void
+{
+    $dir = __DIR__ . '/data';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0750, true);
+    }
+    $line = '[' . date('Y-m-d H:i:s') . '] ' . $msg . "\n";
+    @file_put_contents($dir . '/mail.log', $line, FILE_APPEND);
+}
+
 function msa_smtp_read($fp): string
 {
     $data = '';
@@ -15,62 +25,81 @@ function msa_smtp_read($fp): string
     return $data;
 }
 
-function msa_smtp_cmd($fp, string $cmd, array $expectCodes): bool
+function msa_smtp_cmd($fp, string $cmd, array $expectCodes, string &$lastResp = ''): bool
 {
     fwrite($fp, $cmd . "\r\n");
-    $resp = msa_smtp_read($fp);
-    $code = (int)substr($resp, 0, 3);
+    $lastResp = trim(msa_smtp_read($fp));
+    $code = (int)substr($lastResp, 0, 3);
     return in_array($code, $expectCodes, true);
 }
 
-function msa_send_via_smtp(string $to, string $encodedSubject, string $rawHeaders, string $rawBody): bool
+function msa_send_via_smtp(string $to, string $encodedSubject, string $rawHeaders, string $rawBody, string &$error = ''): bool
 {
-    $host = (MSA_SMTP_SECURE === 'ssl' ? 'ssl://' : '') . MSA_SMTP_HOST;
-    $fp = @fsockopen($host, (int)MSA_SMTP_PORT, $errno, $errstr, 15);
+    $host = (MSA_SMTP_SECURE === 'ssl' ? 'ssl://' : '') . MSA_SMTP_HOST . ':' . (int)MSA_SMTP_PORT;
+    $ctx = stream_context_create([
+        'ssl' => [
+            'verify_peer' => false,
+            'verify_peer_name' => false,
+            'allow_self_signed' => true,
+        ],
+    ]);
+
+    $fp = @stream_socket_client($host, $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $ctx);
     if (!$fp) {
+        $error = "Connect failed ({$host}): {$errstr} ({$errno})";
         return false;
     }
 
-    $greeting = msa_smtp_read($fp);
+    $greeting = trim(msa_smtp_read($fp));
     if ((int)substr($greeting, 0, 3) !== 220) {
+        $error = "Bad greeting: {$greeting}";
         fclose($fp);
         return false;
     }
 
     $serverName = $_SERVER['SERVER_NAME'] ?? 'mystoryabroad.com';
-    if (!msa_smtp_cmd($fp, 'EHLO ' . $serverName, [250])) {
+    $resp = '';
+    if (!msa_smtp_cmd($fp, 'EHLO ' . $serverName, [250], $resp)) {
+        $error = "EHLO failed: {$resp}";
         fclose($fp);
         return false;
     }
 
     if (MSA_SMTP_SECURE === 'tls') {
-        if (!msa_smtp_cmd($fp, 'STARTTLS', [220]) || !@stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+        if (!msa_smtp_cmd($fp, 'STARTTLS', [220], $resp) || !@stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+            $error = "STARTTLS failed: {$resp}";
             fclose($fp);
             return false;
         }
-        if (!msa_smtp_cmd($fp, 'EHLO ' . $serverName, [250])) {
+        if (!msa_smtp_cmd($fp, 'EHLO ' . $serverName, [250], $resp)) {
+            $error = "EHLO after TLS failed: {$resp}";
             fclose($fp);
             return false;
         }
     }
 
-    if (!msa_smtp_cmd($fp, 'AUTH LOGIN', [334]) ||
-        !msa_smtp_cmd($fp, base64_encode(MSA_SMTP_USER), [334]) ||
-        !msa_smtp_cmd($fp, base64_encode(MSA_SMTP_PASS), [235])) {
+    if (!msa_smtp_cmd($fp, 'AUTH LOGIN', [334], $resp) ||
+        !msa_smtp_cmd($fp, base64_encode(MSA_SMTP_USER), [334], $resp) ||
+        !msa_smtp_cmd($fp, base64_encode(MSA_SMTP_PASS), [235], $resp)) {
+        $error = "SMTP Auth failed: {$resp}";
         fclose($fp);
         return false;
     }
 
-    if (!msa_smtp_cmd($fp, 'MAIL FROM:<' . MSA_FROM_EMAIL . '>', [250]) ||
-        !msa_smtp_cmd($fp, 'RCPT TO:<' . $to . '>', [250, 251]) ||
-        !msa_smtp_cmd($fp, 'DATA', [354])) {
+    if (!msa_smtp_cmd($fp, 'MAIL FROM:<' . MSA_FROM_EMAIL . '>', [250], $resp) ||
+        !msa_smtp_cmd($fp, 'RCPT TO:<' . $to . '>', [250, 251], $resp) ||
+        !msa_smtp_cmd($fp, 'DATA', [354], $resp)) {
+        $error = "SMTP envelope failed: {$resp}";
         fclose($fp);
         return false;
     }
 
     $msg = "To: <{$to}>\r\nSubject: {$encodedSubject}\r\n{$rawHeaders}\r\n\r\n{$rawBody}\r\n.";
     $msg = preg_replace('/^\./m', '..', $msg);
-    $ok = msa_smtp_cmd($fp, $msg, [250]);
+    $ok = msa_smtp_cmd($fp, $msg, [250], $resp);
+    if (!$ok) {
+        $error = "SMTP DATA failed: {$resp}";
+    }
     msa_smtp_cmd($fp, 'QUIT', [221]);
     fclose($fp);
     return $ok;
@@ -109,13 +138,11 @@ function msa_send_email(string $to, string $subject, string $htmlBody, ?string $
     $body = "--{$mixedBoundary}\r\n";
     $body .= "Content-Type: multipart/alternative; boundary=\"{$altBoundary}\"\r\n\r\n";
 
-    // Plain-text part (improves inbox placement vs HTML-only)
     $body .= "--{$altBoundary}\r\n";
     $body .= "Content-Type: text/plain; charset=UTF-8\r\n";
     $body .= "Content-Transfer-Encoding: base64\r\n\r\n";
     $body .= chunk_split(base64_encode($plainBody)) . "\r\n";
 
-    // HTML part
     $body .= "--{$altBoundary}\r\n";
     $body .= "Content-Type: text/html; charset=UTF-8\r\n";
     $body .= "Content-Transfer-Encoding: base64\r\n\r\n";
@@ -135,10 +162,17 @@ function msa_send_email(string $to, string $subject, string $htmlBody, ?string $
     $body .= "--{$mixedBoundary}--";
 
     if (MSA_SMTP_HOST !== '' && MSA_SMTP_USER !== '' && MSA_SMTP_PASS !== '') {
-        if (msa_send_via_smtp($to, $encodedSubject, implode("\r\n", $headers), $body)) {
+        $smtpErr = '';
+        if (msa_send_via_smtp($to, $encodedSubject, implode("\r\n", $headers), $body, $smtpErr)) {
+            msa_mail_log("SMTP OK to {$to} ({$icsMethod})");
             return true;
         }
+        msa_mail_log("SMTP FAIL to {$to}: {$smtpErr}");
+    } else {
+        msa_mail_log("SMTP not configured, using PHP mail() to {$to}");
     }
 
-    return @mail($to, $encodedSubject, $body, implode("\r\n", $headers), '-f ' . MSA_FROM_EMAIL);
+    $ok = @mail($to, $encodedSubject, $body, implode("\r\n", $headers), '-f ' . MSA_FROM_EMAIL);
+    msa_mail_log("mail() " . ($ok ? 'OK' : 'FAIL') . " to {$to}");
+    return $ok;
 }
