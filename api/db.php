@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS meetings (
     phone TEXT NOT NULL,
     interest TEXT NOT NULL,
     notes TEXT DEFAULT '',
+    meeting_link TEXT DEFAULT '',
     status TEXT NOT NULL DEFAULT 'confirmed',
     cancelled_by TEXT DEFAULT NULL,
     cancelled_at TEXT DEFAULT NULL,
@@ -46,6 +47,11 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_active_slot
     ON meetings (meeting_date, meeting_time)
     WHERE status = 'confirmed';
 SQL);
+
+    $cols = $pdo->query('PRAGMA table_info(meetings)')->fetchAll(PDO::FETCH_COLUMN, 1);
+    if (!in_array('meeting_link', $cols, true)) {
+        $pdo->exec("ALTER TABLE meetings ADD COLUMN meeting_link TEXT DEFAULT ''");
+    }
 
     return $pdo;
 }

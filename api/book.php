@@ -70,13 +70,14 @@ if (!preg_match('/^\d{10}$/', $phone)) {
 
 $uid = 'msa-mtg-' . bin2hex(random_bytes(8)) . '@mystoryabroad.com';
 $cancelToken = bin2hex(random_bytes(24));
+$meetingLink = (MSA_MEETING_LINK !== '') ? MSA_MEETING_LINK : ('https://meet.jit.si/MSA-' . strtoupper(bin2hex(random_bytes(5))));
 $createdAt = $now->format('Y-m-d H:i:s');
 
 $pdo = msa_get_db();
 try {
     $stmt = $pdo->prepare(<<<SQL
-INSERT INTO meetings (uid, cancel_token, meeting_date, meeting_time, name, email, phone, interest, notes, status, created_at)
-VALUES (:uid, :token, :d, :t, :name, :email, :phone, :interest, :notes, 'confirmed', :created_at)
+INSERT INTO meetings (uid, cancel_token, meeting_date, meeting_time, name, email, phone, interest, notes, meeting_link, status, created_at)
+VALUES (:uid, :token, :d, :t, :name, :email, :phone, :interest, :notes, :link, 'confirmed', :created_at)
 SQL);
     $stmt->execute([
         ':uid' => $uid,
@@ -88,6 +89,7 @@ SQL);
         ':phone' => $phone,
         ':interest' => $interest,
         ':notes' => $notes,
+        ':link' => $meetingLink,
         ':created_at' => $createdAt,
     ]);
 } catch (PDOException $e) {
@@ -106,6 +108,7 @@ $meeting = [
     'phone' => $phone,
     'interest' => $interest,
     'notes' => $notes,
+    'meeting_link' => $meetingLink,
 ];
 
 $ics = msa_build_ics($meeting, 'REQUEST');
@@ -135,6 +138,7 @@ echo json_encode([
         'email' => $email,
         'phone' => $phone,
         'interest' => $interest,
+        'meeting_link' => $meetingLink,
         'cancel_url' => 'cancel.php?token=' . urlencode($cancelToken),
     ],
     'mail_sent' => ['user' => $userSent, 'representative' => $repSent],

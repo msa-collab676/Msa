@@ -20,13 +20,22 @@ function msa_email_card(string $heading, string $intro, array $meeting, bool $is
     $safePhone = htmlspecialchars($meeting['phone'], ENT_QUOTES, 'UTF-8');
     $safeInterest = htmlspecialchars($meeting['interest'], ENT_QUOTES, 'UTF-8');
     $safeNotes = htmlspecialchars($meeting['notes'] ?: 'None', ENT_QUOTES, 'UTF-8');
+    $meetingLink = trim((string)($meeting['meeting_link'] ?? ''));
+    $safeLink = htmlspecialchars($meetingLink, ENT_QUOTES, 'UTF-8');
+
+    $linkRowHtml = '';
+    $joinBtnHtml = '';
+    if (!$isCancelled && $meetingLink !== '') {
+        $linkRowHtml = "<tr><td style=\"padding:10px 14px;font-size:13px;color:#526079;border-bottom:1px solid #eee;\"><strong>Meeting Link</strong></td><td style=\"padding:10px 14px;font-size:13px;color:#071b42;border-bottom:1px solid #eee;\"><a href=\"{$safeLink}\" style=\"color:#08285c;font-weight:700;word-break:break-all;\">{$safeLink}</a></td></tr>";
+        $joinBtnHtml = "<a href=\"{$safeLink}\" style=\"display:inline-block;margin:10px 10px 0 0;padding:10px 18px;background:#08285c;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;font-size:13px;\">Join Meeting</a>";
+    }
 
     $actionHtml = '';
     if (!$isCancelled) {
         $actionHtml = <<<HTML
         <p style="margin:20px 0 0;font-size:13px;color:#526079;">
-          Need to cancel or reschedule? Either participant can cancel this meeting anytime:<br>
-          <a href="{$cancelUrl}" style="display:inline-block;margin-top:10px;padding:10px 18px;background:#c90012;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;font-size:13px;">Cancel Meeting</a>
+          Use the button below to join at your scheduled time, or cancel anytime:<br>
+          {$joinBtnHtml}<a href="{$cancelUrl}" style="display:inline-block;margin-top:10px;padding:10px 18px;background:#c90012;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;font-size:13px;">Cancel Meeting</a>
         </p>
 HTML;
     } elseif ($cancelNote !== '') {
@@ -49,6 +58,7 @@ HTML;
       <table style="width:100%;border-collapse:collapse;background:#fffaf4;border:1px solid #e9e7e3;border-radius:10px;">
         <tr><td style="padding:10px 14px;font-size:13px;color:#526079;border-bottom:1px solid #eee;"><strong>Date</strong></td><td style="padding:10px 14px;font-size:13px;color:#071b42;border-bottom:1px solid #eee;">{$dateLabel}</td></tr>
         <tr><td style="padding:10px 14px;font-size:13px;color:#526079;border-bottom:1px solid #eee;"><strong>Time</strong></td><td style="padding:10px 14px;font-size:13px;color:#071b42;border-bottom:1px solid #eee;">{$slotLabel}</td></tr>
+        {$linkRowHtml}
         <tr><td style="padding:10px 14px;font-size:13px;color:#526079;border-bottom:1px solid #eee;"><strong>Name</strong></td><td style="padding:10px 14px;font-size:13px;color:#071b42;border-bottom:1px solid #eee;">{$safeName}</td></tr>
         <tr><td style="padding:10px 14px;font-size:13px;color:#526079;border-bottom:1px solid #eee;"><strong>Email</strong></td><td style="padding:10px 14px;font-size:13px;color:#071b42;border-bottom:1px solid #eee;">{$safeEmail}</td></tr>
         <tr><td style="padding:10px 14px;font-size:13px;color:#526079;border-bottom:1px solid #eee;"><strong>Mobile</strong></td><td style="padding:10px 14px;font-size:13px;color:#071b42;border-bottom:1px solid #eee;">{$safePhone}</td></tr>
