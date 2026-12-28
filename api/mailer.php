@@ -128,14 +128,14 @@ function msa_send_email(string $to, string $subject, string $htmlBody, ?string $
     $mixedBoundary = 'msa_mix_' . bin2hex(random_bytes(10));
     $altBoundary = 'msa_alt_' . bin2hex(random_bytes(10));
     $msgId = '<' . bin2hex(random_bytes(12)) . '@mystoryabroad.com>';
-    $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $encodedSubject = preg_match('/[^\x20-\x7E]/', $subject) ? ('=?UTF-8?B?' . base64_encode($subject) . '?=') : $subject;
     $plainBody = msa_html_to_plain($htmlBody);
 
     $headers = [
         'Date: ' . date('r'),
         'Message-ID: ' . $msgId,
         'MIME-Version: 1.0',
-        'From: =?UTF-8?B?' . base64_encode(MSA_FROM_NAME) . '?= <' . MSA_FROM_EMAIL . '>',
+        'From: ' . MSA_FROM_NAME . ' <' . MSA_FROM_EMAIL . '>',
         'Reply-To: ' . MSA_REP_EMAIL,
         'Content-Type: multipart/mixed; boundary="' . $mixedBoundary . '"',
     ];
