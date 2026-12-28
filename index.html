@@ -632,10 +632,14 @@ function closeModal(){document.getElementById('modal').classList.remove('open');
       if(msg&&!firstBad)firstBad=el;
     });
     if(firstBad){firstBad.focus();return;}
-    const body=`Name: ${document.getElementById('name').value.trim()}\nEmail: ${document.getElementById('email').value.trim()}\nMobile: ${document.getElementById('phone').value.trim()}\nInterest: ${document.getElementById('interest').value}\nMessage: ${document.getElementById('message').value.trim()}`;
-    const text='Please send this enquiry to MSA using its confirmed official contact address:\n\n'+body;
-    navigator.clipboard?.writeText(body).catch(()=>{});
-    alert(text+'\n\nThe enquiry details have also been copied where clipboard permission is available. No details have been submitted to a server.');
+    const params=new URLSearchParams({
+      name:document.getElementById('name').value.trim(),
+      email:document.getElementById('email').value.trim(),
+      phone:document.getElementById('phone').value.trim(),
+      interest:document.getElementById('interest').value,
+      notes:document.getElementById('message').value.trim()
+    });
+    window.location.href=`book-appointment.html?${params.toString()}`;
   });
 })();
 (function(){

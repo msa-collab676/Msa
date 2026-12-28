@@ -499,19 +499,33 @@ function wireEnquiryForms() {
         message: getVal('[name="message"], #message'),
         sourcePage: form.dataset.msaEnquiry || window.location.pathname
       };
+      const interest = getVal('[name="interest"], #interest');
       if (!payload.name || (!payload.phone && !payload.email)) return;
+
+      const isPrepareEnquiry = form.id === "enquiryForm";
+      const buildBookUrl = () => {
+        const bp = getBasePrefix();
+        const params = new URLSearchParams();
+        if (payload.name) params.set("name", payload.name);
+        if (payload.email) params.set("email", payload.email);
+        if (payload.phone) params.set("phone", payload.phone);
+        if (interest) params.set("interest", interest);
+        if (payload.message) params.set("notes", payload.message);
+        const qs = params.toString();
+        return `${bp}book-appointment.html${qs ? `?${qs}` : ""}`;
+      };
 
       statusEl.textContent = "Submitting your enquiry...";
       try {
         const res = await submitPublicEnquiry(payload);
-        if (res.saved) {
-          form.reset();
-          statusEl.textContent = "Thank you! Your enquiry has been received. Redirecting to Book an Appointment...";
-          const targetUrl = `${getBasePrefix()}book-appointment.html`;
-          setTimeout(() => { window.location.href = targetUrl; }, 600);
-        } else {
-          statusEl.textContent = "Offline preview: Please call +91 7600 330 170 directly.";
+        statusEl.textContent = res.saved
+          ? "Thank you! Redirecting you to book an appointment slot..."
+          : "Redirecting you to book an appointment slot...";
+        if (isPrepareEnquiry) {
+          window.location.href = buildBookUrl();
+          return;
         }
+        if (res.saved) form.reset();
       } catch (err) {
         console.error("[MSA Enquiry] Submit failed:", err);
         statusEl.textContent = err.message || "Could not submit your enquiry. Please try again.";

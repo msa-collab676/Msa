@@ -501,6 +501,27 @@ body{padding-top:96px!important}
     }
   });
 
+  // Pre-fill details when redirected from the enquiry form
+  const prefill = new URLSearchParams(window.location.search);
+  const pName = (prefill.get('name') || '').trim();
+  const pEmail = (prefill.get('email') || '').trim();
+  const pPhone = (prefill.get('phone') || '').replace(/\D/g, '').slice(0, 10);
+  const pInterest = (prefill.get('interest') || '').trim();
+  const pNotes = (prefill.get('notes') || '').trim();
+  if (pName) document.getElementById('schedName').value = pName;
+  if (pEmail) document.getElementById('schedEmail').value = pEmail;
+  if (pPhone) phoneEl.value = pPhone;
+  if (pNotes) document.getElementById('schedNotes').value = pNotes;
+  if (pInterest) {
+    const sel = document.getElementById('schedInterest');
+    const match = Array.from(sel.options).find(o => o.text.toLowerCase().includes(pInterest.toLowerCase()) || pInterest.toLowerCase().includes(o.text.toLowerCase()));
+    if (match) sel.value = match.value;
+  }
+  if (pName || pEmail || pPhone) {
+    statusEl.className = 'sched-status ok';
+    statusEl.textContent = 'Your enquiry details are pre-filled below. Please pick a date and a 30-minute time slot to confirm your meeting.';
+  }
+
   loadSlots(dateInput.value);
 })();
 if (document.getElementById('year')) document.getElementById('year').textContent = new Date().getFullYear();
