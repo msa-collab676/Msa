@@ -97,8 +97,10 @@ function msa_send_via_smtp(string $to, string $encodedSubject, string $rawHeader
         return false;
     }
 
-    $msg = "To: <{$to}>\r\nSubject: {$encodedSubject}\r\n{$rawHeaders}\r\n\r\n{$rawBody}\r\n.";
-    $msg = preg_replace('/^\./m', '..', $msg);
+    $msg = "To: <{$to}>\r\nSubject: {$encodedSubject}\r\n{$rawHeaders}\r\n\r\n{$rawBody}";
+    $msg = preg_replace("/\r\n|\r|\n/", "\r\n", $msg);
+    $msg = preg_replace('/^\./m', '..', $msg) . "\r\n.";
+    stream_set_timeout($fp, 15);
     $ok = msa_smtp_cmd($fp, $msg, [250], $resp);
     if (!$ok) {
         $error = "SMTP DATA failed: {$resp}";
