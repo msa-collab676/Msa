@@ -500,7 +500,6 @@ function wireEnquiryForms() {
         sourcePage: form.dataset.msaEnquiry || window.location.pathname
       };
       const interest = getVal('[name="interest"], #interest, #type');
-      if (!payload.name || (!payload.phone && !payload.email)) return;
 
       const buildBookUrl = () => {
         const bp = getBasePrefix();
@@ -517,15 +516,20 @@ function wireEnquiryForms() {
         return `${bp}book-appointment.html${qs ? `?${qs}` : ""}`;
       };
 
-      statusEl.textContent = "Submitting your enquiry...";
-      try {
-        await submitPublicEnquiry(payload);
-        statusEl.textContent = "Redirecting you to book an appointment slot...";
-        window.location.href = buildBookUrl();
-      } catch (err) {
-        console.error("[MSA Enquiry] Submit failed:", err);
-        statusEl.textContent = err.message || "Could not submit your enquiry. Please try again.";
+      const targetUrl = buildBookUrl();
+      statusEl.textContent = "Redirecting to appointment booking...";
+
+      if (payload.name && (payload.phone || payload.email)) {
+        try {
+          await Promise.race([
+            submitPublicEnquiry(payload).catch((err) => console.error("[MSA Enquiry] Submit failed:", err)),
+            new Promise((resolve) => setTimeout(resolve, 250))
+          ]);
+        } catch (err) {
+          console.error("[MSA Enquiry] Submit failed:", err);
+        }
       }
+      window.location.href = targetUrl;
     }, true);
   });
 }

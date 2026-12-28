@@ -166,35 +166,25 @@ body{padding-top:96px!important}
       setErr(el,'');
     });
   });
-  form.addEventListener('submit',async function(e){
+  form.addEventListener('submit',function(e){
     e.preventDefault();
-    const ids=['fullname','email','phone','type','message'];
-    let firstBad=null;
-    ids.forEach(id=>{
-      const el=document.getElementById(id);
-      const msg=validateField(el);
-      setErr(el,msg);
-      if(msg&&!firstBad)firstBad=el;
-    });
-    const status=document.getElementById('formStatus');
-    if(firstBad){
-      status.textContent='Please correct the highlighted fields above.';
-      firstBad.focus();
-      return;
-    }
     const dest=document.getElementById('destination').value;
     const msgVal=document.getElementById('message').value.trim();
     const noteParts=[];
     if(dest)noteParts.push('Destination: '+dest);
     if(msgVal)noteParts.push(msgVal);
-    const params=new URLSearchParams({
-      name:document.getElementById('fullname').value.trim(),
-      email:document.getElementById('email').value.trim(),
-      phone:document.getElementById('phone').value.trim(),
-      interest:document.getElementById('type').value,
-      notes:noteParts.join(' | ')
-    });
-    window.location.href='../book-appointment.html?'+params.toString();
+    const params=new URLSearchParams();
+    const n=document.getElementById('fullname').value.trim();
+    const em=document.getElementById('email').value.trim();
+    const ph=document.getElementById('phone').value.trim();
+    const tp=document.getElementById('type').value;
+    if(n)params.set('name',n);
+    if(em)params.set('email',em);
+    if(ph)params.set('phone',ph);
+    if(tp)params.set('interest',tp);
+    if(noteParts.length)params.set('notes',noteParts.join(' | '));
+    const qs=params.toString();
+    window.location.href='../book-appointment.html'+(qs?'?'+qs:'');
   });
 })();</script><footer class="site-footer">
   <div class="footer-container">
@@ -280,4 +270,4 @@ body{padding-top:96px!important}
       </div>
     </div>
   </div>
-</footer><script>document.getElementById('year').textContent=new Date().getFullYear()</script><script type="module" data-base-prefix="../" src="../js/public-sync.js?v=5"></script></body></html>
+</footer><script>document.getElementById('year').textContent=new Date().getFullYear()</script><script type="module" data-base-prefix="../" src="../js/public-sync.js?v=6"></script></body></html>

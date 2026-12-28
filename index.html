@@ -624,22 +624,19 @@ function closeModal(){document.getElementById('modal').classList.remove('open');
   });
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    const fields=[document.getElementById('name'),document.getElementById('email'),document.getElementById('phone'),form.querySelector('input[type="checkbox"]')];
-    let firstBad=null;
-    fields.forEach(el=>{
-      const msg=validateField(el);
-      setErr(el,msg);
-      if(msg&&!firstBad)firstBad=el;
-    });
-    if(firstBad){firstBad.focus();return;}
-    const params=new URLSearchParams({
-      name:document.getElementById('name').value.trim(),
-      email:document.getElementById('email').value.trim(),
-      phone:document.getElementById('phone').value.trim(),
-      interest:document.getElementById('interest').value,
-      notes:document.getElementById('message').value.trim()
-    });
-    window.location.href=`book-appointment.html?${params.toString()}`;
+    const params=new URLSearchParams();
+    const n=document.getElementById('name').value.trim();
+    const em=document.getElementById('email').value.trim();
+    const ph=document.getElementById('phone').value.trim();
+    const intr=document.getElementById('interest').value;
+    const msg=document.getElementById('message').value.trim();
+    if(n)params.set('name',n);
+    if(em)params.set('email',em);
+    if(ph)params.set('phone',ph);
+    if(intr)params.set('interest',intr);
+    if(msg)params.set('notes',msg);
+    const qs=params.toString();
+    window.location.href='book-appointment.html'+(qs?'?'+qs:'');
   });
 })();
 (function(){
