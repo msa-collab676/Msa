@@ -22,7 +22,7 @@ import {
   downloadJsonFile,
   downloadCsvFile,
   validateBackupObject
-} from "../js/supabase-service.js";
+} from "../js/supabase-service.js?v=6";
 
 const BASE_PREFIX = "../";
 
@@ -52,7 +52,7 @@ const TAB_META = {
   testimonials: { title: "Student Video Stories", sub: "Manage student video testimonials, university highlights, and thumbnails." },
   resources: { title: "Guides & FAQs", sub: "Edit study abroad guides and frequently asked questions." },
   services: { title: "Services & Team", sub: "Manage Student Services, Institutional Services, and Leadership profiles." },
-  media: { title: "Hero & Media Gallery", sub: "Manage hero backdrops, local MP4 paths, YouTube links, and Cloudinary images (max 10 MB)." },
+  media: { title: "Hero & Media Gallery", sub: "Manage hero backdrops, local MP4 paths, YouTube links, and desktop image uploads (max 10 MB)." },
   site: { title: "Banner & Site Info", sub: "Control your top banner, homepage hero text, About story, contact info, and social links." },
   enquiries: { title: "Student Enquiries Inbox", sub: "Track website form leads, update follow-up status, call/WhatsApp, and export to Excel." },
   backup: { title: "Backup & Settings", sub: "Download full backups, restore saved copies, export individual files, and check connection status." }
@@ -270,7 +270,7 @@ function wireCloudinary(fileId, urlId, previewId) {
     const file = fileEl.files && fileEl.files[0];
     if (!file) return;
     try {
-      toast("Uploading image to Cloudinary...", "info");
+      toast("Uploading image...", "info");
       const res = await uploadImageToCloudinary(file);
       urlEl.value = res.url;
       refresh();
@@ -399,10 +399,12 @@ function renderDashboard() {
       : "<strong>Offline Preview Mode:</strong> Changes save in this browser. Export a Full Backup anytime or connect Supabase in <code>js/config.js</code>."
   });
   checks.push({
-    dot: isCloudinaryConfigured() ? "ok" : "info",
-    text: isCloudinaryConfigured()
-      ? "<strong>Image Uploads Ready:</strong> Cloudinary is connected (images only, max 10 MB)."
-      : "<strong>Cloudinary Optional:</strong> You can paste image URLs now, or add Cloudinary keys in <code>js/config.js</code> later."
+    dot: isSupabaseConfigured() || isCloudinaryConfigured() ? "ok" : "info",
+    text: isSupabaseConfigured()
+      ? "<strong>Image Uploads Ready:</strong> Desktop image uploads save directly to Supabase Storage (<code>msa-images</code>, max 10 MB)."
+      : (isCloudinaryConfigured()
+          ? "<strong>Image Uploads Ready:</strong> Cloudinary is connected (images only, max 10 MB)."
+          : "<strong>Offline Image URLs:</strong> Paste image URLs while offline, or connect Supabase in <code>js/config.js</code>.")
   });
   if (c.secondaryEmailVerified === false || c.officeHoursVerified === false) {
     checks.push({
@@ -1076,7 +1078,7 @@ function openMediaEditor(existing) {
     <div class="form-grid">
       <div class="field full"><label for="md-title">Title *</label><input id="md-title" type="text" required value="${esc(m.title)}" /></div>
       <div class="field"><label for="md-sec">Section</label><select id="md-sec"><option value="hero" ${m.section === "hero" ? "selected" : ""}>Hero Backdrop</option><option value="gallery" ${m.section === "gallery" ? "selected" : ""}>Gallery &amp; Stories</option></select></div>
-      <div class="field"><label for="md-kind">Type</label><select id="md-kind"><option value="image" ${m.kind === "image" ? "selected" : ""}>Image (Cloudinary / Local)</option><option value="video-local" ${m.kind === "video-local" ? "selected" : ""}>Local MP4</option><option value="video-cdn" ${m.kind === "video-cdn" ? "selected" : ""}>Mixkit / CDN MP4</option><option value="video-youtube" ${m.kind === "video-youtube" ? "selected" : ""}>YouTube Link</option></select></div>
+      <div class="field"><label for="md-kind">Type</label><select id="md-kind"><option value="image" ${m.kind === "image" ? "selected" : ""}>Image (Upload / Local / URL)</option><option value="video-local" ${m.kind === "video-local" ? "selected" : ""}>Local MP4</option><option value="video-cdn" ${m.kind === "video-cdn" ? "selected" : ""}>Mixkit / CDN MP4</option><option value="video-youtube" ${m.kind === "video-youtube" ? "selected" : ""}>YouTube Link</option></select></div>
       <div class="field full"><label for="md-src">Source URL or Path (Upload IMAGES only, max 10 MB)</label><div class="upload-row"><input id="md-src" type="text" style="flex:1;" value="${esc(m.src)}" /><label class="btn btn-secondary btn-sm upload-btn">${SVG.upload}<span>Upload</span><input id="md-src-file" type="file" accept="image/*" /></label></div><div class="img-preview-box" hidden><img id="md-src-preview" alt="Preview" /></div></div>
       <div class="field"><label for="md-poster">Poster Image URL</label><input id="md-poster" type="text" value="${esc(m.poster || "")}" /></div>
       <div class="field"><label for="md-yt">YouTube URL</label><input id="md-yt" type="text" value="${esc(m.youtubeUrl || "")}" /></div>
@@ -1324,7 +1326,7 @@ function renderSettingsStatus() {
   const list = document.getElementById("settings-status-list");
   list.innerHTML = [
     { ok: isSupabaseConfigured(), label: "Supabase Live Database & Auth", detail: isSupabaseConfigured() ? "Connected via js/config.js" : "Not configured yet — running in safe Offline Preview Mode" },
-    { ok: isCloudinaryConfigured(), label: "Cloudinary Image Uploads (max 10 MB)", detail: isCloudinaryConfigured() ? "Ready for direct image uploads" : "Not configured yet — paste image URLs or add keys in js/config.js" },
+    { ok: isSupabaseConfigured() || isCloudinaryConfigured(), label: "Desktop Image Uploads (max 10 MB)", detail: isSupabaseConfigured() ? "Ready via Supabase Storage (msa-images bucket)" : (isCloudinaryConfigured() ? "Ready via Cloudinary" : "Not configured yet — paste image URLs") },
     { ok: true, label: "English-Only Mode", detail: "Active across all 10 Admin Panel tabs" },
     { ok: true, label: "Automatic Local Draft Safety", detail: "Protects offline edits in your browser until you export" }
   ].map((s) => `<li><span class="chk-dot ${s.ok ? "ok" : "warn"}"></span><div><strong>${esc(s.label)}:</strong> ${esc(s.detail)}</div></li>`).join("");

@@ -289,38 +289,68 @@ export function clearLocalDrafts() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Cloudinary Unsigned Image Upload (IMAGES ONLY, max 10 MB)                  */
+/* Image Upload: Supabase Storage ("msa-images", default) or Cloudinary       */
+/* IMAGES ONLY, max 10 MB                                                     */
 /* -------------------------------------------------------------------------- */
 
 export async function uploadImageToCloudinary(file) {
   if (!file) throw new Error("No file selected.");
   if (!file.type || !file.type.startsWith("image/")) {
-    throw new Error("Only image files are allowed for Cloudinary uploads. Keep videos as local MP4 paths, Mixkit/CDN URLs, or YouTube URLs.");
+    throw new Error("Only image files (JPG, PNG, WebP, GIF, SVG) are allowed. Keep videos as local MP4 paths, Mixkit/CDN URLs, or YouTube URLs.");
   }
   const maxBytes = (MSA_CONFIG.cloudinary && MSA_CONFIG.cloudinary.maxImageBytes) || (10 * 1024 * 1024);
   if (file.size > maxBytes) {
     const mb = (file.size / (1024 * 1024)).toFixed(1);
     throw new Error(`Image is ${mb} MB. Maximum allowed size is 10 MB.`);
   }
-  if (!isCloudinaryConfigured()) {
-    throw new Error("Cloudinary is not configured yet in js/config.js. You can paste an image URL instead.");
+
+  // Primary: Supabase Storage public bucket "msa-images" (zero extra account needed!)
+  if (isSupabaseConfigured()) {
+    const sb = await ensureSupabase();
+    const safeName = String(file.name || "image.jpg")
+      .toLowerCase()
+      .replace(/[^a-z0-9._-]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 64) || "image.jpg";
+    const filePath = `uploads/${Date.now()}-${Math.random().toString(36).slice(2, 6)}-${safeName}`;
+    const { error: uploadErr } = await sb.storage
+      .from("msa-images")
+      .upload(filePath, file, {
+        cacheControl: "31536000",
+        contentType: file.type,
+        upsert: false
+      });
+    if (uploadErr) {
+      console.error("[MSA Storage] Supabase upload error:", uploadErr);
+      throw new Error(uploadErr.message || "Supabase Storage upload failed. Make sure you are signed in as an admin.");
+    }
+    const { data: pubData } = sb.storage.from("msa-images").getPublicUrl(filePath);
+    if (!pubData || !pubData.publicUrl) {
+      throw new Error("Uploaded, but could not generate public image URL.");
+    }
+    return { url: pubData.publicUrl, path: filePath, provider: "supabase" };
   }
 
-  const { cloudName, uploadPreset, folder } = MSA_CONFIG.cloudinary;
-  const formData = new FormData();
-  formData.append("file", file);
-  formData.append("upload_preset", uploadPreset);
-  if (folder) formData.append("folder", folder);
+  // Fallback: Cloudinary unsigned upload if configured in js/config.js
+  if (isCloudinaryConfigured()) {
+    const { cloudName, uploadPreset, folder } = MSA_CONFIG.cloudinary;
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", uploadPreset);
+    if (folder) formData.append("folder", folder);
 
-  const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`;
-  const res = await fetch(endpoint, { method: "POST", body: formData });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const msg = (body && body.error && body.error.message) || `Upload failed (HTTP ${res.status})`;
-    console.error("[MSA Cloudinary] Upload error:", body);
-    throw new Error(msg);
+    const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`;
+    const res = await fetch(endpoint, { method: "POST", body: formData });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = (body && body.error && body.error.message) || `Upload failed (HTTP ${res.status})`;
+      console.error("[MSA Cloudinary] Upload error:", body);
+      throw new Error(msg);
+    }
+    return { url: body.secure_url, publicId: body.public_id, width: body.width, height: body.height, provider: "cloudinary" };
   }
-  return { url: body.secure_url, publicId: body.public_id, width: body.width, height: body.height };
+
+  throw new Error("Image upload requires Supabase (or Cloudinary) configured in js/config.js. You can paste an image URL instead.");
 }
 
 /* -------------------------------------------------------------------------- */
