@@ -487,7 +487,8 @@ body{padding-top:96px!important}
       } else {
         const b = data.booking;
         statusEl.className = 'sched-status ok';
-        statusEl.innerHTML = `<strong>Meeting Confirmed!</strong><br>Date: ${b.date} · ${b.slot_label}<br>Meeting Link: <a href="${b.meeting_link}" target="_blank" rel="noopener noreferrer" style="color:#08285c;font-weight:700;text-decoration:underline">${b.meeting_link}</a><br>Confirmation &amp; calendar invite sent to <strong>${b.email}</strong> and <strong>connect@mystoryabroad.com</strong>.<br><a href="${b.cancel_url}" style="color:#c90012;font-weight:700;text-decoration:underline;display:inline-block;margin-top:8px">Cancel this meeting</a>`;
+        const linkHtml = b.meeting_link ? `<br>Meeting Link: <a href="${b.meeting_link}" target="_blank" rel="noopener noreferrer" style="color:#08285c;font-weight:700;text-decoration:underline">${b.meeting_link}</a>` : '';
+        statusEl.innerHTML = `<strong>Meeting Confirmed!</strong><br>Date: ${b.date} · ${b.slot_label}${linkHtml}<br>Confirmation &amp; calendar invite sent to <strong>${b.email}</strong> and <strong>connect@mystoryabroad.com</strong>.<br><a href="${b.cancel_url}" style="color:#c90012;font-weight:700;text-decoration:underline;display:inline-block;margin-top:8px">Cancel this meeting</a>`;
         form.reset();
         loadSlots(selectedDate);
       }

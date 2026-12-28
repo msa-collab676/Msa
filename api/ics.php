@@ -27,7 +27,7 @@ function msa_build_ics(array $meeting, string $method = 'REQUEST'): string
     $summary = msa_escape_ics('MSA Counselling Meeting: ' . $meeting['name'] . ' (' . $meeting['interest'] . ')');
     $cancelUrl = MSA_SITE_URL . '/cancel.php?token=' . urlencode($meeting['cancel_token']);
     $meetingLink = trim((string)($meeting['meeting_link'] ?? ''));
-    $descRaw = "Meeting Link: " . ($meetingLink !== '' ? $meetingLink : 'To be shared') . "\nStudent/Contact: {$meeting['name']}\nEmail: {$meeting['email']}\nPhone: {$meeting['phone']}\nTopic: {$meeting['interest']}\nNotes: " . ($meeting['notes'] ?: 'None') . "\n\nCancel or manage: {$cancelUrl}";
+    $descRaw = ($meetingLink !== '' ? "Meeting Link: {$meetingLink}\n" : '') . "Student/Contact: {$meeting['name']}\nEmail: {$meeting['email']}\nPhone: {$meeting['phone']}\nTopic: {$meeting['interest']}\nNotes: " . ($meeting['notes'] ?: 'None') . "\n\nCancel or manage: {$cancelUrl}";
     $desc = msa_escape_ics($descRaw);
     $location = msa_escape_ics($meetingLink !== '' ? $meetingLink : 'My Story Abroad (MSA), Vadodara / Online');
 

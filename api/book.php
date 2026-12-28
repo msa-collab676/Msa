@@ -70,7 +70,7 @@ if (!preg_match('/^\d{10}$/', $phone)) {
 
 $uid = 'msa-mtg-' . bin2hex(random_bytes(8)) . '@mystoryabroad.com';
 $cancelToken = bin2hex(random_bytes(24));
-$meetingLink = (MSA_MEETING_LINK !== '') ? MSA_MEETING_LINK : ('https://meet.jit.si/MSA-' . strtoupper(bin2hex(random_bytes(5))));
+$meetingLink = MSA_MEETING_LINK;
 $createdAt = $now->format('Y-m-d H:i:s');
 
 $pdo = msa_get_db();
@@ -142,7 +142,7 @@ if (function_exists('litespeed_finish_request')) {
     fastcgi_finish_request();
 }
 
-$ics = msa_build_ics($meeting, 'REQUEST');
+$ics = msa_build_ics($meeting, 'PUBLISH');
 $userHtml = msa_email_card(
     'Meeting Confirmed',
     'Your 30-minute consultation with My Story Abroad (MSA) is confirmed. A calendar invite (.ics) is attached, and you will receive reminders 1 day and 30 minutes before the meeting.',
@@ -154,5 +154,5 @@ $repHtml = msa_email_card(
     $meeting
 );
 
-msa_send_email($email, "MSA Meeting Confirmed: {$date} at {$slotLabel}", $userHtml, $ics, 'REQUEST');
-msa_send_email(MSA_REP_EMAIL, "New MSA Meeting Booked: {$name} ({$date} {$slotLabel})", $repHtml, $ics, 'REQUEST');
+msa_send_email($email, "MSA Meeting Confirmed: {$date} at {$slotLabel}", $userHtml, $ics, 'PUBLISH');
+msa_send_email(MSA_REP_EMAIL, "New MSA Meeting Booked: {$name} ({$date} {$slotLabel})", $repHtml, $ics, 'PUBLISH');

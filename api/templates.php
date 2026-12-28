@@ -24,18 +24,16 @@ function msa_email_card(string $heading, string $intro, array $meeting, bool $is
     $safeLink = htmlspecialchars($meetingLink, ENT_QUOTES, 'UTF-8');
 
     $linkRowHtml = '';
-    $joinBtnHtml = '';
     if (!$isCancelled && $meetingLink !== '') {
         $linkRowHtml = "<tr><td style=\"padding:10px 14px;font-size:13px;color:#526079;border-bottom:1px solid #eee;\"><strong>Meeting Link</strong></td><td style=\"padding:10px 14px;font-size:13px;color:#071b42;border-bottom:1px solid #eee;\"><a href=\"{$safeLink}\" style=\"color:#08285c;font-weight:700;word-break:break-all;\">{$safeLink}</a></td></tr>";
-        $joinBtnHtml = "<a href=\"{$safeLink}\" style=\"display:inline-block;margin:10px 10px 0 0;padding:10px 18px;background:#08285c;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;font-size:13px;\">Join Meeting</a>";
     }
 
     $actionHtml = '';
     if (!$isCancelled) {
         $actionHtml = <<<HTML
-        <p style="margin:20px 0 0;font-size:13px;color:#526079;">
-          Use the button below to join at your scheduled time, or cancel anytime:<br>
-          {$joinBtnHtml}<a href="{$cancelUrl}" style="display:inline-block;margin-top:10px;padding:10px 18px;background:#c90012;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;font-size:13px;">Cancel Meeting</a>
+        <p style="margin:18px 0 0;font-size:13px;line-height:1.6;color:#526079;">
+          Need to cancel or reschedule? You can cancel this appointment here:<br>
+          <a href="{$cancelUrl}" style="color:#c90012;font-weight:700;text-decoration:underline;">Cancel Meeting</a>
         </p>
 HTML;
     } elseif ($cancelNote !== '') {
