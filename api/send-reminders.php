@@ -34,7 +34,7 @@ foreach ($rows as $meeting) {
     }
 
     $slotLabel = msa_format_slot_label($meeting['meeting_time']);
-    $ics = msa_build_ics($meeting, 'PUBLISH');
+    $ics = msa_build_ics($meeting, 'REQUEST');
 
     // 1) 24-hour reminder: send when <= 24h30m (88200s) and > 2h (7200s) before start
     if ((int)$meeting['reminder_24h_sent'] === 0 && $diff <= 88200 && $diff > 7200) {
@@ -48,8 +48,8 @@ foreach ($rows as $meeting) {
             "Reminder: You have a consultation with {$meeting['name']} within the next 24 hours.",
             $meeting
         );
-        msa_send_email($meeting['email'], "Reminder (1 Day Left): MSA Meeting on {$meeting['meeting_date']} at {$slotLabel}", $uHtml, $ics, 'PUBLISH');
-        msa_send_email(MSA_REP_EMAIL, "Reminder (1 Day Left): {$meeting['name']} on {$meeting['meeting_date']} at {$slotLabel}", $rHtml, $ics, 'PUBLISH');
+        msa_send_email($meeting['email'], "Reminder (1 Day Left): MSA Meeting on {$meeting['meeting_date']} at {$slotLabel}", $uHtml, $ics, 'REQUEST');
+        msa_send_email(MSA_REP_EMAIL, "Reminder (1 Day Left): {$meeting['name']} on {$meeting['meeting_date']} at {$slotLabel}", $rHtml, $ics, 'REQUEST');
         $pdo->prepare('UPDATE meetings SET reminder_24h_sent = 1 WHERE id = :id')->execute([':id' => $meeting['id']]);
         $sent24h++;
     }
@@ -66,8 +66,8 @@ foreach ($rows as $meeting) {
             "Reminder: Your consultation with {$meeting['name']} starts in about 30 minutes.",
             $meeting
         );
-        msa_send_email($meeting['email'], "Starting Soon (30 Mins): MSA Meeting at {$slotLabel}", $uHtml, $ics, 'PUBLISH');
-        msa_send_email(MSA_REP_EMAIL, "Starting Soon (30 Mins): {$meeting['name']} at {$slotLabel}", $rHtml, $ics, 'PUBLISH');
+        msa_send_email($meeting['email'], "Starting Soon (30 Mins): MSA Meeting at {$slotLabel}", $uHtml, $ics, 'REQUEST');
+        msa_send_email(MSA_REP_EMAIL, "Starting Soon (30 Mins): {$meeting['name']} at {$slotLabel}", $rHtml, $ics, 'REQUEST');
         $pdo->prepare('UPDATE meetings SET reminder_30m_sent = 1 WHERE id = :id')->execute([':id' => $meeting['id']]);
         $sent30m++;
     }
