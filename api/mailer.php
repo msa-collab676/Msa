@@ -79,12 +79,14 @@ function msa_send_via_smtp(string $to, string $encodedSubject, string $rawHeader
         }
     }
 
-    if (!msa_smtp_cmd($fp, 'AUTH LOGIN', [334], $resp) ||
-        !msa_smtp_cmd($fp, base64_encode(MSA_SMTP_USER), [334], $resp) ||
-        !msa_smtp_cmd($fp, base64_encode(MSA_SMTP_PASS), [235], $resp)) {
-        $error = "SMTP Auth failed: {$resp}";
-        fclose($fp);
-        return false;
+    if (MSA_SMTP_USER !== '' && MSA_SMTP_PASS !== '') {
+        if (!msa_smtp_cmd($fp, 'AUTH LOGIN', [334], $resp) ||
+            !msa_smtp_cmd($fp, base64_encode(MSA_SMTP_USER), [334], $resp) ||
+            !msa_smtp_cmd($fp, base64_encode(MSA_SMTP_PASS), [235], $resp)) {
+            $error = "SMTP Auth failed: {$resp}";
+            fclose($fp);
+            return false;
+        }
     }
 
     if (!msa_smtp_cmd($fp, 'MAIL FROM:<' . MSA_FROM_EMAIL . '>', [250], $resp) ||
@@ -162,7 +164,7 @@ function msa_send_email(string $to, string $subject, string $htmlBody, ?string $
 
     $body .= "--{$mixedBoundary}--";
 
-    if (MSA_SMTP_HOST !== '' && MSA_SMTP_USER !== '' && MSA_SMTP_PASS !== '') {
+    if (MSA_SMTP_HOST !== '') {
         $smtpErr = '';
         if (msa_send_via_smtp($to, $encodedSubject, implode("\r\n", $headers), $body, $smtpErr)) {
             msa_mail_log("SMTP OK to {$to} ({$icsMethod})");
