@@ -475,11 +475,42 @@ async function hydrateAboutPage(basePrefix, site) {
   }
 }
 
+function isLikelySpamEnquiry(payload) {
+  const name = String(payload.name || "").trim();
+  const email = String(payload.email || "").trim().toLowerCase();
+  const msg = String(payload.message || "").trim();
+  if (/@(vtext\.com|txt\.att\.net|tmomail\.net|messaging\.sprintpcs\.com|sms\.myboostmobile\.com)$/.test(email)) return true;
+  if (email.endsWith("@gmail.com") && (email.split("@")[0].split(".").length - 1) >= 4) return true;
+  if (/^\d{7,}$/.test(msg)) return true;
+  if (name && !/\s/.test(name) && name.length >= 12 && (name.slice(1).match(/[A-Z]/g) || []).length >= 3) return true;
+  if (msg && !/\s/.test(msg) && msg.length >= 12 && (msg.slice(1).match(/[A-Z]/g) || []).length >= 3) return true;
+  const words = name.toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z]/g, "")).filter(Boolean);
+  for (const w of words) {
+    if (w.length >= 5 && !/[aeiou]/.test(w)) return true;
+    if (/[bcdfghjklmnpqrstvwxyz]{5,}/.test(w)) return true;
+  }
+  return false;
+}
+
 function wireEnquiryForms() {
   const forms = document.querySelectorAll("form[data-msa-enquiry], #enquiryForm, #consultation");
   forms.forEach((form) => {
     if (form.dataset.msaWired === "1") return;
     form.dataset.msaWired = "1";
+    const loadedAt = Date.now();
+
+    // Inject invisible honeypot field to trap automated form bots
+    if (!form.querySelector('input[name="msa_hp_website"]')) {
+      const hp = document.createElement("input");
+      hp.type = "text";
+      hp.name = "msa_hp_website";
+      hp.tabIndex = -1;
+      hp.autocomplete = "off";
+      hp.setAttribute("aria-hidden", "true");
+      hp.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;";
+      form.appendChild(hp);
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -491,6 +522,7 @@ function wireEnquiryForms() {
         return p;
       })();
       const getVal = (sel) => (form.querySelector(sel)?.value || "").trim();
+      const honeypot = getVal('input[name="msa_hp_website"]');
       const payload = {
         name: getVal('[name="name"], #fullname, #name'),
         email: getVal('[name="email"], #email'),
@@ -519,7 +551,8 @@ function wireEnquiryForms() {
       const targetUrl = buildBookUrl();
       statusEl.textContent = "Redirecting to appointment booking...";
 
-      if (payload.name && (payload.phone || payload.email)) {
+      const isBot = Boolean(honeypot) || (Date.now() - loadedAt < 2000) || isLikelySpamEnquiry(payload);
+      if (!isBot && payload.name && (payload.phone || payload.email)) {
         try {
           await Promise.race([
             submitPublicEnquiry(payload).catch((err) => console.error("[MSA Enquiry] Submit failed:", err)),
