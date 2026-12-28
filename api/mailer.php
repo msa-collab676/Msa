@@ -123,13 +123,120 @@ function msa_html_to_plain(string $html): string
     return trim($text);
 }
 
+function msa_send_via_resend(string $to, string $subject, string $htmlBody, string $plainBody, ?string $icsContent, string $icsMethod, string &$error = ''): bool
+{
+    if (!function_exists('curl_init')) {
+        $error = 'cURL not available';
+        return false;
+    }
+    $payload = [
+        'from' => MSA_FROM_NAME . ' <' . MSA_FROM_EMAIL . '>',
+        'to' => [$to],
+        'reply_to' => MSA_REP_EMAIL,
+        'subject' => $subject,
+        'html' => $htmlBody,
+        'text' => $plainBody,
+    ];
+    if ($icsContent !== null && $icsContent !== '') {
+        $filename = ($icsMethod === 'CANCEL') ? 'meeting-cancelled.ics' : 'meeting-invite.ics';
+        $payload['attachments'] = [[
+            'filename' => $filename,
+            'content' => base64_encode($icsContent),
+            'content_type' => 'text/calendar; method=' . $icsMethod,
+        ]];
+    }
+    $ch = curl_init('https://api.resend.com/emails');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 12,
+        CURLOPT_HTTPHEADER => [
+            'Authorization: Bearer ' . MSA_RESEND_API_KEY,
+            'Content-Type: application/json',
+        ],
+        CURLOPT_POSTFIELDS => json_encode($payload),
+    ]);
+    $resp = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curlErr = curl_error($ch);
+    curl_close($ch);
+    if ($code >= 200 && $code < 300) {
+        return true;
+    }
+    $error = "HTTP {$code}: " . ($curlErr ?: (string)$resp);
+    return false;
+}
+
+function msa_send_via_brevo(string $to, string $subject, string $htmlBody, string $plainBody, ?string $icsContent, string $icsMethod, string &$error = ''): bool
+{
+    if (!function_exists('curl_init')) {
+        $error = 'cURL not available';
+        return false;
+    }
+    $payload = [
+        'sender' => ['name' => MSA_FROM_NAME, 'email' => MSA_FROM_EMAIL],
+        'to' => [['email' => $to]],
+        'replyTo' => ['email' => MSA_REP_EMAIL, 'name' => MSA_FROM_NAME],
+        'subject' => $subject,
+        'htmlContent' => $htmlBody,
+        'textContent' => $plainBody,
+    ];
+    if ($icsContent !== null && $icsContent !== '') {
+        $filename = ($icsMethod === 'CANCEL') ? 'meeting-cancelled.ics' : 'meeting-invite.ics';
+        $payload['attachment'] = [[
+            'name' => $filename,
+            'content' => base64_encode($icsContent),
+        ]];
+    }
+    $ch = curl_init('https://api.brevo.com/v3/smtp/email');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 12,
+        CURLOPT_HTTPHEADER => [
+            'api-key: ' . MSA_BREVO_API_KEY,
+            'Content-Type: application/json',
+            'Accept: application/json',
+        ],
+        CURLOPT_POSTFIELDS => json_encode($payload),
+    ]);
+    $resp = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curlErr = curl_error($ch);
+    curl_close($ch);
+    if ($code >= 200 && $code < 300) {
+        return true;
+    }
+    $error = "HTTP {$code}: " . ($curlErr ?: (string)$resp);
+    return false;
+}
+
 function msa_send_email(string $to, string $subject, string $htmlBody, ?string $icsContent = null, string $icsMethod = 'REQUEST'): bool
 {
+    $plainBody = msa_html_to_plain($htmlBody);
+
+    if (defined('MSA_RESEND_API_KEY') && MSA_RESEND_API_KEY !== '') {
+        $apiErr = '';
+        if (msa_send_via_resend($to, $subject, $htmlBody, $plainBody, $icsContent, $icsMethod, $apiErr)) {
+            msa_mail_log("RESEND OK to {$to} ({$icsMethod})");
+            return true;
+        }
+        msa_mail_log("RESEND FAIL to {$to}: {$apiErr}");
+    }
+
+    if (defined('MSA_BREVO_API_KEY') && MSA_BREVO_API_KEY !== '') {
+        $apiErr = '';
+        if (msa_send_via_brevo($to, $subject, $htmlBody, $plainBody, $icsContent, $icsMethod, $apiErr)) {
+            msa_mail_log("BREVO OK to {$to} ({$icsMethod})");
+            return true;
+        }
+        msa_mail_log("BREVO FAIL to {$to}: {$apiErr}");
+    }
+
     $mixedBoundary = 'msa_mix_' . bin2hex(random_bytes(10));
     $altBoundary = 'msa_alt_' . bin2hex(random_bytes(10));
     $msgId = '<' . bin2hex(random_bytes(12)) . '@mystoryabroad.com>';
     $encodedSubject = preg_match('/[^\x20-\x7E]/', $subject) ? ('=?UTF-8?B?' . base64_encode($subject) . '?=') : $subject;
-    $plainBody = msa_html_to_plain($htmlBody);
 
     $headers = [
         'Date: ' . date('r'),
