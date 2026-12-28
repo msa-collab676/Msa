@@ -554,8 +554,11 @@ function openEventEditor(existing) {
   const emailVal = getMetaVal(["mail"], "vadodara.msa@gmail.com");
   const orgVal = getMetaVal(["org"], "My Story Abroad (MSA)");
   const supVal = getMetaVal(["support"], "");
-  const reservedKeys = new Set(["pin", "clock", "phone", "mail", "org", "support"]);
+  const reservedKeys = new Set(["pin", "clock", "phone", "mail", "org", "support", "photo"]);
   const extraMeta = existingMeta.filter((m) => Array.isArray(m) && !reservedKeys.has(m[0]));
+  const galleryPhotos = existingMeta
+    .filter((m) => Array.isArray(m) && m[0] === "photo" && String(m[1] || "").trim())
+    .map((m) => String(m[1]).trim());
 
   const sectionHead = (num, title) => `
     <div class="field full" style="margin-top:${num === 1 ? "0" : "10px"};padding-bottom:6px;border-bottom:1px solid var(--line,#e8e7e5);">
@@ -592,6 +595,18 @@ function openEventEditor(existing) {
 
       ${sectionHead(4, "Media &amp; Registration")}
       <div class="field full"><label for="ev-image">Cover Image (URL or Upload Image, max 10 MB)</label><div class="upload-row"><input id="ev-image" type="text" style="flex:1;" value="${esc(ev.image)}" /><label class="btn btn-secondary btn-sm upload-btn">${SVG.upload}<span>Upload</span><input id="ev-image-file" type="file" accept="image/*" /></label></div><div class="img-preview-box" hidden><img id="ev-image-preview" alt="Preview" /></div></div>
+      <div class="field full">
+        <label style="justify-content:space-between;">
+          <span>Event Gallery Photos (Multiple Images, max 10 MB each)</span>
+          <label class="btn btn-secondary btn-sm upload-btn">${SVG.upload}<span>Upload Photos</span><input id="ev-gallery-file" type="file" accept="image/*" multiple /></label>
+        </label>
+        <div class="upload-row" style="margin-top:6px;">
+          <input id="ev-gallery-url" type="text" style="flex:1;" placeholder="Or paste an image URL and click Add" />
+          <button type="button" class="btn btn-secondary btn-sm" id="ev-gallery-add-url">+ Add URL</button>
+        </div>
+        <div id="ev-gallery-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:10px;"></div>
+        <span class="field-hint">Select multiple images at once from your device. All uploaded photos appear in the event gallery.</span>
+      </div>
       <div class="field full"><label for="ev-video">Optional Highlight Video Path / URL</label><input id="ev-video" type="text" value="${esc(ev.videoUrl || "")}" placeholder="events/assets/events/...mp4 or YouTube URL" /></div>
       <div class="field"><label for="ev-cta">Button Text</label><input id="ev-cta" type="text" value="${esc(ev.cta)}" /></div>
       <div class="field"><label for="ev-url">Registration / Event Link</label><input id="ev-url" type="text" value="${esc(ev.url)}" placeholder="https://forms.gle/... or leave blank for Contact page" /></div>
@@ -612,6 +627,10 @@ function openEventEditor(existing) {
     pushMeta("mail", "ev-email");
     pushMeta("org", "ev-org");
     pushMeta("support", "ev-support");
+    galleryPhotos.forEach((p) => {
+      const val = String(p || "").trim();
+      if (val) meta.push(["photo", val]);
+    });
     document.querySelectorAll("#ev-meta-rows .meta-row").forEach((r) => {
       const t = r.querySelector(".meta-text").value.trim();
       if (t) meta.push([r.querySelector(".meta-icon").value, t]);
@@ -627,6 +646,63 @@ function openEventEditor(existing) {
   });
 
   wireCloudinary("ev-image-file", "ev-image", "ev-image-preview");
+
+  const galleryGrid = document.getElementById("ev-gallery-grid");
+  const galleryFile = document.getElementById("ev-gallery-file");
+  const galleryUrlInput = document.getElementById("ev-gallery-url");
+  const galleryAddBtn = document.getElementById("ev-gallery-add-url");
+  const renderGalleryGrid = () => {
+    if (!galleryGrid) return;
+    if (!galleryPhotos.length) {
+      galleryGrid.innerHTML = `<span class="field-hint" style="grid-column:1/-1;">No extra gallery photos added yet.</span>`;
+      return;
+    }
+    galleryGrid.innerHTML = galleryPhotos.map((src, idx) => `
+      <div style="position:relative;border:1px solid var(--line,#e8e7e5);border-radius:8px;overflow:hidden;background:#f7f7f6;aspect-ratio:1/1;">
+        <img src="${esc(resolveSrc(src))}" alt="Event photo ${idx + 1}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        <button type="button" data-gremove="${idx}" aria-label="Remove photo ${idx + 1}" title="Remove photo" style="position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:999px;border:0;background:rgba(6,27,60,0.85);color:#fff;font-size:14px;line-height:1;cursor:pointer;display:grid;place-items:center;">&times;</button>
+      </div>`).join("");
+    galleryGrid.querySelectorAll("[data-gremove]").forEach((btn) => {
+      btn.onclick = () => {
+        galleryPhotos.splice(Number(btn.dataset.gremove), 1);
+        renderGalleryGrid();
+      };
+    });
+  };
+  renderGalleryGrid();
+
+  if (galleryAddBtn && galleryUrlInput) {
+    galleryAddBtn.onclick = () => {
+      const url = galleryUrlInput.value.trim();
+      if (!url) return;
+      if (!galleryPhotos.includes(url)) galleryPhotos.push(url);
+      galleryUrlInput.value = "";
+      renderGalleryGrid();
+    };
+  }
+  if (galleryFile) {
+    galleryFile.addEventListener("change", async () => {
+      const files = Array.from(galleryFile.files || []);
+      if (!files.length) return;
+      let uploaded = 0;
+      for (let i = 0; i < files.length; i += 1) {
+        try {
+          toast(`Uploading photo ${i + 1} of ${files.length}...`, "info");
+          const res = await uploadImageToCloudinary(files[i]);
+          if (res && res.url && !galleryPhotos.includes(res.url)) {
+            galleryPhotos.push(res.url);
+            uploaded += 1;
+            renderGalleryGrid();
+          }
+        } catch (err) {
+          console.error("[MSA Admin] Gallery upload error:", err);
+          toast(err.message || `Failed to upload ${files[i].name}.`, "error");
+        }
+      }
+      galleryFile.value = "";
+      if (uploaded) toast(`Uploaded ${uploaded} photo${uploaded === 1 ? "" : "s"}! Click Save to publish.`, "success");
+    });
+  }
 
   const descEl = document.getElementById("ev-desc");
   const descCount = document.getElementById("ev-desc-count");

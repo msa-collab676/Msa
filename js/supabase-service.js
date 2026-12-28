@@ -496,7 +496,15 @@ export function normalizeEventForEventsPage(row) {
       src: imgSrc || "assets/img/events/discovery.jpg",
       alt: row.name || "My Story Abroad Event"
     },
-    photos: Array.isArray(row.photos) ? row.photos : [],
+    photos: (() => {
+      const fromMeta = meta
+        .filter((m) => Array.isArray(m) && m[0] === "photo" && String(m[1] || "").trim())
+        .map((m) => String(m[1]).trim().replace(/^events\//, ""));
+      const fromField = Array.isArray(row.photos)
+        ? row.photos.map((p) => (typeof p === "string" ? p : (p && p.src) || "")).filter(Boolean).map((s) => s.replace(/^events\//, ""))
+        : [];
+      return [...new Set([...fromField, ...fromMeta])];
+    })(),
     videos: row.videoUrl
       ? [{ src: row.videoUrl.replace(/^events\//, ""), title: row.name || "Event Highlight" }]
       : [],
