@@ -338,6 +338,25 @@ body{padding-top:96px!important}
   const submitBtn = document.getElementById('schedSubmitBtn');
   const phoneEl = document.getElementById('schedPhone');
 
+  // Pre-fill from enquiry form query params if present
+  (function prefillFromQuery() {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('name')) document.getElementById('schedName').value = q.get('name');
+    if (q.get('email')) document.getElementById('schedEmail').value = q.get('email');
+    if (q.get('phone')) phoneEl.value = q.get('phone').replace(/\D/g, '').slice(0, 10);
+    if (q.get('notes')) document.getElementById('schedNotes').value = q.get('notes');
+    const qInt = (q.get('interest') || '').toLowerCase();
+    if (qInt) {
+      const sel = document.getElementById('schedInterest');
+      for (const opt of sel.options) {
+        if (opt.value.toLowerCase().includes(qInt) || qInt.includes(opt.value.toLowerCase().split(' ')[0])) {
+          sel.value = opt.value;
+          break;
+        }
+      }
+    }
+  })();
+
   let selectedDate = '';
   let selectedTime = '';
   let selectedLabel = '';

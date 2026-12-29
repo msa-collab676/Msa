@@ -168,23 +168,31 @@ body{padding-top:96px!important}
   });
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    const dest=document.getElementById('destination').value;
-    const msgVal=document.getElementById('message').value.trim();
-    const noteParts=[];
-    if(dest)noteParts.push('Destination: '+dest);
-    if(msgVal)noteParts.push(msgVal);
-    const params=new URLSearchParams();
-    const n=document.getElementById('fullname').value.trim();
-    const em=document.getElementById('email').value.trim();
-    const ph=document.getElementById('phone').value.trim();
-    const tp=document.getElementById('type').value;
-    if(n)params.set('name',n);
-    if(em)params.set('email',em);
-    if(ph)params.set('phone',ph);
-    if(tp)params.set('interest',tp);
-    if(noteParts.length)params.set('notes',noteParts.join(' | '));
-    const qs=params.toString();
-    window.location.href='../book-appointment.html'+(qs?'?'+qs:'');
+    const ids=['fullname','email','phone','type','message'];
+    let firstBad=null;
+    ids.forEach(id=>{
+      const el=document.getElementById(id);
+      const msg=validateField(el);
+      setErr(el,msg);
+      if(msg&&!firstBad)firstBad=el;
+    });
+    const status=document.getElementById('formStatus');
+    if(firstBad){
+      status.textContent='Please correct the highlighted fields above.';
+      firstBad.focus();
+      return;
+    }
+    const params=new URLSearchParams({
+      name:document.getElementById('fullname').value.trim(),
+      email:document.getElementById('email').value.trim(),
+      phone:document.getElementById('phone').value.trim(),
+      interest:document.getElementById('type').value.trim(),
+      notes:[
+        document.getElementById('destination').value ? ('Destination: ' + document.getElementById('destination').value) : '',
+        document.getElementById('message').value.trim()
+      ].filter(Boolean).join(' | ')
+    });
+    window.location.href='../book-appointment.html?'+params.toString();
   });
 })();</script><footer class="site-footer">
   <div class="footer-container">
