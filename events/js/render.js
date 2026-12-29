@@ -39,7 +39,10 @@ function renderCardMarkup(event, query, index, activeCategory = 'all') {
   const locationHtml = highlightMatch(event.venue || event.location?.name || 'MSA Vadodara Centre', query);
   const capacityHtml = event.capacityNote ? highlightMatch(event.capacityNote, query) : '';
 
-  const coverSrc = event.coverImage || event.image?.src || '';
+  const rawCoverSrc = event.coverImage || event.image?.src || '';
+  const coverSrc = /^https?:|^data:/i.test(rawCoverSrc)
+    ? rawCoverSrc
+    : rawCoverSrc.replace(/^events\//, '');
   const coverAlt = event.image?.alt || event.title;
   const mediaMarkup = coverSrc
     ? `<img
@@ -48,7 +51,7 @@ function renderCardMarkup(event, query, index, activeCategory = 'all') {
         alt="${escapeHtml(coverAlt)}"
         width="640"
         height="400"
-        loading="lazy"
+        loading="eager"
         decoding="async"
         onerror="this.style.display='none';this.nextElementSibling.hidden=false;"
       />
