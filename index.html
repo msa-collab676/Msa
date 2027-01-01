@@ -691,7 +691,7 @@ function closeModal(){document.getElementById('modal').classList.remove('open');
     var b=evEl("div","evhl-card__date");b.appendChild(evEl("span","evhl-card__day",String(d.getDate())));b.appendChild(evEl("span","evhl-card__month",evMonths[d.getMonth()]));
     m.appendChild(b);m.appendChild(evEl("span","evhl-card__tag",e.tag));
     var body=evEl("div","evhl-card__body");body.appendChild(evEl("h3","evhl-card__title",e.name));body.appendChild(evEl("p","evhl-card__desc",e.desc));
-    var ul=evEl("ul","evhl-card__meta");e.meta.forEach(function(x){var li=evEl("li"),ic=evEl("span","evhl-card__icon",evIcons[x[0]]);ic.setAttribute("aria-hidden","true");li.appendChild(ic);li.appendChild(evEl("span","",x[1]));ul.appendChild(li)});
+    var ul=evEl("ul","evhl-card__meta");e.meta.forEach(function(x){if(!x||!evIcons[x[0]]||/^(https?:|data:)/i.test(String(x[1]||"")))return;var li=evEl("li"),ic=evEl("span","evhl-card__icon",evIcons[x[0]]);ic.setAttribute("aria-hidden","true");li.appendChild(ic);li.appendChild(evEl("span","",x[1]));ul.appendChild(li)});
     body.appendChild(ul);var f=evEl("div","evhl-card__footer");
     if(past){f.appendChild(evEl("span","evhl-card__cta done","Event Completed"))}else{var a=evEl("a","evhl-card__cta",e.cta+" \u2197");a.href=e.url||"contact/index.html";if(e.url){a.target="_blank";a.rel="noopener"}f.appendChild(a)}
     body.appendChild(f);c.appendChild(m);c.appendChild(body);return c;
@@ -1114,12 +1114,15 @@ setupInfiniteDestCarousel();
             const d = new Date((e.date || "2026-12-01") + "T00:00:00");
             const art = document.createElement("article");
             art.className = "evhl-card" + (e.isPast ? " past" : "");
-            const metaHtml = Array.isArray(e.meta) && e.meta.length
-              ? `<ul class="evhl-card__meta">${e.meta.map((m) => `<li><span class="evhl-card__icon" aria-hidden="true">${evIcons[m[0]] || "✦"}</span><span></span></li>`).join("")}</ul>`
+            const safeMeta = Array.isArray(e.meta)
+              ? e.meta.filter((m) => Array.isArray(m) && evIcons[m[0]] && String(m[1] || "").trim() && !/^(https?:|data:|events\/assets\/)/i.test(String(m[1]).trim())).slice(0, 3)
+              : [];
+            const metaHtml = safeMeta.length
+              ? `<ul class="evhl-card__meta">${safeMeta.map((m) => `<li><span class="evhl-card__icon" aria-hidden="true">${evIcons[m[0]]}</span><span></span></li>`).join("")}</ul>`
               : "";
             art.innerHTML = `
               <div class="evhl-card__media">
-                ${e.image ? `<img src="${e.image}" alt="" loading="lazy" decoding="async">` : ""}
+                ${e.image ? `<img src="${e.image}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ""}
                 <div class="evhl-card__date"><span class="evhl-card__day">${d.getDate()}</span><span class="evhl-card__month">${months[d.getMonth()] || ""}</span></div>
                 <span class="evhl-card__tag"></span>
               </div>
@@ -1134,9 +1137,9 @@ setupInfiniteDestCarousel();
             art.querySelector(".evhl-card__tag").textContent = e.tag;
             art.querySelector(".evhl-card__title").textContent = e.name;
             art.querySelector(".evhl-card__desc").textContent = e.desc;
-            if (Array.isArray(e.meta) && e.meta.length) {
+            if (safeMeta.length) {
               art.querySelectorAll(".evhl-card__meta li span:last-child").forEach((sp, i) => {
-                sp.textContent = e.meta[i]?.[1] || "";
+                sp.textContent = safeMeta[i]?.[1] || "";
               });
             }
             const cta = art.querySelector(".evhl-card__cta");

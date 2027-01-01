@@ -274,7 +274,7 @@ async function hydrateTestimonialsPage(basePrefix) {
         const mediaHtml = yt
           ? `<iframe src="${esc(yt)}" title="${esc(s.name)}" style="width:100%;aspect-ratio:16/9;border:0;" allowfullscreen loading="lazy"></iframe>`
           : (videoSrc
-              ? `<video controls playsinline preload="metadata" ${posterSrc ? `poster="${esc(posterSrc)}"` : ""} src="${esc(videoSrc)}" style="width:100%;aspect-ratio:16/9;background:#09285b;"></video>`
+              ? `<video controls playsinline preload="metadata" aria-label="${esc(s.name)} testimonial" ${posterSrc ? `poster="${esc(posterSrc)}"` : ""} src="${esc(videoSrc)}" style="width:100%;aspect-ratio:16/9;background:#09285b;"></video>`
               : (posterSrc ? `<img src="${esc(posterSrc)}" alt="${esc(s.name)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;">` : ""));
 
         const factsHtml = Array.isArray(s.facts) && s.facts.length

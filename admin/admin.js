@@ -219,18 +219,31 @@ function askConfirm(title, message, okLabel = "Delete") {
 }
 
 let _editorSubmit = null;
+let _lastEditorFocus = null;
 function openEditor(title, html, onSubmit, saveLabel = "Save") {
+  _lastEditorFocus = document.activeElement;
   document.getElementById("editor-title").textContent = title;
   document.getElementById("editor-body").innerHTML = html;
   document.getElementById("editor-save").textContent = saveLabel;
   _editorSubmit = onSubmit;
   document.getElementById("editor-backdrop").hidden = false;
+  const firstInput = document.getElementById("editor-body").querySelector("input, select, textarea, button");
+  if (firstInput) setTimeout(() => firstInput.focus(), 0);
 }
 function closeEditor() {
   document.getElementById("editor-backdrop").hidden = true;
   document.getElementById("editor-body").innerHTML = "";
   _editorSubmit = null;
+  if (_lastEditorFocus && typeof _lastEditorFocus.focus === "function") {
+    _lastEditorFocus.focus();
+  }
+  _lastEditorFocus = null;
 }
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !document.getElementById("editor-backdrop").hidden) {
+    closeEditor();
+  }
+});
 document.getElementById("editor-close").addEventListener("click", closeEditor);
 document.getElementById("editor-cancel").addEventListener("click", closeEditor);
 document.getElementById("editor-form").addEventListener("submit", async (e) => {
@@ -692,6 +705,11 @@ function openEventEditor(existing) {
           if (res && res.url && !galleryPhotos.includes(res.url)) {
             galleryPhotos.push(res.url);
             uploaded += 1;
+            const coverInput = document.getElementById("ev-image");
+            if (coverInput && !coverInput.value.trim()) {
+              coverInput.value = res.url;
+              coverInput.dispatchEvent(new Event("input"));
+            }
             renderGalleryGrid();
           }
         } catch (err) {

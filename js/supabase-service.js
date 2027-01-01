@@ -399,8 +399,18 @@ export function isEventPast(row) {
 }
 
 export function normalizeEventForHome(row) {
-  const meta = Array.isArray(row.meta) ? row.meta : [];
-  let image = row.image || "";
+  const rawMeta = Array.isArray(row.meta) ? row.meta : [];
+  const homeMetaKeys = new Set(["pin", "clock", "globe", "people"]);
+  const meta = rawMeta
+    .filter((m) => {
+      if (!Array.isArray(m) || !homeMetaKeys.has(m[0])) return false;
+      const val = String(m[1] || "").trim();
+      return Boolean(val && !/^(https?:|data:|events\/assets\/)/i.test(val));
+    })
+    .slice(0, 3);
+
+  const firstGalleryPhoto = rawMeta.find((m) => Array.isArray(m) && m[0] === "photo" && String(m[1] || "").trim());
+  let image = row.image || (firstGalleryPhoto ? String(firstGalleryPhoto[1]).trim() : "");
   if (image && !/^(https?:|data:|\/|events\/)/i.test(image)) {
     image = `events/${image}`;
   }

@@ -688,6 +688,10 @@ img { display: block; max-width: 100%; }
   position: relative;
   overflow: hidden;
 }
+.upload-btn:focus-within {
+  outline: 3px solid #f7b719;
+  outline-offset: 2px;
+}
 .upload-btn input[type="file"] {
   position: absolute;
   inset: 0;
